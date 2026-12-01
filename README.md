@@ -45,6 +45,29 @@ Jogo no celular (o Mamadi não tem mesa de sinuca): a turma joga passando o apar
 - Onde abre: botão "Sinuca" (bola 8) no menu de baixo do celular, ao lado de Cardápio (iFood e Instagram continuam do mesmo tamanho), link "Sinuca" no topo (computador), busca ("sinuca", "jogo"...) e o endereço `#/sinuca`.
 - Regras em `src/components/sinuca/match.ts`; mesa e física em `src/pool3d/`.
 
+## Ver na sua mesa (3D e realidade aumentada)
+
+Na ficha do **Mamadi Original** aparece o botão **"Ver na sua mesa"** (e, na lista, o selo "ver na sua mesa em 3D"). Ele abre o lanche em 3D, em tamanho real, para girar com o dedo; o botão laranja **"Ver na minha mesa"** abre a câmera do celular e põe o lanche em cima da mesa de verdade, no tamanho certo (não dá para aumentar nem diminuir).
+
+- **Android**: abre no próprio Chrome (WebXR) ou no Scene Viewer do Google. Precisa de celular com ARCore e do app "Google Play Services para RA".
+- **iPhone/iPad**: abre no AR Quick Look (Safari), com o arquivo `.usdz`.
+- **Computador**: só o 3D para girar com o mouse, com o aviso para abrir no celular.
+- Link direto: `/#/item/burger-original` → "Ver na sua mesa".
+
+Como funciona: o `<model-viewer>` (Google, código aberto) fica em `public/vendor/` e só carrega quando alguém abre o 3D. O botão da ficha aparece em qualquer item que tenha `model3d` em `src/data/menu.ts`:
+
+```ts
+model3d: {
+  src: "/3d/mamadi-original.glb",          // Android e visualizador
+  iosSrc: "/3d/mamadi-original.usdz",      // iPhone
+  poster: "/3d/mamadi-original-poster.webp",
+  medida: "10,7 cm de largura e 7,2 cm de altura",
+  ilustrativo: true,                        // modelo feito no computador
+},
+```
+
+O lanche de agora é **ilustrativo**: feito por código (`python3 scripts/gera-burger-3d.py`, precisa de `numpy`, `pillow` e `usd-core`), em metros e no tamanho real. Para ficar idêntico ao do bar, escaneie o lanche de verdade (fotogrametria: dezenas de fotos em volta do prato, num app como RealityScan ou Polycam), ajuste a escala para 1:1, exporte `.glb` e `.usdz` e troque os arquivos em `public/3d/` (mantendo os nomes) e tire o `ilustrativo`. Modelos leves abrem mais rápido no 4G: até uns 3 MB, texturas de até 2048 px.
+
 ## Onde mexer
 
 | O quê | Arquivo |
@@ -54,6 +77,7 @@ Jogo no celular (o Mamadi não tem mesa de sinuca): a turma joga passando o apar
 | Sugestões "Combina com" | `src/data/pairings.ts` |
 | Endereço, Instagram, iFood, horário | `src/data/casa.ts` |
 | Horário da cozinha | `KITCHEN` em `src/data/menu.ts` |
+| 3D e realidade aumentada (modelo, medida) | `model3d` em `src/data/menu.ts`, arquivos em `public/3d/` |
 | Cores e fontes | `src/styles/global.css` (`:root`) |
 
 ### Fotos dos itens

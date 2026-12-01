@@ -1,16 +1,18 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { itemById, itemsBySection, sectionById } from "../../data/menu";
 import { pairingsFor } from "../../data/pairings";
 import { ingredientsOf } from "../../data/tags";
 import type { Item } from "../../data/types";
 import { brl } from "../../lib/format";
 import { isAvailableToday, kitchenStatus } from "../../lib/schedule";
+import { carregaModelViewer } from "../../lib/modelViewer";
 import { haptic, originOf, useUI } from "../../lib/ui";
 import { Art } from "../art/Art";
 import { ART_TINT } from "../art/artTint";
-import { IcX } from "../chrome/icons";
+import { IcAR, IcX } from "../chrome/icons";
 import { ArtTile, Price, Tags } from "../menu/bits";
 import { Sleeve } from "../menu/Divas";
+import { Mesa3D } from "../mesa3d/Mesa3D";
 import "./sheet.css";
 
 function availability(it: Item): string | null {
@@ -24,7 +26,7 @@ function availability(it: Item): string | null {
   return null;
 }
 
-function Hero({ item }: { item: Item }) {
+function Hero({ item, onMesa }: { item: Item; onMesa: () => void }) {
   if (item.diva) {
     const idx = itemsBySection("divas").findIndex((x) => x.id === item.id);
     return (
@@ -41,18 +43,30 @@ function Hero({ item }: { item: Item }) {
         ))}
       </span>
       {item.photo ? <img className="sheet__photo" src={item.photo} alt="" /> : <Art k={item.art} color={item.color} className="sheet__art" />}
+      {item.model3d && (
+        <button
+          className="sheet__3d"
+          onPointerDown={() => carregaModelViewer().catch(() => {})}
+          onClick={onMesa}
+          aria-label={`Ver ${item.name} em 3D na sua mesa`}
+        >
+          <IcAR />
+          Ver na sua mesa
+          <small>3D</small>
+        </button>
+      )}
     </div>
   );
 }
 
-function Body({ item }: { item: Item }) {
+function Body({ item, onMesa }: { item: Item; onMesa: () => void }) {
   const ui = useUI();
   const section = sectionById.get(item.section)!;
   const pairs = pairingsFor(item);
   const avail = availability(item);
   return (
     <>
-      <Hero item={item} />
+      <Hero item={item} onMesa={onMesa} />
       <div className="sheet__content">
         <p className="sheet__kicker">{section.title}</p>
         <h2 className="sheet__name" id="sheet-title" tabIndex={-1}>
@@ -198,19 +212,48 @@ export function ItemSheet({ itemId, onClose }: { itemId: string | null; onClose:
   const scrollRef = useRef<HTMLDivElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
 
+  // 3D na mesa: entra no histórico, para o "voltar" do celular fechar só o 3D
+  const [mesa, setMesa] = useState(false);
+  const mesaRef = useRef(false);
+  useEffect(() => {
+    mesaRef.current = mesa;
+  }, [mesa]);
+  const abreMesa = useCallback(() => {
+    haptic(8);
+    history.pushState({ ...(history.state ?? {}), mesa: true }, "", location.href);
+    setMesa(true);
+  }, []);
+  const fechaMesa = useCallback(() => {
+    if (history.state?.mesa) history.back();
+    else setMesa(false);
+  }, []);
+  useEffect(() => {
+    if (!mesa) return;
+    const onPop = () => {
+      if (!history.state?.mesa) setMesa(false);
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, [mesa]);
+  if (!open && mesa) setMesa(false);
+
   // trava a rolagem da página e fecha no Esc
   useEffect(() => {
     if (!open) return;
     const lastFocus = document.activeElement as HTMLElement | null;
     document.body.classList.add("is-locked");
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (mesaRef.current) fechaMesa();
+      else onClose();
+    };
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.classList.remove("is-locked");
       window.removeEventListener("keydown", onKey);
       lastFocus?.focus?.({ preventScroll: true });
     };
-  }, [open, onClose]);
+  }, [open, onClose, fechaMesa]);
 
   useEffect(() => {
     if (!itemId) return;
@@ -243,10 +286,11 @@ export function ItemSheet({ itemId, onClose }: { itemId: string | null; onClose:
         </button>
         <div className="sheet__scroll" ref={scrollRef}>
           <div key={item.id} className="sheet__page">
-            <Body item={item} />
+            <Body item={item} onMesa={abreMesa} />
           </div>
         </div>
       </div>
+      {mesa && open && item.model3d && <Mesa3D item={item} onClose={fechaMesa} />}
     </div>
   );
 }

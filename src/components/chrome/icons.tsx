@@ -67,6 +67,15 @@ export const IcX = (p: SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
+/** Realidade aumentada: cubo dentro da mira da câmera */
+export const IcAR = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base(p)}>
+    <path d="M3.5 8V5.6c0-1.2.9-2.1 2.1-2.1H8M16 3.5h2.4c1.2 0 2.1.9 2.1 2.1V8M20.5 16v2.4c0 1.2-.9 2.1-2.1 2.1H16M8 20.5H5.6c-1.2 0-2.1-.9-2.1-2.1V16" />
+    <path d="M12 6.9l4.4 2.5v5.1L12 17.1l-4.4-2.6V9.4z" />
+    <path d="M7.6 9.4 12 12l4.4-2.6M12 12v5.1" />
+  </svg>
+);
+
 export const IcSeta = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base(p)}>
     <path d="M5 12h14M13 6l6 6-6 6" />

@@ -71,6 +71,20 @@ export interface OptionGroup {
   values: string[];
 }
 
+/** Modelo 3D em tamanho real, para ver o item na mesa pela câmera (realidade aumentada). */
+export interface Model3D {
+  /** .glb: visualizador 3D e Android (WebXR / Scene Viewer) */
+  src: string;
+  /** .usdz: iPhone e iPad (AR Quick Look) */
+  iosSrc?: string;
+  /** imagem mostrada enquanto o 3D carrega */
+  poster?: string;
+  /** medida mostrada na tela ("10,7 cm de largura") */
+  medida?: string;
+  /** modelo feito no computador (não escaneado do prato de verdade) */
+  ilustrativo?: boolean;
+}
+
 export interface DivaInfo {
   artist: string;
   /** frase do "COMO É" do cardápio */
@@ -100,6 +114,8 @@ export interface Item {
   keywords?: string[];
   /** foto do item (próxima etapa); sem foto, aparece a ilustração */
   photo?: string;
+  /** 3D em tamanho real: aparece o botão "Ver na sua mesa" na ficha */
+  model3d?: Model3D;
   /**
    * Item que não está nos PDFs de 06/11/2026 e veio do cardápio anterior
    * (promoções de litrão/caipirinha e coxinha). Confirmar preço com o bar.

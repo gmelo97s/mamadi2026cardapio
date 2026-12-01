@@ -243,6 +243,27 @@
   margin-top: 3px;
   align-self: flex-start;
 }
+/* item com 3D em tamanho real (abre na ficha) */
+.row__3d {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 3px;
+  padding: 3px 10px 3px 6px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  color: var(--orange-ink);
+  background: var(--orange-soft);
+  box-shadow: inset 0 0 0 1.5px var(--orange);
+}
+.row__3d svg {
+  width: 15px;
+  height: 15px;
+}
 
 /* ── Preço pintado ──────────────────────────────── */
 .price {

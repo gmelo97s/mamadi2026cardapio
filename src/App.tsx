@@ -56,6 +56,8 @@ export default function App() {
   // "voltar" do celular fecha a ficha ou a busca
   useEffect(() => {
     const onPop = () => {
+      // o Scene Viewer (3D no Android) volta com esse endereço quando não abre; ele mesmo desfaz
+      if (location.hash === "#model-viewer-no-ar-fallback") return;
       const r = parseHash();
       setItemId(r.item ?? null);
       setSearch((s) => (r.search ? (s.open ? s : { open: true, n: s.n + 1 }) : s.open ? { ...s, open: false } : s));

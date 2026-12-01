@@ -2,6 +2,7 @@ import { memo } from "react";
 import type { Item } from "../../data/types";
 import { brl, itemPriceLabel } from "../../lib/format";
 import { haptic, originOf, useUI } from "../../lib/ui";
+import { IcAR } from "../chrome/icons";
 import { ArtTile, Price, Tags } from "./bits";
 import "./menu.css";
 
@@ -49,6 +50,11 @@ export const ItemRow = memo(function ItemRow({ item, highlight }: { item: Item; 
             </span>
           )}
           <Tags tags={item.tags} className="row__tags" />
+          {item.model3d && (
+            <span className="row__3d">
+              <IcAR /> ver na sua mesa em 3D
+            </span>
+          )}
         </span>
       </div>
     </li>
