@@ -29,3 +29,11 @@ test("a página mostra os dois botões iguais, sem prêmio em troca de nota", ()
   assert.doesNotMatch(s, /brinde|desconto|ganhe|grátis|cortesia/i);
 });
 test("cada nota tem uma reação da Mamadi", () => assert.equal(reacao.length, 6));
+
+/* Link do perfil compartilhado pela casa: https://maps.app.goo.gl/4LcVRzNus9EyrkAG9 → 0x94ce59cd61df1263:0x3131600cd404f76c */
+test("o botão do Google cai na ficha que a casa compartilhou", () => {
+  const b = Buffer.from(casa.placeId, "base64url");
+  assert.equal(b.readBigUInt64LE(3).toString(16), "94ce59cd61df1263");
+  assert.equal(b.readBigUInt64LE(12).toString(16), "3131600cd404f76c");
+  for (const l of [links.avaliarGoogle, links.mapa, links.ficha]) assert.ok(l.includes(casa.placeId), l);
+});
