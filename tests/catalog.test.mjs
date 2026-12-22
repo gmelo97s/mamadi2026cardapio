@@ -6,6 +6,8 @@ import {
   feedbackLink,
   find,
   get,
+  googleReview,
+  maps,
   models,
   picks,
   priceOf,
@@ -61,4 +63,13 @@ test('WhatsApp recebe nota, assunto e texto com caracteres especiais, para qualq
     assert.equal(link.origin + link.pathname, 'https://wa.me/5511958984481')
     assert.ok(link.searchParams.get('text').endsWith('Nota: ' + n + '/5\nSobre: Comida\nArroz & feijão!'))
   }
+})
+
+test('fotos e avaliações usam o perfil do Bar Mamadi Food compartilhado pela casa', () => {
+  assert.equal(maps, 'https://maps.app.goo.gl/4LcVRzNus9EyrkAG9?g_st=ic')
+  const review = new URL(googleReview)
+  assert.equal(review.origin + review.pathname, 'https://search.google.com/local/writereview')
+  const place = Buffer.from(review.searchParams.get('placeid'), 'base64url')
+  assert.equal(place.readBigUInt64LE(3), 0x94ce59cd61df1263n)
+  assert.equal(place.readBigUInt64LE(12), 0x3131600cd404f76cn)
 })

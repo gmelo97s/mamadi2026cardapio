@@ -118,9 +118,9 @@ export function find(query: string) {
     )
     .map(({ item }) => item)
 }
-export const maps =
-  'https://www.google.com/maps/search/?api=1&query=' +
-  encodeURIComponent('Mamadi Food, Rua João Guimarães Rosa, 241, São Paulo, SP')
+// Perfil compartilhado pelo bar no Google Maps (ftid 0x94ce59cd61df1263:0x3131600cd404f76c).
+export const maps = 'https://maps.app.goo.gl/4LcVRzNus9EyrkAG9?g_st=ic'
+export const googleReview = 'https://search.google.com/local/writereview?placeid=ChIJYxLfYc1ZzpQRbPcE1AxgMTE'
 export const whatsapp = 'https://wa.me/5511958984481'
 export const feedbackLink = (rating: number, topic: string, comment: string) =>
   whatsapp +

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   ArrowUpRight,
+  Images,
   Heart,
   MapPin,
   Menu as Bars,
@@ -15,10 +16,10 @@ import { Hero } from './Hero'
 import { Entry, Menu } from './Menu'
 import { ItemDetail } from './ItemDetail'
 import { Search } from './Search'
-import { feedbackLink, get, maps, whatsapp, type Item } from './catalog'
+import { feedbackLink, get, googleReview, maps, whatsapp, type Item } from './catalog'
 import './style.css'
 
-const google = import.meta.env.VITE_GOOGLE_REVIEW_URL || maps
+const google = import.meta.env.VITE_GOOGLE_REVIEW_URL || googleReview
 const external = { target: '_blank', rel: 'noopener noreferrer' }
 
 function Review() {
@@ -84,8 +85,8 @@ function Review() {
         </a>
       </div>
       <small>
-        O WhatsApp abre com sua mensagem pronta. No Google, escolha a nota e escreva uma avaliação pública no
-        perfil do bar. Nada é enviado automaticamente.
+        O WhatsApp abre com sua mensagem pronta. No Google, escolha as estrelas e publique sua avaliação
+        no perfil do Bar Mamadi Food. Nada é enviado automaticamente.
       </small>
     </div>
   )
@@ -217,6 +218,9 @@ export function App() {
                 <MapPin size={22} /> Rua João Guimarães Rosa, 241
                 <br />
                 Consolação, São Paulo – SP <ArrowUpRight />
+              </a>
+              <a className="address photos" href={maps} {...external}>
+                <Images size={22} /> Fotos e avaliações no Google <ArrowUpRight />
               </a>
               <a className="pill dark" href={whatsapp} {...external}>
                 Falar com a casa <MessageCircle size={20} />

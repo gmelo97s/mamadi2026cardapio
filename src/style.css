@@ -832,6 +832,9 @@ small {
   font-weight: 750;
   width: fit-content;
 }
+.address.photos {
+  margin-top: -8px;
+}
 footer {
   background: var(--ink);
   color: var(--paper);
