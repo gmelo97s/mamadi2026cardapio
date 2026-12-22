@@ -87,7 +87,7 @@ export const itens: Item[] = [
   { id: "promo-3-caipirinhas", cat: "drinks", nome: "3 Caipirinhas de limão", preco: R(30), un: "3 copos de 300 ml", desc: "Sai a R$ 10 cada.", marcas: ["promo", "compartilhar"], foto: "promo-3-caipirinhas", confirmar: true, palavras: "promo | promocao | oferta | combo | caipirinha | caipi | limao | tres | 3 | rodada" },
   { id: "caipirinha-sabores", cat: "drinks", nome: "Caipirinha de sabores", preco: R(25), un: "copo 550 ml", opcoes: [{ nome: "Base", itens: ["51", "Velho Barreiro", "Balalaika (vodka)", "Jambu", "Saquê"] }, { nome: "Sabor", itens: ["Kiwi", "Morango", "Maracujá", "Caju", "Limão"] }], foto: "caipirinha-sabores", palavras: "caipirinha | caipi | caipiroska | caipisake | sake | saque | vodka | balalaika | jambu | kiwi | morango | maracuja | caju | limao | sabores" },
   { id: "mojito", cat: "drinks", nome: "Mojito", preco: R(30), desc: "Rum, limão e hortelã.", foto: "mojito", palavras: "mojito | rum | hortela | menta | limao | classico" },
-  { id: "cuba-libre", cat: "drinks", nome: "Cuba Libre", preco: R(30), desc: "Rum, coca e limão.", foto: "cuba-libre", palavras: "cuba libre | cuba | rum | coca | coca-cola | limao | classico" },
+  { id: "cuba-libre", cat: "drinks", nome: "Cuba Libre", preco: R(30), desc: "Rum, coca e limão.", foto: "cuba-libre", palavras: "cuba libre | cuba | rum | coca | limao | classico" },
   { id: "kariri-mel-limao", cat: "drinks", nome: "Kariri mel e limão", variantes: [{ nome: "copo 150 ml", preco: R(15) }, { nome: "copo 550 ml", preco: R(25) }], foto: "kariri-mel-limao", palavras: "kariri | cachaca | mel | limao" },
   { id: "dreher-mel-limao", cat: "drinks", nome: "Dreher mel e limão", preco: R(18), foto: "dreher-mel-limao", palavras: "dreher | conhaque | mel | limao" },
 
@@ -130,7 +130,7 @@ export const itens: Item[] = [
   { id: "vibes", cat: "prontos", nome: "Vibes", preco: R(13), foto: "vibes", palavras: "vibes | pronto | lata | barato" },
 
   /* Sem álcool & extras */
-  { id: "refrigerante", cat: "sem-alcool", nome: "Refrigerante", preco: R(10), marcas: ["sem-alcool"], foto: "refrigerante", palavras: "refrigerante | refri | coca | guarana | soda | sem alcool" },
+  { id: "refrigerante", cat: "sem-alcool", nome: "Refrigerante", preco: R(10), marcas: ["sem-alcool"], foto: "refrigerante", palavras: "refrigerante | refri | coca cola | guarana | soda | sem alcool" },
   { id: "suco-natural", cat: "sem-alcool", nome: "Suco natural", preco: R(15), desc: "Diversos sabores.", marcas: ["sem-alcool"], foto: "suco-natural", palavras: "suco | natural | fruta | sem alcool | laranja" },
   { id: "soda-italiana", cat: "sem-alcool", nome: "Soda italiana", preco: R(15), desc: "Diversos sabores.", marcas: ["sem-alcool"], foto: "soda-italiana", palavras: "soda | italiana | sem alcool" },
   { id: "agua", cat: "sem-alcool", nome: "Água ou água com gás", preco: R(6), opcoes: [{ nome: "Escolha", itens: ["Sem gás", "Com gás"] }], marcas: ["sem-alcool"], foto: "agua", palavras: "agua | com gas | sem gas | sem alcool | hidratar" },

@@ -2,6 +2,7 @@ import { combina } from "../dados/combina.ts";
 import { casa, avisoCozinha, agoraSP, links } from "../dados/casa.ts";
 import { categorias, catPorId, ehBebida, itemPorId, itens, menorPreco } from "../dados/cardapio.ts";
 import type { CatId, Item, Marca } from "../dados/tipos.ts";
+import { norma, som } from "./norma.ts";
 
 /*
  * Entende o que a pessoa fala ou escreve, tudo dentro do aparelho.
@@ -22,7 +23,7 @@ export interface Resposta {
   acao?: { texto: string; href?: string; abre?: string };
 }
 
-export const norma = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/r\$\s*/g, " r ").replace(/(\d)[.,](\d{2})\b/g, "$1").replace(/[^a-z0-9]+/g, " ").trim();
+export { norma };
 
 const un: Record<string, number> = { dois: 2, duas: 2, tres: 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10, onze: 11, doze: 12, treze: 13, catorze: 14, quatorze: 14, quinze: 15, dezesseis: 16, dezessete: 17, dezoito: 18, dezenove: 19, cincao: 5, dezao: 10, quinzao: 15 };
 const dz: Record<string, number> = { vinte: 20, trinta: 30, quarenta: 40, cinquenta: 50, sessenta: 60, setenta: 70, oitenta: 80, noventa: 90, cem: 100, cento: 100, duzentos: 200, vintao: 20, trintao: 30, quarentao: 40, cinquentao: 50, cenzao: 100, cenzinho: 100 };
@@ -34,7 +35,7 @@ export function numeros(t: string): string {
     const w = p[i]!;
     if (w in dz) {
       let v = dz[w]!;
-      while (p[i + 1] === "e" && ((p[i + 2] ?? "") in un || (p[i + 2] ?? "") in dz)) { v += un[p[i + 2]!] ?? dz[p[i + 2]!]!; i += 2; }
+      while (p[i + 1] === "e" && (/^uma?$/.test(p[i + 2] ?? "") || (p[i + 2] ?? "") in un || (p[i + 2] ?? "") in dz)) { v += un[p[i + 2]!] ?? dz[p[i + 2]!] ?? 1; i += 2; }
       s.push(String(v));
       if (/ao$|inho$/.test(w)) s.push("reais");
     } else if (w in un) { s.push(String(un[w])); if (/ao$/.test(w)) s.push("reais"); }
@@ -66,7 +67,7 @@ function gente(t: string): { n: number; resto: string } {
 }
 
 /* Conceitos: expressão → parte do cardápio, marca ou lista de itens na ordem em que devem aparecer. */
-interface Ideia { re: RegExp; cats?: CatId[]; marca?: Marca; ids?: string; grupo?: "comer" | "beber"; fala?: [string, string]; humor?: Humor }
+interface Ideia { re: RegExp; cats?: CatId[]; marca?: Marca; ids?: string; grupo?: "comer" | "beber"; fala?: [string, string]; humor?: Humor; /** estes vão na frente, venha o que vier */ frente?: true }
 const COMER: CatId[] = ["lanches", "pratos", "porcoes", "tabuas"];
 const BEBER: CatId[] = ["divas", "drinks", "copao", "cervejas", "doses", "prontos", "sem-alcool"];
 const ideias: Ideia[] = [
@@ -77,6 +78,8 @@ const ideias: Ideia[] = [
   { re: /\b(divas?|cantoras?|musica|hits?|pop)\b/, cats: ["divas"], fala: ["Diva?", "Aqui tem 12."] },
   { re: /\b(cervejas?|brejas?|cervas?|geladas?|loiras?|chopp?|chope|beer|litrao|litroes)\b/, cats: ["cervejas"], fala: ["Tá", "trincando."] },
   { re: /\b(copao|copoes|copo grande)\b/, cats: ["copao"], fala: ["Vem", "de dois."] },
+  { re: /\b3 (?:caipis?|caipirinhas?)\b/, ids: "promo-3-caipirinhas", fala: ["Leva três,", "divide."], frente: true },
+  { re: /\b3 litr(?:oes|ao)\b/, ids: "promo-3-litrao promo-3-litrao-original", fala: ["Leva três,", "divide."], frente: true },
   { re: /\b(caipis?|caipirinhas?|caipiroskas?)\b/, ids: "caipirinha-viva-o-nordeste caipirinha-limao caipirinha-sabores caipilula promo-3-caipirinhas choro-da-extrema-direita", fala: ["Só mais", "uma."] },
   { re: /\b(drinks?|drinques?|coquete(?:l|is)|bons drinks)\b/, cats: ["divas", "drinks"], fala: ["Drink", "é comigo."] },
   { re: /\b(doses?|shots?|dosinha|pinga|cachaca|cachacinha|branquinha|esquenta)\b/, cats: ["doses"], fala: ["Juízo,", "hein."] },
@@ -116,17 +119,47 @@ const casaResponde: { re: RegExp; r: () => Omit<Resposta, "itens" | "combos"> }[
   { re: /\b(obrigad[oa]|valeu|brigad[oa]|tmj)\b/, r: () => ({ fala: ["Imagina,", "meu bem."], humor: "riso" }) },
 ];
 
+/* Nome em inglês e marca, do jeito que o microfone escreve quando a gente fala com o nosso sotaque.
+   Lista tirada de pedidos falados em voz alta, com barulho de bar, e do que o reconhecedor devolveu. */
+const ouvidos: [RegExp, string][] = ([
+  ["b[ea]d[ei]? (?:rom[ae]n[cs][ei]s?|romans?|romes)|b[eia]b[ei] romance|ideia de romance", "bad romance"],
+  ["vogu?i|voguei|voge|vog|vou gui|voguem?", "vogue"],
+  ["d[ae]i?n[gj]e?r[aeo]\\w*(?: (?:h?uman\\w*|uma|uman|homem|woman|umano))?", "dangerous woman"],
+  ["a ?brava|brava|abraba", "a braba"],
+  ["texas? (?:hol\\w*|fold|ro\\w+|old\\w*)(?: (?:em|them|ing))?", "texas hold em"],
+  ["envolv\\w+", "envolver"],
+  ["toxi\\w+|tocsi\\w+", "toxic"],
+  ["compli(?:c|qu)\\w*(?: te\\w*)?", "complicated"],
+  ["(?:cool|cul|kul|cu|que o) fo\\w*(?: (?:the|de|da|do|di|o))?(?: (?:s[ao]m\\w*|sum\\w*|same|ame))?|(?:the )?summer|samer", "cool for the summer"],
+  ["d(?:ia|ai|aia)m[aou]n\\w*", "diamonds"],
+  ["mocha", "o cha"],
+  ["b(?:ey?|i) ?on[cs][ei]\\w*|bionci", "beyonce"], ["l[ea][iy]?d[iey] ga\\w*|lei de (?:gaga|gada|guarde)", "lady gaga"], ["r[hi]+ ?an+a", "rihanna"],
+  ["brit(?:n\\w+|anica)", "britney"], ["pab[lo]\\w*(?: v?\\w*tt?ar)?", "pabllo vittar"], ["arian[ae]? grand[ei]", "ariana grande"],
+  ["ca[ip]+[ei]? ?(?:pi)?lula|pilula", "caipilula"], ["cai?p[ei]?[rl]\\w*nh?a|caipira", "caipirinha"], ["cai?p[ei]?[rl]\\w*nh?as", "caipirinhas"],
+  ["mo(?:rr?|h|g)ito|murr?ito", "mojito"], ["cuba li[bv]r[ei]", "cuba libre"],
+  ["dre(?:h?er|ia|ie?r|ye?r|a)|drerr?er|dre her", "dreher"], ["poupao|cupao|capao|copon", "copao"], ["gim|jin|jim|ginho|djin", "gin"], ["sor+ah?", "sorrah"],
+  ["[mn]itrao|litr[ao]n|litrau|li trao", "litrao"], ["[mn]itroes|litrons", "litroes"],
+  ["ba?brah?ma|bh?rama|brahms", "brahma"], ["am[ie]?stel+|hamster", "amstel"], ["bud[ei]?|b[ua]d[ei]? ?(?:w|v|u)\\w*[sz]er", "budweiser"],
+  ["[ei]?s[cq]u?ol ?(?:be?[ai]?[dt]?s|bi\\w+)|colbea\\w*|skol bi\\w*", "skol beats"], ["escola|iscola|[ei]?scol|iskol|das colas", "skol"], ["bit[sz]", "beats"],
+  ["[hr][ae]i?n[ei]?(?:k|c|qu)\\w*|[hr][ae]ine (?:aqui|quem|ken|que)", "heineken"], ["[aei]+[sz]+[ei](?:n|m) ?ba\\w*|mais em banco?", "eisenbahn"],
+  ["lon[gq]?(?:ue|a|i)? ?ne\\w*", "long neck"], ["50 (?:1|um|mil)", "51"], ["de cor 43|licou?r 43", "licor 43"], ["vinho r[ou][sz]\\w*", "vinho rose"],
+  ["dr[ae]ft?i?", "draft"], ["(?:ch?e(?:ck?|que|k)|xeque|shek) ?mate", "xeque mate"], ["va?ib[ei]s?", "vibes"], ["monst\\w+", "monster"], ["r[ea]d[ei]? ?bu\\w*", "red bull"],
+  ["c(?:u|o|ou|on)ver\\w*", "couvert"], ["caixinha|cochinha", "coxinha"], ["espertinhos?", "espetinho"], ["ched\\w*", "cheddar"], ["(?:a )?(?:mama(?:de|d|do|da|dy| di| de|din?ha)|amadia?)", "mamadi"],
+] as [string, string][]).map(([re, por]) => [new RegExp(`\\b(?:${re})\\b`, "g"), por]);
+/** Conserta o que o microfone costuma ouvir torto. */
+export const apruma = (t: string) => ouvidos.reduce((x, [re, por]) => x.replace(re, por), t);
+
 const para = new Set("de da do das dos com e o a os as um uma uns umas pra para pro pros que quero queria queremos gostaria algo alguma algum alguns ate coisa coisas tem tenho voce voces vc me mostra mostre ver opcao opcoes no na nos nas em por favor bem muito bom boa bons boas gostoso gostosa delicioso tipo so ai hoje agora aqui la isso esse essa quais qual como pode ser mais menos to tou estou ta ou r reais real conto contos pila preco valor custa pessoa pessoas oi ola mamadi bar cardapio menu quer pedir peco pede traz traga manda desce vai vou vamos da um posso comprar gastar outro outra meu minha seu sua eu a gente gente somos sou e nao sei fala oque q pq porque quando sem nada tomar beber comer comida bebida bebidas comidas fome sede barato baratinho barata baratos cara caro cada cabe grana dinheiro tudo junto juntos melhor nosso nossa serve servir gosto gosta sabor feito feita dia noite tarde manha era foi ne tambem dividir galera turma casal amigos amigas grupo inteira meia vontade afim fim".split(" "));
 const troca: Record<string, string[]> = { fritas: ["batata"], batatinha: ["batata"], aipim: ["mandioca"], macaxeira: ["mandioca"], espeto: ["espetinho"], espetos: ["espetinho"], refri: ["refrigerante"], guarana: ["refrigerante"], vodca: ["vodka"], uisque: ["whisky"], wisky: ["whisky"], saque: ["sake"], mexerica: ["tangerina"], bergamota: ["tangerina"], mirtilo: ["blueberry"], pastel: ["pasteis"], pastelzinho: ["pasteis"], file: ["contra"], bud: ["budweiser"], anita: ["anitta"], pablo: ["pabllo"], beyonce: ["beyonce"], queijinho: ["queijo"], linguicinha: ["linguica"], porco: ["pernil"], camarao: [], peixe: [] };
 /* o ingrediente e tudo que é da mesma família: "sem queijo" também tira cheddar e catupiry */
 const familia: Record<string, RegExp> = { queijo: /queijo|cheddar|catupiry|parmesao|coalho/, porco: /bacon|calabresa|linguica|pernil|porco/, carne: /carne|burger|contra file|churrasco|bacon|calabresa|linguica|pernil|frango|tabua|sardela/, frango: /frango|coxinha/, leite: /queijo|cheddar|catupiry|parmesao|coalho/, lactose: /queijo|cheddar|catupiry|parmesao|coalho|burger/, gluten: /pao|burger|lanche|pastel|pasteis|coxinha|cerveja|litrao|couvert|farofa/, ovo: /maionese|suspiro|burger|lanche/, vodka: /vodka|caipiroska/, cachaca: /cachaca|jambu|\b51\b|velho barreiro|kariri/, gengibre: /gengibre/, limao: /limao/, energetico: /energetic|monster|red bull/ };
 
-interface Ficha { i: Item; nome: string[]; palavras: string[]; ops: string[]; desc: string[]; tudo: string }
+interface Ficha { i: Item; nome: string[]; palavras: string[]; ops: string[]; desc: string[]; tudo: string; sons: string[] }
 const quebra = (s: string) => norma(s).split(" ").filter(Boolean);
 const fichas: Ficha[] = itens.map((i) => {
   const ops = (i.opcoes ?? []).flatMap((o) => o.itens).join(" ");
   const f = { i, nome: quebra(i.nome), palavras: quebra(i.palavras.replace(/\|/g, " ")), ops: quebra(ops), desc: quebra([i.desc, i.topo, i.diva?.artista, catPorId.get(i.cat)?.nome].filter(Boolean).join(" ")) };
-  return { ...f, tudo: norma([i.nome, i.desc, i.topo, i.palavras.replace(/\|/g, " ")].filter(Boolean).join(" ")) };
+  return { ...f, tudo: norma([i.nome, i.desc, i.topo, i.palavras.replace(/\|/g, " ")].filter(Boolean).join(" ")), sons: [...new Set([...f.nome, ...f.palavras, ...f.ops, ...quebra(i.diva?.artista ?? "")].filter((w) => w.length >= 4 && !para.has(w)).map(som))] };
 });
 
 function distancia(a: string, b: string, max: number): number {
@@ -151,7 +184,13 @@ function pesoPalavra(f: Ficha, w: string, solto: boolean): number {
   if (bate(f.desc)) return 6;
   if (comeca(f.nome) || comeca(f.palavras) || comeca(f.ops) || comeca(f.desc)) return 4;
   if (familia[r]?.test(f.tudo)) return 5;
-  if (solto && w.length >= 5) { const m = w.length >= 8 ? 2 : 1; if ([...f.nome, ...f.palavras, ...f.ops].some((x) => x.length >= 4 && distancia(w, x, m) <= m)) return 3; }
+  if (solto && w.length >= 4 && !FALTA.test(w)) {
+    // parecido na escrita ou no som
+    if (w.length >= 5) { const m = w.length >= 8 ? 2 : 1; if ([...f.nome, ...f.palavras, ...f.ops].some((x) => x.length >= 4 && distancia(w, x, m) <= m)) return 3; }
+    const k = som(w), m = k.length >= 8 ? 2 : k.length >= 4 ? 1 : 0;
+    if (f.sons.some((x) => x === k)) return 3.5;
+    if (m && f.sons.some((x) => x.length >= 4 && distancia(k, x, m) <= m)) return 2.5;
+  }
   return 0;
 }
 
@@ -172,14 +211,23 @@ export function combos(max: number, n = 1, serve: (i: Item) => boolean = () => t
   return s;
 }
 
+const OI = /^(oi+|ola|opa|e ai|eai|bom dia|boa tarde|boa noite|tudo bem|alo|salve|oi mamadi|ola mamadi)( tudo bem| mamadi| mae)*$/, MAE = /^(mae|mamae|mamadi)$/;
+/* O que o povo pede em bar e aqui não tem. Serve para a Mamadi saber que ouviu certo. */
+const FALTA = /\b(sushi|temaki|sashimi|pizzas?|picanha|feijoada|acai|sorvetes?|macarrao|macarronada|lasanha|saladas?|camarao|camaroes|peixe|hot dog|cachorro quente|tapioca|cafe|cha gelado|milk ?shake|yakisoba|kebab|esfih?as?|esfirra|kibe|quibe|torresmo|caldinho|caldo|sopa|ostras?|polvo|lula|bolinho|pudim|bolo|brigadeiro|chopp|moscow mule|negroni|aperol|spritz|margarita|pina colada|batida|absinto|saque|sake|champanhe|espumante|narguile|cigarro|acaraje|moqueca|strogonoff|estrogonofe|parmegiana|bife|costela|cupim|nuggets?|onion rings|taco|burrito|nachos)\b/;
+/** Falso quando a frase veio tão torta do microfone que é melhor pedir para repetir. */
+export function entendeu(texto: string): boolean {
+  const t = norma(texto);
+  return OI.test(t) || MAE.test(t) || FALTA.test(t) || clareza(texto) >= 0.2;
+}
+
 const vazio: Pick<Resposta, "itens" | "combos"> = { itens: [], combos: [] };
 const daCasa = () => "burger-classico batata-mamadi bad-romance caipirinha-viva-o-nordeste churrasco-da-mamadi".split(" ").map((x) => itemPorId.get(x)!);
 
 export function entende(texto: string, agora = new Date()): Resposta {
-  const t0 = numeros(norma(texto));
+  const t0 = numeros(apruma(norma(texto)));
   if (!t0) return { ...vazio, fala: ["Fala,", "meu bem."], humor: "sorriso" };
-  if (/^(oi+|ola|opa|e ai|eai|bom dia|boa tarde|boa noite|tudo bem|alo|salve|oi mamadi|ola mamadi)( tudo bem| mamadi| mae)*$/.test(t0)) return { ...vazio, fala: ["Oi,", "meu bem."], humor: "riso" };
-  if (/^(mae|mamae|mamadi)$/.test(t0)) return { ...vazio, fala: ["Mãe", "só tem uma."], humor: "riso" };
+  if (OI.test(t0)) return { ...vazio, fala: ["Oi,", "meu bem."], humor: "riso" };
+  if (MAE.test(t0)) return { ...vazio, fala: ["Mãe", "só tem uma."], humor: "riso" };
 
   // par: "o que vai bem com coxinha?"
   const par = t0.match(/\b(?:combina|vai bem|acompanha\w*|casa bem|harmoniza|junto) (?:com |um |uma |o |a |do |da |de |bem com )*(.+)$/);
@@ -265,6 +313,13 @@ export function entende(texto: string, agora = new Date()): Resposta {
     lista = itens.filter((i) => refeicao(i) || gole(i));
   }
 
+  // "três litrões", "três caipirinhas": a promoção vai na frente
+  const frente = marcadas.filter((d) => d.frente).flatMap((d) => d.ids!.split(" ")).map((x) => itemPorId.get(x)!);
+  if (frente.length) {
+    const peso = (i: Item) => achados.find((a) => a.i === i)?.peso ?? 0;
+    lista = [...frente.sort((a, b) => peso(b) - peso(a)), ...lista.filter((i) => !frente.includes(i))];
+  }
+
   // hoje tem o quê?
   if (/\b(hoje|agora)\b/.test(t0) && (!marcadas.length || marcadas.some((d) => d.cats?.includes("pratos") || d.grupo === "comer")) && !achados.length) {
     const { dia } = agoraSP(agora);
@@ -322,10 +377,24 @@ function busca(palavras: string[], onde: Item[], solto: boolean): { i: Item; pes
   return [...soma].map(([i, peso]) => ({ i, peso })).sort((a, b) => b.peso - a.peso);
 }
 
-/** Ideias para quem não sabe o que pedir. Mudam com a hora. */
-export function sugestoes(agora = new Date()): string[] {
-  const { hora, dia } = agoraSP(agora);
-  const l = hora < 16 ? ["tô com fome e tenho 30 reais", "o que tem hoje?", "algo sem carne"] : ["drink da Beyoncé", "docinho e gelado", "pra dividir em quatro"];
-  return [...l, dia === 0 || dia === 6 ? "comer e beber com 50" : "o mais barato", "o que vai bem com coxinha?", "me surpreende"];
+/** Quanto da frase faz sentido aqui dentro, de 0 a 1. */
+export function clareza(texto: string): number {
+  const t = numeros(apruma(norma(texto)));
+  if (!t) return 0;
+  if (casaResponde.some((q) => q.re.test(t))) return 1;
+  const g = dinheiro(t);
+  let soma = g.max !== undefined || g.min !== undefined ? 1 : 0, n = soma, resto = gente(g.resto).resto;
+  for (const d of ideias) if (d.re.test(resto)) { soma++; n++; resto = resto.replace(new RegExp(d.re.source, "g"), " "); }
+  for (const w of resto.split(" ")) {
+    if (!w || para.has(w) || /^\d+$/.test(w)) continue;
+    n++;
+    soma += Math.max(...(troca[w]?.length ? troca[w]! : [w]).flatMap((x) => fichas.map((f) => pesoPalavra(f, x, true)))) / 10;
+  }
+  return n ? Math.min(1, soma / n) : 0;
+}
+
+/** O microfone devolve mais de uma versão da mesma frase: fica com a que mais faz sentido no cardápio. */
+export function escolhe(versoes: string[]): string {
+  return versoes.map((v, k) => ({ v, n: clareza(v) - k * 0.03 - (apruma(norma(v)) === norma(v) ? 0 : 0.05) })).sort((a, b) => b.n - a.n)[0]?.v ?? "";
 }
 export const nomesCategorias = categorias.map((c) => c.curto);

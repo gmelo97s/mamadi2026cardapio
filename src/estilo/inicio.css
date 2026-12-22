@@ -195,13 +195,7 @@ html:not(.js) .pregao { height: auto; } html:not(.js) .pregao-tela { position: s
 .voz-rosto .mascote { width: 100%; position: relative; z-index: 1; }
 .voz-rosto > b { position: absolute; z-index: 2; right: 2%; bottom: 4%; width: 74px; height: 74px; border-radius: 50%; background: var(--faixa); box-shadow: 0 0 0 5px var(--chapeu); display: grid; place-items: center; color: #fff; }
 .voz-rosto > b svg { width: 38px; }
-.ondas i { position: absolute; left: 50%; top: 50%; width: 100%; aspect-ratio: 1; margin: -50% 0 0 -50%; border-radius: 50%; border: 5px solid var(--creme); opacity: 0; animation: onda 2.8s linear infinite; }
-.ondas i:nth-child(2) { animation-delay: 0.9s; } .ondas i:nth-child(3) { animation-delay: 1.8s; }
-@keyframes onda { 0% { transform: scale(0.86); opacity: 0; } 20% { opacity: 0.8; } 100% { transform: scale(1.5); opacity: 0; } }
-.voz-frases { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 760px; }
-.voz-frases button { padding: 11px 17px 12px; border-radius: 99px; background: var(--preto); color: var(--creme); font-weight: 600; font-size: 1rem; transition: transform 0.3s var(--quica); }
-.voz-frases button:active { transform: scale(0.95); }
-@media (min-width: 900px) { .voz { grid-template-columns: 1fr 1fr; align-items: center; padding-inline: max(var(--lado), calc((100vw - var(--largo)) / 2)); } .voz-frases { grid-column: 1 / -1; justify-content: flex-start; } }
+@media (min-width: 900px) { .voz { grid-template-columns: 1fr 1fr; align-items: center; padding-inline: max(var(--lado), calc((100vw - var(--largo)) / 2)); } }
 
 /* ——— a casa ——— */
 .casa { position: relative; padding-bottom: 11svh; }

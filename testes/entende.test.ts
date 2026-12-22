@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { ehBebida, menorPreco } from "../src/dados/cardapio.ts";
-import { entende, sugestoes } from "../src/js/entende.ts";
+import { clareza, entende, escolhe } from "../src/js/entende.ts";
 
 const quarta = new Date("2026-12-23T15:00:00-03:00");
 const e = (t: string, d = quarta) => entende(t, d);
@@ -46,7 +46,7 @@ test("combo cabe no bolso e junta comida com bebida", () => {
     }
   }
 });
-test("o que não existe vira sugestão, não vira tela vazia", () => {
+test("o que não existe mostra o que tem, não vira tela vazia", () => {
   const r = e("sushi");
   assert.ok(r.itens.length > 0);
   assert.match(r.fala.join(" "), /não tem/i);
@@ -58,6 +58,13 @@ test("pergunta de lugar e de horário responde com a casa", () => {
 test("frase vazia ou estranha não quebra", () => {
   for (const t of ["", "   ", "???", "aaaaaaaaaaaaaaaaaaaaaa", "🍔", "R$", "0 reais", "-5", "<img src=x onerror=1>"]) assert.doesNotThrow(() => e(t), t);
 });
-test("as sugestões da tela funcionam de verdade", () => {
-  for (const d of [quarta, new Date("2026-12-26T23:30:00-03:00"), new Date("2026-12-21T13:00:00-03:00")]) for (const s of sugestoes(d)) { const r = e(s, d); assert.ok(r.itens.length + r.combos.length > 0, s); }
+test("jeitos comuns de pedir sempre acham alguma coisa", () => {
+  for (const d of [quarta, new Date("2026-12-26T23:30:00-03:00"), new Date("2026-12-21T13:00:00-03:00")]) for (const s of ["tô com fome e tenho 30 reais", "o que tem hoje?", "algo sem carne", "drink da Beyoncé", "docinho e gelado", "pra dividir em quatro", "comer e beber com 50", "o mais barato", "o que vai bem com coxinha?", "me surpreende"]) { const r = e(s, d); assert.ok(r.itens.length + r.combos.length > 0, s); }
+});
+test("entre as versões que o microfone ouviu, fica com a que existe no cardápio", () => {
+  assert.equal(escolhe(["quero um bebê do mês", "quero um bad romance"]), "quero um bad romance");
+  assert.equal(escolhe(["uma caixinha", "uma coxinha"]), "uma coxinha");
+  assert.equal(escolhe(["tô com fome e tenho 30 reais", "tô com fone e tenho 30 reais"]), "tô com fome e tenho 30 reais");
+  assert.equal(escolhe([]), "");
+  assert.ok(clareza("sushi de salmão") < 0.3);
 });

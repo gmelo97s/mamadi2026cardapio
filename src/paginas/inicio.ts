@@ -91,7 +91,6 @@ ${cartaz("h2", ["Olha o", "<em>tamanho!</em>"], { risco: 0 }).replace("<h2", '<h
 const voz = `<section class="voz" id="voz" aria-labelledby="t-voz">
 <button class="voz-rosto" type="button" data-abre="busca" data-voz aria-label="Falar com a Mamadi"><span class="ondas" aria-hidden="true"><i></i><i></i><i></i></span>${mascote("voz-mascote", "sorriso")}<b>${icone.mic}</b></button>
 ${cartaz("h2", ["Fala com", "a <em>Mamadi.</em>"], { risco: 1 }).replace("<h2", '<h2 id="t-voz"')}
-<ul class="voz-frases">${["tô com fome e tenho 30 reais", "drink da Beyoncé", "algo sem carne", "pra dividir em quatro", "docinho e gelado"].map((f) => `<li><button type="button" data-abre="busca" data-diz="${f}">“${f}”</button></li>`).join("")}</ul>
 </section>`;
 
 const lugar = `<section class="casa" id="casa" aria-labelledby="t-casa">

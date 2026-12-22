@@ -72,12 +72,18 @@ export function vai(id: string, url = `#${id}`): void {
   document.startViewTransition(pula).finished.finally(() => delete raizEl.dataset["vai"]);
 }
 
+/* A busca chega logo depois da página, para o microfone e o teclado abrirem no mesmo toque. */
+let voz: typeof import("./voz.ts") | undefined;
+const trazVoz = () => import("./voz.ts").then((m) => (voz = m));
+export function busca(o: Parameters<typeof import("./voz.ts")["abreBusca"]>[0] = {}): void { if (voz) voz.abreBusca(o); else void trazVoz().then((m) => m.abreBusca(o)); }
+addEventListener("load", () => setTimeout(() => void trazVoz().catch(() => {}), 1200));
+
 document.addEventListener("click", (e) => {
   const alvo = e.target as Element;
   const b = alvo.closest<HTMLElement>("[data-abre]");
   if (b) {
     const id = b.dataset["abre"]!;
-    if (id === "busca") void import("./voz.ts").then((m) => m.abreBusca({ ouvir: "voz" in b.dataset, ...(b.dataset["diz"] ? { diz: b.dataset["diz"] } : {}) }));
+    if (id === "busca") busca({ ouvir: "voz" in b.dataset, escrever: "escreve" in b.dataset });
     else if (b.closest("dialog")) fechaTudo(() => abre(id));
     else abre(id);
     return;

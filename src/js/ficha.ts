@@ -33,6 +33,17 @@ ${(i.opcoes ?? []).map((o, n) => `<fieldset class="ficha-op"><legend class="etiq
 <div class="ficha-barra"><div class="ficha-q"><button type="button" data-q="-1" aria-label="Menos um">${icone.menos}</button><b id="f-q">1</b><button type="button" data-q="1" aria-label="Mais um">${icone.mais}</button></div><button class="botao ficha-poe" type="button" id="f-poe"></button><button class="ficha-manda" type="button" id="f-manda" aria-label="Mandar para alguém">${icone.manda}</button></div>`;
 }
 
+/** Manda o link do item: abre o compartilhar do celular ou, sem ele, copia. */
+export async function manda(i: Item, b: HTMLElement): Promise<void> {
+  const url = `${location.origin}/cardapio#${i.id}`, texto = `${i.nome}, no ${casa.nome}`;
+  try {
+    if (navigator.share) return await navigator.share({ title: texto, text: texto, url });
+    await navigator.clipboard.writeText(url);
+    b.classList.add("foi");
+    setTimeout(() => b.classList.remove("foi"), 1400);
+  } catch { /* desistiu de mandar */ }
+}
+
 function valor(): void {
   if (!item) return;
   const c = precoLinha(item, v) * q;
@@ -75,10 +86,6 @@ d.addEventListener("click", (e) => {
   }
   if (b.dataset["q"]) { q = Math.min(50, Math.max(1, q + Number(b.dataset["q"]))); valor(); }
   if (b.id === "f-poe") { const op = escolhas.flat(); poe({ id: item.id, q, ...(item.variantes ? { v } : {}), ...(op.length ? { op } : {}) }); fecha(); }
-  if (b.id === "f-manda") {
-    const url = `${location.origin}/cardapio#${item.id}`, texto = `${item.nome}, no ${casa.nome}`;
-    if (navigator.share) void navigator.share({ title: texto, text: texto, url }).catch(() => {});
-    else void navigator.clipboard?.writeText(url).then(() => { b.classList.add("foi"); setTimeout(() => b.classList.remove("foi"), 1400); });
-  }
+  if (b.id === "f-manda") void manda(item, b);
   if (b.dataset["ra"]) void import("./ra.ts").then((m) => m.naMesa(b.dataset["ra"]!));
 });

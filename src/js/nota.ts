@@ -1,5 +1,6 @@
 import { linkWhats, ordem, reacao } from "../dados/avaliacao.ts";
 import { $, $$, calmo, humor } from "./comum.ts";
+import { escuta, relato, temVoz } from "./ouvido.ts";
 
 /* Estrelas, a Mamadi reagindo e os dois caminhos. As regras (e por que elas são assim) estão em dados/avaliacao.ts. */
 
@@ -32,11 +33,11 @@ export function ligaNota(): void {
   google.addEventListener("click", () => { const t = texto.value.trim(); if (t) void navigator.clipboard?.writeText(t).then(() => { fala.textContent = "Copiei. É só colar."; }).catch(() => {}); });
 
   let para: (() => void) | undefined;
-  mic.addEventListener("click", () => void import("./voz.ts").then((v) => {
+  mic.addEventListener("click", () => {
     if (para) { para(); return; }
-    if (!v.temVoz) { texto.focus(); return; }
+    if (!temVoz()) { texto.focus(); return; }
     const antes = texto.value ? `${texto.value.trim()} ` : "";
     const acaba = () => { para = undefined; mic.classList.remove("ouvindo"); humor(cara, reacao[nota]!.humor); mensagem(); };
-    para = v.escuta({ comecou: () => { mic.classList.add("ouvindo"); humor(cara, "o"); }, parcial: (t) => { texto.value = antes + t; }, fim: (t) => { texto.value = antes + t; acaba(); }, erro: () => { acaba(); texto.focus(); } });
-  }));
+    para = escuta({ comecou: () => { mic.classList.add("ouvindo"); humor(cara, "o"); }, parcial: (t) => { texto.value = antes + t; }, fim: ([t]) => { texto.value = antes + t; acaba(); }, erro: () => { acaba(); texto.focus(); } }, relato);
+  });
 }

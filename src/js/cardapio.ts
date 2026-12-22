@@ -1,6 +1,6 @@
 import { avisoCozinha } from "../dados/casa.ts";
 import { itemPorId, itens } from "../dados/cardapio.ts";
-import { $, $$, abre, calmo, cena, comeca, trecho, sai, vai } from "./comum.ts";
+import { $, $$, abre, busca, calmo, cena, comeca, trecho, sai, vai } from "./comum.ts";
 import { abreFicha } from "./ficha.ts";
 
 comeca();
@@ -15,7 +15,7 @@ document.addEventListener("click", (e) => {
 document.addEventListener("pede", (e) => pede((e as CustomEvent<string>).detail));
 
 function pede(id: string): void {
-  if (id === "busca") { void import("./voz.ts").then((m) => m.abreBusca()); return; }
+  if (id === "busca") { busca(); return; }
   if (itemPorId.has(id)) { abreFicha(id); return; }
   if (document.getElementById(id)) vai(id);
 }
@@ -40,13 +40,10 @@ const qual = new IntersectionObserver((l) => l.forEach((e) => { if (e.isIntersec
 const perto = new IntersectionObserver((l) => l.forEach((e) => e.target.classList.toggle("perto", e.isIntersecting)), { rootMargin: "120px" });
 cats.forEach((c) => { qual.observe(c); perto.observe(c); });
 
-/* Hora da cozinha e ideias que se revezam no campo de busca. */
+/* Hora da cozinha. */
 const hora = $("#porta-hora")!, aviso = avisoCozinha();
 hora.textContent = aviso.texto;
 hora.classList.toggle("aberta", aviso.aberta);
-const ideia = $("#porta-ideia")!, frases = ["fala que eu acho", "tô com fome", "drink da Beyoncé", "tenho 30 reais", "algo sem carne", "pra dividir em 4"];
-let k = 0;
-if (!calmo) setInterval(() => { if (document.hidden || scrollY > innerHeight) return; const b = ideia.parentElement!; b.classList.add("troca"); setTimeout(() => { ideia.textContent = frases[++k % frases.length]!; b.classList.remove("troca"); }, 300); }, 2800);
 
 if (!calmo) {
   /* A foto do pôster anda um pouco mais devagar que a página. */

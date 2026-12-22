@@ -77,7 +77,7 @@ export const menu = () => `<dialog class="folha folha--menu" id="menu" aria-labe
 <nav class="menu-links">
 <a href="/cardapio#comer"><span>Comer</span></a>
 <a href="/cardapio#beber"><span>Beber</span></a>
-<button type="button" data-abre="busca"><span>Falar</span></button>
+<button type="button" data-abre="busca" data-voz><span>Falar</span></button>
 <a href="/#casa"><span>A casa</span></a>
 <a href="/#nota"><span>Avaliar</span></a>
 </nav>
@@ -92,15 +92,14 @@ export const barra = (pagina: "inicio" | "cardapio") => `<nav class="barra" id="
 </nav>
 <button class="mesa-pilula" type="button" id="mesa-pilula" data-abre="comanda" hidden>${icone.lista}<span class="mp-n">0</span><span class="mp-t"></span></button>`;
 
-export const busca = () => `<dialog class="folha folha--busca" id="busca" aria-label="Fala com a Mamadi">
-<button class="fecha" type="button" data-fecha aria-label="Fechar">${icone.fecha}</button>
-<div class="busca-cab">
-<div class="busca-rosto" id="busca-rosto"><span class="ondas" aria-hidden="true"><i></i><i></i><i></i></span>${mascote("", "sorriso")}</div>
-<p class="cartaz busca-fala" id="busca-fala" aria-live="polite">Fala, <em>meu bem.</em></p>
-</div>
-<form class="busca-campo" id="busca-form" role="search"><input id="busca-q" name="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="escreve aqui, se preferir" aria-label="O que você quer?"><button type="button" class="busca-mic" id="busca-mic" aria-label="Falar">${icone.mic}</button></form>
-<div class="busca-ideias" id="busca-ideias"></div>
+export const busca = () => `<dialog class="folha folha--busca" id="busca" aria-label="Fala com a Mamadi" data-modo="grande" data-estado="pronta">
+<form class="busca-campo" id="busca-form" role="search"><button class="fecha" type="button" data-fecha aria-label="Fechar">${icone.fecha}</button><input id="busca-q" name="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="ou escreve aqui" aria-label="O que você quer?"></form>
+<div class="busca-palco"><div class="busca-rosto" id="busca-rosto"><span class="ondas" aria-hidden="true"><i></i><i></i><i></i></span>${mascote("", "sorriso")}</div>
+<div class="busca-texto"><div class="busca-fala" id="busca-fala" aria-live="polite">${cartaz("p", ["Fala,", "<em>meu bem.</em>"], { risco: false, classe: "ja" })}</div>
+<div class="busca-dica" id="busca-dica" hidden></div><p class="busca-dito" id="busca-dito" aria-hidden="true"></p></div>
+<div class="busca-previa" id="busca-previa" aria-hidden="true"></div></div>
 <ul class="busca-res" id="busca-res" aria-live="polite"></ul>
+<div class="busca-doca"><button type="button" class="busca-mic" id="busca-mic" aria-label="Falar">${icone.mic}<i aria-hidden="true"></i></button></div>
 </dialog>`;
 
 export const comanda = () => `<dialog class="folha folha--comanda" id="comanda" aria-label="Sua comanda">

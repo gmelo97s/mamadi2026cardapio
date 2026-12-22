@@ -8,11 +8,11 @@
 .porta { position: relative; padding: calc(var(--topo) + 26px) var(--lado) 26px; overflow: clip; min-height: 340px; display: grid; align-content: end; gap: 20px; }
 .porta-tit.cartaz { --teto: 9.5rem; position: relative; z-index: 1; }
 .porta-rosto { position: absolute; right: 5vw; bottom: 96px; width: min(37vw, 300px); z-index: 1; }
-.porta-busca { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 620px; height: 64px; padding: 0 8px 0 20px; border-radius: 18px; background: var(--creme); color: var(--preto); font-weight: 600; font-size: 1.125rem; text-align: left; }
-.porta-busca span { opacity: 0.72; transition: opacity 0.3s; }
-.porta-busca.troca span { opacity: 0; }
-.porta-busca b { width: 48px; height: 48px; border-radius: 13px; background: var(--faixa); color: #fff; display: grid; place-items: center; flex: none; }
-.porta-busca b svg { width: 26px; }
+.porta-busca { position: relative; z-index: 2; display: flex; align-items: center; width: 100%; max-width: 620px; height: 72px; padding: 6px; border-radius: 22px; background: var(--creme); color: var(--preto); }
+.porta-busca button:first-child { flex: 1; min-width: 0; height: 100%; padding: 0 16px; text-align: left; font-weight: 600; font-size: 1.1875rem; color: rgb(11 6 4 / 0.72); }
+.porta-busca button + button { flex: none; width: 60px; height: 60px; border-radius: 50%; background: var(--faixa); color: #fff; display: grid; place-items: center; transition: transform 0.35s var(--quica); }
+.porta-busca button + button:active { transform: scale(0.9); }
+.porta-busca svg { width: 31px; }
 .porta-hora { font-size: 0.6875rem; min-height: 1.2em; }
 .porta-hora.aberta::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #5fd068; margin-right: 0.7em; animation: pulsa 1.6s ease-in-out infinite; }
 @keyframes pulsa { 50% { opacity: 0.25; } }

@@ -70,7 +70,7 @@ ${defsLogo}${topo(false)}
 <main id="conteudo" class="cardapio">
 <section class="porta" id="comer"><h1 class="so-leitor">Cardápio do Mamadi Food: comidas e bebidas com preços</h1>
 ${cartaz("p", ["Vai comer", "><em>o quê?</em>"], { risco: 0, classe: "porta-tit" })}
-<button class="porta-busca" type="button" data-abre="busca"><span id="porta-ideia">fala que eu acho</span><b>${icone.mic}</b></button>
+<div class="porta-busca"><button type="button" data-abre="busca" data-escreve>pede que eu acho</button><button type="button" data-abre="busca" data-voz aria-label="Falar com a Mamadi">${icone.mic}</button></div>
 <p class="porta-hora etiqueta" id="porta-hora"></p>
 <div class="porta-rosto" aria-hidden="true">${rosto("porta-mascote", "riso")}</div></section>
 ${trilho}
