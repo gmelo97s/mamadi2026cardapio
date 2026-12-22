@@ -20,8 +20,14 @@ function pede(id: string): void {
   if (document.getElementById(id)) vai(id);
 }
 
-/* Trilho: acende o selinho da parte que está na tela. */
-const rola = $("#trilho-rola")!;
+/* Destaques: o disco abre os stories daquela parte. O código chega junto com o primeiro toque ou logo depois da página. */
+const trazStories = () => import("./stories.ts");
+document.addEventListener("click", (e) => { const b = (e.target as Element).closest<HTMLElement>("[data-story]"); if (b) void trazStories().then((m) => m.abreStory(b.dataset["story"]!, b)); });
+addEventListener("load", () => setTimeout(() => void trazStories().catch(() => {}), 700));
+
+/* Abas: descem quando os destaques saem da tela e acendem o nome da parte em que a pessoa está. */
+new IntersectionObserver(([e]) => $("#abas")!.classList.toggle("vem", !e!.isIntersecting && e!.boundingClientRect.top < 0)).observe($(".destaques")!);
+const rola = $("#abas-rola")!;
 const links = new Map($$<HTMLAnchorElement>("[data-vai]", rola).map((a) => [a.dataset["vai"]!, a]));
 let ativo = "";
 function acende(id: string): void {

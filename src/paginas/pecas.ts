@@ -29,7 +29,7 @@ export function doisTons(nome: string): [string, string] {
 
 /** Quebra um nome comprido em duas ou três linhas parecidas; a última sai em laranja. */
 export function linhasNome(nome: string): string[] {
-  const p = nome.split(" ");
+  const p = nome.replace(/ (\d)$/, "\u00a0$1").split(" "); // "Dupla 1": o número não fica sozinho na linha
   if (p.length === 1) return [`<em>${nome}</em>`];
   let melhor = [nome], nota = Infinity;
   const tenta = (l: string[]) => {

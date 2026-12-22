@@ -1,0 +1,145 @@
+/* ——— stories: cada item em tela cheia, com a cara do Mamadi ——— */
+.stories { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: none; color: var(--creme); outline: 0; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; overscroll-behavior: none; }
+.stories::backdrop { background: #050302; opacity: var(--fundo, 1); animation: some-fundo 0.3s both reverse; }
+.stories.saindo::backdrop { animation: some-fundo 0.25s both; }
+@keyframes some-fundo { to { opacity: 0; } }
+.st-palco { position: absolute; left: 50%; top: 0; width: var(--l, 100vw); height: 100%; margin-left: calc(var(--l, 100vw) / -2); perspective: calc(var(--l, 100vw) * 2.4); touch-action: none; animation: st-nasce 0.42s var(--sai) both; }
+/* nasce do disco e volta para ele */
+@keyframes st-nasce { from { transform: translate3d(calc(var(--cx) - 50vw), calc(var(--cy) - 50vh), 0) scale(0.14); opacity: 0; } 35% { opacity: 1; } }
+.stories.saindo .st-palco { animation: st-some 0.25s cubic-bezier(0.4, 0, 0.8, 0.6) both; }
+@keyframes st-some { from { transform: translate3d(0, var(--desce, 0px), 0) scale(0.96); } to { transform: translate3d(calc(var(--cx) - 50vw), calc(var(--cy) - 50vh), 0) scale(0.1); opacity: 0; } }
+
+.st-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.st-face::after { content: ""; position: absolute; inset: 0; z-index: 9; background: #000; opacity: var(--sombra, 0); pointer-events: none; }
+.st-cartao { position: absolute; inset: 0 0 auto; height: var(--a, 100%); overflow: hidden; background: var(--preto); }
+.st--fora .st-cartao { border-radius: 14px; }
+
+/* a foto entra devagar, por trás e pela frente do nome */
+.st-quadro { position: absolute; inset: 0; animation: st-troca 0.24s ease-out both; }
+@keyframes st-troca { from { opacity: 0.35; } }
+.st-foto { position: absolute; left: 50%; bottom: calc((var(--a) - var(--ia)) * 0.5); width: var(--il); height: var(--ia); margin-left: calc(var(--il) / -2); transform-origin: 50% 72%; will-change: transform; animation: st-zoom 9s linear both; }
+@keyframes st-zoom { from { transform: scale(1.001); } to { transform: scale(1.07); } }
+.st-foto img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
+.st-frente { z-index: 3; pointer-events: none; }
+.st-frente img { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.st-quadro::after { content: ""; position: absolute; inset: auto 0 0; height: 44%; z-index: 4; background: linear-gradient(180deg, transparent, rgb(11 6 4 / 0.5) 46%, rgb(11 6 4 / 0.93) 78%, var(--preto)); pointer-events: none; }
+.st-quadro::before { content: ""; position: absolute; inset: 0 0 auto; height: 150px; z-index: 1; background: linear-gradient(180deg, rgb(11 6 4 / 0.72), transparent); pointer-events: none; }
+
+.st-nome { position: absolute; z-index: 2; left: 20px; right: 20px; top: 0; height: var(--y); display: flex; align-items: flex-end; justify-content: center; }
+.st-nome .cartaz { text-shadow: 0 4px 30px rgb(11 6 4 / 0.6); animation: st-nome 0.7s var(--sai) both; }
+@keyframes st-nome { from { transform: translate3d(0, 46%, 0) rotate(-4deg) scale(0.9); opacity: 0; } }
+/* na foto com a Mamadi o rosto fica livre: o nome desce para junto do preço */
+.st-quadro--real .st-nome { position: static; height: auto; width: 100%; justify-content: flex-start; }
+.st-quadro--real .cartaz { --teto: min(15vw, 4.6rem) !important; }
+@media (max-height: 620px) and (max-width: 899px) { .st-quadro::after { height: 60%; background: linear-gradient(180deg, transparent, rgb(11 6 4 / 0.62) 44%, rgb(11 6 4 / 0.93) 72%, var(--preto)); } }
+.st-quadro--real::after { height: 60%; }
+.st-quadro--longa::after { height: 56%; background: linear-gradient(180deg, transparent, rgb(11 6 4 / 0.72) 30%, rgb(11 6 4 / 0.95) 62%, var(--preto)); }
+
+/* embaixo: preço, marcas e uma linha de texto */
+.st-baixo { position: absolute; z-index: 5; left: 18px; right: 18px; bottom: calc(var(--pe-alto, 84px) + 6px); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 9px 8px; pointer-events: none; }
+.st-baixo > .st-desc, .st-baixo > .st-lista, .st-baixo > .st-nome { grid-column: 1 / -1; }
+.st-lado { display: grid; justify-items: start; gap: 9px; }
+.st-lado:empty { display: none; }
+.st-baixo--faixa { display: flex; flex-wrap: wrap; }
+.st-baixo--faixa > .st-preco { order: -1; }
+.st-baixo--faixa > .st-desc { flex: 0 0 100%; max-width: 100%; }
+.st-quadro--real .st-nome { order: -2; }
+.st-baixo button { pointer-events: auto; }
+.st--fora .st-baixo { --pe-alto: 16px; }
+.st-preco { position: relative; animation: st-carimba 0.5s 0.16s var(--quica) both; }
+.st-preco > span { position: relative; display: grid; justify-items: center; }
+.st-preco small:first-child:not(.preco small) { font: 700 0.75rem/1 Asap, sans-serif; margin-bottom: 1px; }
+.st-preco .preco { color: inherit; font-size: 3.5rem; line-height: 0.9; }
+@keyframes st-carimba { from { scale: 1.7; rotate: 9deg; opacity: 0; } }
+/* faixa do logo */
+.st-preco--faixa { margin: 0 0 2px -4px; padding: 6px 24px 9px 16px; background: var(--faixa); color: #fff; clip-path: polygon(0 6%, 100% 0, calc(100% - 13px) 50%, 99% 100%, 1% 95%); transform: rotate(-4deg); transform-origin: 0 100%; }
+/* selo redondo com as letras girando, como o anel do logo */
+.st-preco--selo, .st-preco--papel { grid-column: 2; margin: 0 -6px 0 0; }
+.st-preco--selo { width: 132px; height: 132px; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle, var(--laranja) 0 45px, var(--preto) 46px 64px, var(--anel) 65px); color: var(--preto); transform: rotate(-6deg); }
+.st-preco--selo svg { position: absolute; inset: 0; animation: roda 16s linear infinite; }
+.st-preco--selo text { font: 700 14px/1 Asap, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; fill: var(--creme); }
+.st-preco--selo .preco { font-size: 2.5rem; }
+.st-preco--selo.st-preco--longo .preco { display: grid; justify-items: center; font-size: 1.95rem; line-height: 0.86; }
+.st-preco--selo.st-preco--longo .preco small { margin: 0; font-size: 0.5em; }
+/* papel da comanda, preço à caneta */
+.st-preco--papel { padding: 15px 26px 17px; background: var(--papel); color: var(--caneta); clip-path: polygon(0 5%, 9% 1%, 20% 5%, 33% 0, 47% 4%, 60% 1%, 74% 5%, 88% 0, 100% 4%, 98% 30%, 100% 62%, 98% 96%, 86% 100%, 71% 95%, 57% 100%, 42% 96%, 28% 100%, 13% 95%, 1% 99%, 2% 66%, 0 34%); transform: rotate(5deg); }
+.st-preco--papel .preco { font: 700 3.1rem/0.9 Mao, cursive; }
+.st-preco--papel .volta { position: absolute; inset: 6px 7px; width: calc(100% - 14px); height: calc(100% - 12px); fill: none; stroke: var(--marcador); stroke-width: 4; stroke-linecap: round; }
+.st-preco--papel .volta path { stroke-dasharray: 1; animation: st-risca 0.6s 0.55s ease-out both; }
+@keyframes st-risca { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.st-marcas { display: flex; flex-wrap: wrap; gap: 6px; }
+.st-marcas .marca { background: var(--creme); color: var(--preto); box-shadow: none; }
+.st-marcas .marca--promo { background: var(--laranja); }
+.st-gancho { font: 700 1.5rem/1.05 Mao, cursive; color: var(--creme); }
+.st-desc { font-size: 0.9375rem; line-height: 1.36; font-weight: 500; max-width: 40ch; text-wrap: pretty; }
+.st-desc, .st-gancho, .st-marcas { animation: st-sobe 0.5s 0.1s var(--sai) both; }
+@keyframes st-sobe { from { transform: translate3d(0, 18px, 0); opacity: 0; } }
+
+/* vários na mesma foto: lista com preços */
+.st-lista { width: 100%; display: grid; animation: st-sobe 0.5s 0.1s var(--sai) both; }
+.st-lista button { width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 14px; text-align: left; font: italic 900 1.5rem/1 Cartaz, Impact, sans-serif; font-stretch: var(--estreita); text-transform: uppercase; box-shadow: 0 1px 0 var(--fio); }
+.st-lista li:last-child button { box-shadow: none; }
+.st-lista .preco { font-size: 1.7rem; }
+
+/* em cima: barrinhas, quem postou, pausar e fechar */
+.st-topo { position: absolute; z-index: 6; inset: 0 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 9px) 10px 0; transition: opacity 0.2s; }
+.st-barras { display: flex; gap: 3px; }
+.st-barras i { flex: 1; height: 2.5px; border-radius: 3px; background: rgb(255 255 255 / 0.36); overflow: hidden; }
+.st-barras b { display: block; width: 100%; height: 100%; border-radius: inherit; background: #fff; transform: scaleX(0); transform-origin: 0 50%; }
+.st-barras .cheia b { transform: none; }
+.st-quem { display: flex; align-items: center; margin-top: 7px; }
+.st-quem > img { width: 38px; height: 38px; margin-right: 10px; border-radius: 50%; background: var(--disco); object-fit: contain; }
+.st-quem p { flex: 1; min-width: 0; font-size: 0.9375rem; line-height: 1.22; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: rgb(255 255 255 / 0.74); }
+.st-quem p b { font-weight: 700; color: #fff; margin-right: 0.25em; }
+.st-quem small { display: flex; align-items: center; gap: 6px; font-size: 0.8125rem; color: #fff; overflow: hidden; text-overflow: ellipsis; }
+.st-quem button { flex: none; width: 44px; height: 44px; display: grid; place-items: center; color: #fff; }
+.st-quem button svg { width: 24px; }
+.st-quem button:last-child svg { width: 28px; }
+.st-ico-toca, .pausado .st-ico-pausa { display: none; }
+.pausado .st-ico-toca { display: block; }
+.st-som { display: inline-flex; align-items: flex-end; gap: 2px; height: 10px; }
+.st-som i { width: 2.5px; height: 100%; background: currentColor; border-radius: 1px; transform-origin: 0 100%; animation: st-som 0.9s ease-in-out infinite alternate; }
+.st-som i:nth-child(2) { animation-delay: -0.35s; } .st-som i:nth-child(3) { animation-delay: -0.62s; }
+@keyframes st-som { from { transform: scaleY(0.25); } }
+
+/* embaixo: onde lá fica o "responder", aqui fica o "quero" */
+.st-pe { position: absolute; z-index: 6; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 8px; padding: 0 14px calc(env(safe-area-inset-bottom, 0px) + 14px); transition: opacity 0.2s; }
+.st--fora .st-pe { top: var(--a); bottom: 0; align-items: center; padding-top: 6px; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); }
+.st-quero { flex: 1; min-width: 0; min-height: 56px; padding-inline: 0.4em; border-radius: 99px; font-size: min(1.6rem, calc(var(--l) * 0.068)); white-space: nowrap; }
+.st-quero.foi { --cor: var(--creme); }
+.st-redondo { flex: none; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; color: #fff; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.45); background: rgb(11 6 4 / 0.35); transition: transform 0.3s var(--quica); }
+.st-redondo:active { transform: scale(0.9); }
+.st-redondo svg { width: 27px; }
+.st-redondo.foi { background: #2f7d3a; box-shadow: none; }
+
+/* segurou: some tudo, fica só a foto */
+.stories.segura .st-topo, .stories.segura .st-pe { opacity: 0; }
+.stories.parado .st-foto, .stories.parado .st-som i, .stories.parado .st-preco svg { animation-play-state: paused; }
+.stories.esperando .st-barras .agora { animation: st-espera 0.8s ease-in-out infinite alternate; }
+@keyframes st-espera { to { background: rgb(255 255 255 / 0.7); } }
+.st-festa { position: fixed; z-index: 20; width: 44px; color: var(--laranja); pointer-events: none; }
+
+/* no computador: o quadro no meio, os destaques vizinhos dos lados */
+.st-viz, .st-seta { display: none; }
+@media (min-width: 900px) {
+  .st-palco { top: 50%; height: var(--a); margin-top: calc(var(--a) / -2); }
+  .st-cartao { border-radius: 14px; }
+  .st-face::after { border-radius: 14px; }
+  .stories .st-viz:not([hidden]) { position: absolute; display: block; top: 50%; left: calc(50% + var(--l) / 2 + 118px); width: calc(var(--l) * 0.44); height: calc(var(--a) * 0.44); margin-top: calc(var(--a) * -0.22); border-radius: 10px; overflow: hidden; background: var(--brasa); }
+  .stories .st-viz--antes:not([hidden]) { left: auto; right: calc(50% + var(--l) / 2 + 118px); }
+  .st-viz > img { width: 100%; height: 100%; object-fit: cover; opacity: 0.42; transition: opacity 0.3s; }
+  .st-viz:hover > img { opacity: 0.7; }
+  .st-viz span { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; font: italic 900 1.7rem/1 Cartaz, Impact, sans-serif; font-stretch: var(--estreita); text-transform: uppercase; }
+  .st-viz span img { width: 74px; height: 74px; border-radius: 50%; background: var(--disco); box-shadow: 0 0 0 3px var(--preto), 0 0 0 6px var(--laranja); }
+  .st-seta { position: absolute; display: grid; place-items: center; top: 50%; left: calc(50% + var(--l) / 2 + 34px); width: 50px; height: 50px; margin-top: -25px; border-radius: 50%; background: var(--creme); color: var(--preto); transition: transform 0.3s var(--quica); }
+  .st-seta--antes { left: auto; right: calc(50% + var(--l) / 2 + 34px); }
+  .st-seta svg { width: 26px; }
+  .st-seta--antes svg { rotate: 180deg; }
+  .st-seta:hover { transform: scale(1.12); }
+  .st-nome { left: 26px; right: 26px; }
+  .st-baixo { left: 26px; right: 26px; }
+}
+@media (max-width: 1180px) { .stories .st-viz { display: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+  .st-palco, .stories.saindo .st-palco, .stories::backdrop, .st-quadro, .st-foto, .st-nome .cartaz, .st-preco, .st-preco *, .st-desc, .st-gancho, .st-marcas, .st-lista, .st-som i { animation: none !important; }
+}

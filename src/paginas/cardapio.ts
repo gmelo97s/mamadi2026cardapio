@@ -54,9 +54,19 @@ const categoria = (c: Categoria) => `<section class="cat${c.lista ? " cat--lista
 <div class="cat-corpo">${corpo(c)}</div>
 </section>`;
 
-const trilho = `<nav class="trilho" id="trilho" aria-label="Partes do cardápio"><div class="trilho-rola" id="trilho-rola">
-${(["comer", "beber"] as const).map((g) => `<a class="trilho-grupo" href="#${g}" data-vai="${g}"><span>${g === "comer" ? "Comer" : "Beber"}</span></a>${categorias.filter((c) => c.grupo === g).map((c) => `<a class="trilho-item" href="#${c.id}" data-vai="${c.id}"><span class="ti-disco"><img src="/selos/p/${c.id}.webp" width="132" height="132" alt=""></span><b>${c.curto}</b></a>`).join("")}`).join("")}
-</div></nav>`;
+/* Destaques: cada parte do cardápio abre em stories. */
+const destaques = `<nav class="destaques" aria-label="Fotos de cada parte do cardápio"><ul class="dq-rola" id="destaques">
+${categorias.map((c) => `<li><button class="dq" type="button" data-story="${c.id}" aria-label="Ver as fotos: ${c.nome}"><span class="dq-anel"><span class="dq-disco"><img src="/selos/p/${c.id}.webp" width="132" height="132" alt=""></span></span><b>${c.curto}</b></button></li>`).join("")}
+</ul></nav>`;
+
+/* Abas: acompanham a rolagem e levam a cada parte. */
+const abas = `<nav class="abas" id="abas" aria-label="Partes do cardápio"><div class="abas-rola" id="abas-rola">${categorias.map((c) => `<a href="#${c.id}" data-vai="${c.id}">${c.curto}</a>`).join("")}</div></nav>`;
+
+const passo = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>`;
+const stories = `<dialog class="stories" id="stories" aria-label="Fotos do cardápio"><p class="so-leitor" id="st-aviso" aria-live="polite"></p>
+<button class="st-viz st-viz--antes" type="button" data-vira="-1" hidden></button><button class="st-seta st-seta--antes" type="button" data-passo="-1" aria-label="Voltar um">${passo}</button>
+<svg class="defs" width="0" height="0" aria-hidden="true"><path id="st-arco" d="M70 17a53 53 0 1 1-.1 0"/></svg><div class="st-palco"></div>
+<button class="st-seta" type="button" data-passo="1" aria-label="Passar um">${passo}</button><button class="st-viz" type="button" data-vira="1" hidden></button></dialog>`;
 
 const ficha = `<dialog class="folha folha--item" id="ficha" aria-labelledby="f-nome">
 <button class="fecha" type="button" data-fecha aria-label="Fechar">${icone.fecha}</button>
@@ -73,10 +83,11 @@ ${cartaz("p", ["Vai comer", "><em>o quê?</em>"], { risco: 0, classe: "porta-tit
 <div class="porta-busca"><button type="button" data-abre="busca" data-escreve>pede que eu acho</button><button type="button" data-abre="busca" data-voz aria-label="Falar com a Mamadi">${icone.mic}</button></div>
 <p class="porta-hora etiqueta" id="porta-hora"></p>
 <div class="porta-rosto" aria-hidden="true">${rosto("porta-mascote", "riso")}</div></section>
-${trilho}
+${destaques}
+${abas}
 ${comer.map(categoria).join("\n")}
 <section class="virada" id="beber" aria-hidden="true"><div class="virada-tela">${cartaz("p", ["Agora", "><em>bebe.</em>"], { risco: 1 })}</div></section>
 ${beber.map(categoria).join("\n")}
 <section class="saideira">${cartaz("p", ["Comeu?", "Bebeu?", "><em>Fala a verdade.</em>"], { risco: 2 })}<a class="botao" href="/#nota">Avaliar</a><a class="botao botao--vazado" href="${links.ifood}" target="_blank" rel="noopener">${icone.moto}Pedir no iFood</a></section>
 </main>
-${rodape()}${barra("cardapio")}${menu()}${busca()}${comanda()}${ficha}`;
+${rodape()}${barra("cardapio")}${menu()}${busca()}${comanda()}${stories}${ficha}`;
