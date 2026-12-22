@@ -46,13 +46,13 @@ const comidinhas = `<section class="pregao" id="comidinhas" aria-labelledby="t-c
 <div class="painel-tit">${cartaz("h3", ["Fim de semana", "tem churrasco."], { risco: 1 })}</div>
 <div class="prato" data-roda><img src="/selos/prato-churrasco.webp" width="900" height="900" loading="lazy" decoding="async" alt="Prato de churrasco com arroz, farofa, vinagrete e feijão"></div>
 <div class="bilhete"><p>1 churrasco<br>da Mamadi</p><p class="bilhete-preco">R$ ${precoCurto(churrasco.preco!)}${volta()}</p></div>
-<p class="painel-pe">Sábado e domingo • 12h às 19h</p>
+<p class="painel-pe">12h às 19h</p>
 </a>
 <a class="painel painel--barro" href="/cardapio#${baiao.id}" data-painel>
 <div class="painel-tit">${cartaz("h3", ["Domingo", '<span class="tem">tem</span> <em>baião.</em>'], { risco: false })}</div>
 <div class="prato" data-roda><img src="/selos/prato-baiao.webp" width="900" height="900" loading="lazy" decoding="async" alt="Baião de dois com queijo coalho, contra-filé e mandioca frita"></div>
 <div class="carimbo"><span>Serve 2</span>${risco(2)}<b><small>R$</small>${precoCurto(baiao.preco!)}</b></div>
-<p class="painel-pe">Domingo • 12h às 19h</p>
+<p class="painel-pe">12h às 19h</p>
 </a>
 </div>
 </section>`;

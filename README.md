@@ -40,6 +40,8 @@ Itens com `confirmar: true` aparecem com o aviso "Confirma com a equipe se tá v
 
 Qualquer nota mostra os dois caminhos, com o mesmo tamanho: Google e WhatsApp da casa. A nota só muda qual vem primeiro. Esconder o Google de quem deu nota baixa, pedir só nota boa ou dar brinde em troca é proibido e pode derrubar a ficha: [regra do Google](https://support.google.com/contributionpolicy/answer/7400114).
 
+Para imprimir num QR na mesa ou na conta: https://mamadi2026cardapio.vercel.app/avaliar cai direto nas estrelas. O QR do cardápio é https://mamadi2026cardapio.vercel.app/cardapio.
+
 ## Imagens
 
 As fotos da Mamadi e da fachada são da casa. As fotos dos itens são ilustrativas, geradas por IA a partir da descrição de cada item, e estão avisadas no site. Conforme as fotos reais ficarem prontas, é só trocar os arquivos.

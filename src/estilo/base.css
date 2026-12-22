@@ -29,9 +29,10 @@
   --sai: cubic-bezier(0.16, 1, 0.3, 1);
   --quica: cubic-bezier(0.34, 1.56, 0.64, 1);
   --topo: calc(env(safe-area-inset-top, 0px) + 64px);
-  --barra: 0px;
+  --barra: calc(env(safe-area-inset-bottom, 0px) + 98px); /* o que a barra de baixo e o botão da Mamadi ocupam; no computador ela fica no canto */
   color-scheme: dark;
 }
+@media (min-width: 900px) { :root { --barra: 0px; } }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--preto); overflow-x: hidden; overflow-x: clip; -webkit-text-size-adjust: 100%; scrollbar-color: #5a3a22 var(--preto); }
