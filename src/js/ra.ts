@@ -85,6 +85,7 @@ async function naTela(id: string): Promise<void> {
   const { visor } = await import("./visor.ts");
   vista?.larga();
   vista = await visor($("#mesa-tela")!);
+  if (!d.open || d.classList.contains("saindo")) { vista.larga(); vista = undefined; return; } // fechou antes de carregar
   await vista.mostra(id);
   $(".mesa-espera")?.remove();
 }

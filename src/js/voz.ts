@@ -13,24 +13,24 @@ const w = window as unknown as { SpeechRecognition?: FalaCtor; webkitSpeechRecog
 const Reconhece = w.SpeechRecognition ?? w.webkitSpeechRecognition;
 export const temVoz = !!Reconhece;
 
-/** Escuta uma frase. Devolve uma função que para. */
-export function escuta(o: { parcial: (t: string) => void; fim: (t: string) => void; erro: (motivo: "negado" | "silencio" | "falhou") => void; comecou?: () => void }): () => void {
+/** Escuta uma frase. Devolve uma função que para; com `true`, joga fora o que ouviu. */
+export function escuta(o: { parcial: (t: string) => void; fim: (t: string) => void; erro: (motivo: "negado" | "silencio" | "falhou") => void; comecou?: () => void }): (joga?: boolean) => void {
   if (!Reconhece) { o.erro("falhou"); return () => {}; }
   const r = new Reconhece();
-  let texto = "", errou = false;
+  let texto = "", errou = false, jogou = false;
   r.lang = "pt-BR"; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
   r.onstart = () => o.comecou?.();
-  r.onresult = (e) => { texto = Array.from(e.results, (x) => x[0].transcript).join(" ").trim(); o.parcial(texto); };
-  r.onerror = (e) => { if (e.error === "aborted") return; errou = true; o.erro(/not-allowed|service/.test(e.error) ? "negado" : e.error === "no-speech" ? "silencio" : "falhou"); };
-  r.onend = () => { if (errou) return; if (texto) o.fim(texto); else o.erro("silencio"); };
+  r.onresult = (e) => { if (jogou) return; texto = Array.from(e.results, (x) => x[0].transcript).join(" ").trim(); o.parcial(texto); };
+  r.onerror = (e) => { if (jogou || e.error === "aborted") return; errou = true; o.erro(/not-allowed|service/.test(e.error) ? "negado" : e.error === "no-speech" ? "silencio" : "falhou"); };
+  r.onend = () => { if (errou || jogou) return; if (texto) o.fim(texto); else o.erro("silencio"); };
   try { r.start(); } catch { o.erro("falhou"); }
-  return () => { try { r.stop(); } catch { /* já parou */ } };
+  return (joga = false) => { jogou = joga; try { if (joga) r.abort(); else r.stop(); } catch { /* já parou */ } };
 }
 
 const d = $<HTMLDialogElement>("#busca")!, q = $<HTMLInputElement>("#busca-q")!, res = $("#busca-res")!, ideias = $("#busca-ideias")!, fala = $("#busca-fala")!;
 const cara = $("#busca-rosto .mascote");
 const noCardapio = !!$("#ficha");
-let para: (() => void) | undefined;
+let para: ((joga?: boolean) => void) | undefined;
 
 const diz = (a: string, b: string, h = "sorriso") => { fala.innerHTML = `${a} <em>${b}</em>`; humor(cara, h); };
 const item = (i: Item) => `<li><a href="/cardapio#${i.id}" data-item="${i.id}"><img src="/fotos/p/${i.foto}.webp" width="76" height="86" loading="lazy" alt=""><span><b>${i.nome}</b><small>${i.diva ? i.diva.artista : i.desc ?? i.un ?? catPorId.get(i.cat)!.nome}</small></span>${precoDe(i)}</a></li>`;
@@ -80,7 +80,7 @@ export function abreBusca(o: { ouvir?: boolean; diz?: string } = {}): void {
 }
 
 $("#busca-form")!.addEventListener("submit", (e) => { e.preventDefault(); q.blur(); procura(q.value, true); });
-q.addEventListener("input", () => { if (para) { para(); solta(); } procura(q.value); const r = q.getBoundingClientRect(); olha(r.left + 20 + q.value.length * 9, r.top); });
+q.addEventListener("input", () => { if (para) { para(true); solta(); } procura(q.value); const r = q.getBoundingClientRect(); olha(r.left + 20 + q.value.length * 9, r.top); });
 $("#busca-mic")!.addEventListener("click", ouve);
 ideias.addEventListener("click", (e) => { const b = (e.target as Element).closest("button"); if (b) { q.value = b.textContent!; procura(q.value, true); } });
 res.addEventListener("click", (e) => {
@@ -89,5 +89,5 @@ res.addEventListener("click", (e) => {
   e.preventDefault(); e.stopPropagation();
   document.dispatchEvent(new CustomEvent("pede", { detail: a.dataset["item"] }));
 });
-d.addEventListener("fechou", () => { para?.(); solta(); });
+d.addEventListener("fechou", () => { para?.(true); solta(); });
 export { fecha };
