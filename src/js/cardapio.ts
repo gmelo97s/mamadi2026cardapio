@@ -1,0 +1,94 @@
+import { avisoCozinha } from "../dados/casa.ts";
+import { itemPorId, itens } from "../dados/cardapio.ts";
+import { $, $$, abre, calmo, cena, comeca, trecho, sai, vai } from "./comum.ts";
+import { abreFicha } from "./ficha.ts";
+
+comeca();
+
+/* Tocar em qualquer item abre a ficha. */
+document.addEventListener("click", (e) => {
+  const a = (e.target as Element).closest<HTMLAnchorElement>("a[data-item]");
+  if (!a || e.ctrlKey || e.metaKey) return;
+  e.preventDefault();
+  abreFicha(a.dataset["item"]!, a.closest("dialog") ? null : $<HTMLImageElement>("img", a));
+});
+document.addEventListener("pede", (e) => pede((e as CustomEvent<string>).detail));
+
+function pede(id: string): void {
+  if (id === "busca") { void import("./voz.ts").then((m) => m.abreBusca()); return; }
+  if (itemPorId.has(id)) { abreFicha(id); return; }
+  if (document.getElementById(id)) vai(id);
+}
+
+/* Trilho: acende o selinho da parte que está na tela. */
+const rola = $("#trilho-rola")!;
+const links = new Map($$<HTMLAnchorElement>("[data-vai]", rola).map((a) => [a.dataset["vai"]!, a]));
+let ativo = "";
+function acende(id: string): void {
+  if (id === ativo) return;
+  links.get(ativo)?.classList.remove("ativo");
+  links.get(ativo)?.removeAttribute("aria-current");
+  ativo = id;
+  const a = links.get(id);
+  if (!a) return;
+  a.classList.add("ativo");
+  a.setAttribute("aria-current", "true");
+  rola.scrollTo({ left: a.offsetLeft - (rola.clientWidth - a.offsetWidth) / 2, behavior: calmo ? "instant" : "smooth" });
+}
+const cats = $$("[data-cat]");
+const qual = new IntersectionObserver((l) => l.forEach((e) => { if (e.isIntersecting) acende((e.target as HTMLElement).dataset["cat"]!); }), { rootMargin: "-34% 0px -62% 0px" });
+const perto = new IntersectionObserver((l) => l.forEach((e) => e.target.classList.toggle("perto", e.isIntersecting)), { rootMargin: "120px" });
+cats.forEach((c) => { qual.observe(c); perto.observe(c); });
+
+/* Hora da cozinha e ideias que se revezam no campo de busca. */
+const hora = $("#porta-hora")!, aviso = avisoCozinha();
+hora.textContent = aviso.texto;
+hora.classList.toggle("aberta", aviso.aberta);
+const ideia = $("#porta-ideia")!, frases = ["fala que eu acho", "tô com fome", "drink da Beyoncé", "tenho 30 reais", "algo sem carne", "pra dividir em 4"];
+let k = 0;
+if (!calmo) setInterval(() => { if (document.hidden || scrollY > innerHeight) return; const b = ideia.parentElement!; b.classList.add("troca"); setTimeout(() => { ideia.textContent = frases[++k % frases.length]!; b.classList.remove("troca"); }, 300); }, 2800);
+
+if (!calmo) {
+  /* A foto do pôster anda um pouco mais devagar que a página. */
+  $$(".poster").forEach((p) => { const i = $("img", p)!; cena(p, "passa", (t) => { i.style.transform = `scale(1.12) translate3d(0,${((t - 0.5) * 9).toFixed(2)}%,0)`; }); });
+  const [a, b] = $$(".virada .l"), r = $(".virada .risco")!;
+  cena($(".virada"), "passa", (t) => {
+    const x = sai(trecho(t, 0.18, 0.5));
+    a!.style.transform = `translate3d(${(1 - x) * -90}vw,0,0)`;
+    b!.style.transform = `translate3d(${(1 - x) * 90}vw,0,0)`;
+    r.style.clipPath = `inset(0 ${(1 - trecho(t, 0.46, 0.6)) * 100}% 0 0)`;
+  });
+}
+
+/* Em telas grandes, passar o mouse na lista troca a foto do lado. */
+$$(".tipos").forEach((t) => {
+  const f = $(".tipos-foto", t)!;
+  t.addEventListener("pointerover", (e) => {
+    const n = (e.target as Element).closest<HTMLElement>("[data-foto]")?.dataset["foto"];
+    if (!n || e.pointerType !== "mouse") return;
+    const src = `/fotos/${n}.webp`, de = f.lastElementChild as HTMLImageElement;
+    if (de.getAttribute("src") === src) return;
+    const i = new Image(704, 880);
+    i.alt = ""; i.src = src;
+    void i.decode().then(() => { f.append(i); void i.animate([{ opacity: 0, transform: "scale(1.06)" }, { opacity: 1, transform: "none" }], { duration: calmo ? 1 : 420, easing: "ease-out" }).finished.then(() => { while (f.children.length > 1) f.firstElementChild!.remove(); }); }).catch(() => {});
+  });
+});
+
+/* Na página do cardápio, o hambúrguer da barra abre o menu. */
+$(".barra-item[aria-current]")?.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); abre("menu"); });
+
+/* Quem leu o código no computador chega aqui já com o item aberto e o botão da mesa chamando. */
+const pedido = new URLSearchParams(location.search), mesa = pedido.get("mesa"), daMesa = mesa && itens.find((i) => i.ra === mesa);
+if (daMesa) {
+  history.replaceState(null, "", "/cardapio");
+  abreFicha(daMesa.id);
+  if (pedido.has("visor")) void import("./ra.ts").then((m) => m.naMesa(mesa, true));
+  else $(".ficha-mesa")?.classList.add("chama");
+}
+
+/* Endereço com # : parte do cardápio, item ou busca. */
+const id = daMesa ? "" : decodeURIComponent(location.hash.slice(1));
+if (id) {
+  if (document.getElementById(id) && !itemPorId.has(id)) requestAnimationFrame(() => document.getElementById(id)!.scrollIntoView({ behavior: "instant" }));
+  else { history.replaceState(null, "", "/cardapio"); $(`#i-${CSS.escape(id)}`)?.scrollIntoView({ behavior: "instant", block: "center" }); pede(id); }
+}

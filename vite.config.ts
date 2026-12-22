@@ -1,30 +1,28 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
-import { readFileSync } from "node:fs";
+import { basename } from "node:path";
+import { defineConfig, type Plugin } from "vite";
+import { cabeca } from "./src/paginas/cabeca.ts";
+import { paginaCardapio } from "./src/paginas/cardapio.ts";
+import { paginaInicio } from "./src/paginas/inicio.ts";
 
-/** A tela de carregamento (index.html) desenha a mesma garrafa do olho da abertura, sem esperar o JavaScript. */
-const garrafaNoBoot = {
-  name: "garrafa-no-boot",
-  transformIndexHtml(html: string) {
-    const svg = readFileSync(new URL("./src/components/intro/garrafa-olho.svg", import.meta.url), "utf8");
-    return html.replace("<!--garrafa-olho-->", svg.replace(/\n\s*/g, " "));
+/* As páginas saem prontas da publicação: o texto e o cardápio inteiro já estão no HTML, antes do JavaScript. */
+const paginas: Record<string, { corpo: () => string; nome: "inicio" | "cardapio" }> = {
+  "index.html": { corpo: paginaInicio, nome: "inicio" },
+  "cardapio.html": { corpo: paginaCardapio, nome: "cardapio" },
+};
+
+const prontas: Plugin = {
+  name: "mamadi-paginas",
+  transformIndexHtml: {
+    order: "pre",
+    handler(html, ctx) {
+      const p = paginas[basename(ctx.filename)];
+      return p ? html.replace("<!--cabeca-->", () => cabeca(p.nome)).replace("<!--corpo-->", () => p.corpo()) : html;
+    },
   },
 };
 
 export default defineConfig({
-  plugins: [react(), garrafaNoBoot],
-  server: { host: true },
-  build: {
-    target: "es2022",
-    chunkSizeWarningLimit: 700,
-    cssCodeSplit: true,
-    rollupOptions: {
-      output: {
-        // O 3D da tampinha fica num pedaço separado: o cardápio carrega primeiro.
-        manualChunks(id) {
-          if (id.includes("node_modules/three")) return "three";
-        },
-      },
-    },
-  },
+  plugins: [prontas],
+  appType: "mpa",
+  build: { target: "es2022", cssMinify: true, rollupOptions: { input: { inicio: "index.html", cardapio: "cardapio.html" } } },
 });

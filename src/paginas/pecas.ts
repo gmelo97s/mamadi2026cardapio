@@ -1,0 +1,122 @@
+import { casa, links } from "../dados/casa.ts";
+import type { Item } from "../dados/tipos.ts";
+import { larguraCartaz } from "../marca/letras.ts";
+import { hamburguer, logo, mascote } from "../marca/logo.ts";
+import { risco, volta } from "../marca/pincel.ts";
+
+/* Peças usadas nas duas páginas: topo, barra de baixo, busca por voz, comanda, preço e título. */
+
+export const reais = (c: number) => (c / 100).toFixed(2).replace(".", ",");
+/** R$ 25 ou R$ 29,90: sem centavos quando é redondo. */
+export const precoCurto = (c: number) => (c % 100 ? reais(c) : String(c / 100));
+export const preco = (c: number, classe = "") => `<span class="preco ${classe}"><small>R$</small>${precoCurto(c)}</span>`;
+export const precoDe = (i: Item, classe = "") =>
+  i.variantes ? `<span class="preco-de"><span class="etq">a partir de</span>${preco(Math.min(...i.variantes.map((v) => v.preco)), classe)}</span>` : preco(i.preco ?? 0, classe);
+
+/** Quebra um nome em duas partes, creme e laranja, como nos cartazes do feed. */
+export function doisTons(nome: string): [string, string] {
+  const p = nome.split(" ");
+  if (p.length === 1) return [nome, ""];
+  let melhor = 1, dif = Infinity;
+  for (let i = 1; i < p.length; i++) {
+    const a = p.slice(0, i).join(" ").length, b = p.slice(i).join(" ").length;
+    const curta = (p[i - 1] ?? "").length <= 2 ? 3 : 0; // não termina a linha em "de", "do", "e"
+    const d = Math.abs(a - b) + curta;
+    if (d < dif) { dif = d; melhor = i; }
+  }
+  return [p.slice(0, melhor).join(" "), p.slice(melhor).join(" ")];
+}
+
+/** Quebra um nome comprido em duas ou três linhas parecidas; a última sai em laranja. */
+export function linhasNome(nome: string): string[] {
+  const p = nome.split(" ");
+  if (p.length === 1) return [`<em>${nome}</em>`];
+  let melhor = [nome], nota = Infinity;
+  const tenta = (l: string[]) => {
+    const solta = l.slice(0, -1).filter((x) => /(^| )(de|da|do|e|o|a|ou|com|em)$/i.test(x)).length;
+    const n = Math.max(...l.map(larguraCartaz)) * (1 + l.length * 0.16) + solta * 0.8;
+    if (n < nota) { nota = n; melhor = l; }
+  };
+  for (let i = 1; i < p.length; i++) {
+    tenta([p.slice(0, i).join(" "), p.slice(i).join(" ")]);
+    for (let j = i + 1; j < p.length; j++) tenta([p.slice(0, i).join(" "), p.slice(i, j).join(" "), p.slice(j).join(" ")]);
+  }
+  return melhor.map((l, i) => (i === melhor.length - 1 ? `<em>${l}</em>` : l));
+}
+
+/** Título de cartaz. Cada linha pode ter <em> para sair em laranja. O corpo da letra se ajusta para a linha mais larga caber. */
+export function cartaz(tag: "h1" | "h2" | "h3" | "p", linhas: string[], o: { classe?: string; risco?: number | false; leitor?: string } = {}) {
+  const txt = linhas.map((l) => (l.startsWith(">") ? `<span class="l recuo"><span class="p">${l.slice(1)}</span></span>` : `<span class="l"><span class="p">${l}</span></span>`)).join(" ");
+  const u = Math.max(...linhas.map((l) => (l.startsWith(">") ? 0.28 + larguraCartaz(l.slice(1)) : larguraCartaz(l))));
+  return `<${tag} class="cartaz ${o.classe ?? ""}" style="--u:${(u * 1.012).toFixed(2)}">${o.leitor ? `<span class="so-leitor">${o.leitor}</span><span aria-hidden="true">${txt}</span>` : txt}${o.risco === false ? "" : risco(o.risco ?? 0)}</${tag}>`;
+}
+
+export const icone = {
+  mic: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5v3"/></svg>`,
+  pino: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8c-4.4 0-8 3.5-8 7.9 0 5.7 8 12.6 8 12.6s8-6.9 8-12.6c0-4.4-3.6-7.9-8-7.9Zm0 11a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4Z"/></svg>`,
+  mais: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>`,
+  menos: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>`,
+  fecha: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>`,
+  volta: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7"/></svg>`,
+  cubo: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7ZM3.5 7l8.5 4.6L20.5 7M12 11.6v9.9"/></svg>`,
+  manda: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7 12 2.8 16.5 7M5 12v8.2h14V12"/></svg>`,
+  lista: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.8h14v18l-2.4-1.6-2.3 1.6-2.3-1.6-2.3 1.6-2.3-1.6L5 20.8ZM8.5 8h7M8.5 12h7"/></svg>`,
+  whats: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.5-.7-2.4-1.3-3.4-3-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.5L9.5 7.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>`,
+  google: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.9a5 5 0 0 1-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.7 3.3-7.9Z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.5-2.7c-1 .7-2.3 1-3.8 1-2.9 0-5.3-1.9-6.2-4.5H2.2v2.8A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7.1H2.2a11 11 0 0 0 0 9.8l3.6-2.8Z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.6l3.2-3.1A11 11 0 0 0 2.2 7.1l3.6 2.8C6.7 7.3 9.1 5.4 12 5.4Z"/></svg>`,
+  insta: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>`,
+  moto: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l-1.3 12.5H5.3ZM8.5 8V6.5a3.5 3.5 0 0 1 7 0V8M8.5 12.5c1 2.8 6 2.8 7 0"/></svg>`,
+};
+
+export const topo = (inicio: boolean) => `<header class="topo" id="topo">
+<a class="topo-marca" href="/" aria-label="Mamadi Food, início"${inicio ? ' data-topo' : ""}>${logo("logo-mini", "")}<span class="etiqueta etiqueta--linha">Mamadi</span></a>
+<button class="menu-botao" type="button" id="abre-menu" aria-haspopup="dialog" aria-controls="menu" aria-label="Abrir menu"><svg viewBox="430 895 222 185" aria-hidden="true">${hamburguer}</svg></button>
+</header>`;
+
+export const menu = () => `<dialog class="folha folha--menu" id="menu" aria-label="Menu">
+<button class="fecha" type="button" data-fecha aria-label="Fechar menu">${icone.fecha}</button>
+<nav class="menu-links">
+<a href="/cardapio#comer"><span>Comer</span></a>
+<a href="/cardapio#beber"><span>Beber</span></a>
+<button type="button" data-abre="busca"><span>Falar</span></button>
+<a href="/#casa"><span>A casa</span></a>
+<a href="/#nota"><span>Avaliar</span></a>
+</nav>
+<div class="menu-pe"><a class="botao" href="${links.ifood}" target="_blank" rel="noopener">${icone.moto}Pedir no iFood</a><a class="etiqueta" href="${links.instagram}" target="_blank" rel="noopener">@${casa.instagram}</a><a class="etiqueta" href="${links.mapa}" target="_blank" rel="noopener">Como chegar</a></div>
+</dialog>`;
+
+/** Barra de baixo no celular: cardápio, a Mamadi que escuta, iFood. */
+export const barra = (pagina: "inicio" | "cardapio") => `<nav class="barra" id="barra" aria-label="Atalhos">
+<a class="barra-item" href="${pagina === "inicio" ? "/cardapio" : "#comer"}"${pagina === "cardapio" ? ' aria-current="page"' : ""}><svg viewBox="430 895 222 185" fill="currentColor" aria-hidden="true">${hamburguer}</svg><span>${pagina === "inicio" ? "Cardápio" : "Menu"}</span></a>
+<button class="barra-voz" type="button" data-abre="busca" data-voz aria-label="Falar o que você quer">${mascote("", "sorriso")}<i>${icone.mic}</i></button>
+<a class="barra-item" href="${links.ifood}" target="_blank" rel="noopener">${icone.moto}<span>iFood</span></a>
+</nav>
+<button class="mesa-pilula" type="button" id="mesa-pilula" data-abre="comanda" hidden>${icone.lista}<span class="mp-n">0</span><span class="mp-t"></span></button>`;
+
+export const busca = () => `<dialog class="folha folha--busca" id="busca" aria-label="Fala com a Mamadi">
+<button class="fecha" type="button" data-fecha aria-label="Fechar">${icone.fecha}</button>
+<div class="busca-cab">
+<div class="busca-rosto" id="busca-rosto"><span class="ondas" aria-hidden="true"><i></i><i></i><i></i></span>${mascote("", "sorriso")}</div>
+<p class="cartaz busca-fala" id="busca-fala" aria-live="polite">Fala, <em>meu bem.</em></p>
+</div>
+<form class="busca-campo" id="busca-form" role="search"><input id="busca-q" name="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="escreve aqui, se preferir" aria-label="O que você quer?"><button type="button" class="busca-mic" id="busca-mic" aria-label="Falar">${icone.mic}</button></form>
+<div class="busca-ideias" id="busca-ideias"></div>
+<ul class="busca-res" id="busca-res" aria-live="polite"></ul>
+</dialog>`;
+
+export const comanda = () => `<dialog class="folha folha--comanda" id="comanda" aria-label="Sua comanda">
+<div class="nota-papel">
+<button class="fecha" type="button" data-fecha aria-label="Fechar">${icone.fecha}</button>
+<p class="np-tit">Comanda da mesa</p>
+<ul class="np-itens" id="np-itens"></ul>
+<div class="np-total"><span>Total</span><b id="np-total">R$ 0</b>${volta()}</div>
+<div class="np-racha" id="np-racha"><span>Racha em</span><button type="button" data-racha="-1" aria-label="Menos uma pessoa">${icone.menos}</button><b id="np-n">1</b><button type="button" data-racha="1" aria-label="Mais uma pessoa">${icone.mais}</button><span id="np-cada"></span></div>
+<p class="np-aviso">É a sua lista. O pedido é com a gente, na mesa ou no balcão.</p>
+</div>
+<div class="np-acoes"><button class="botao" type="button" id="np-mostra">Mostrar pra equipe</button><button class="botao botao--vazado" type="button" id="np-limpa">Limpar</button></div>
+</dialog>`;
+
+export const rodape = () => `<footer class="rodape">
+<p>${casa.rua}, ${casa.bairro}. ${casa.cidade}, ${casa.cep}</p>
+<p>Fotos ilustrativas. Preços podem mudar sem aviso.</p>
+<p>Venda e consumo de bebida alcoólica só para maiores de 18 anos. Bebeu, não dirige. Ouviu?</p>
+</footer>`;
