@@ -92,3 +92,10 @@ if (id) {
   if (document.getElementById(id) && !itemPorId.has(id)) requestAnimationFrame(() => document.getElementById(id)!.scrollIntoView({ behavior: "instant" }));
   else { history.replaceState(null, "", "/cardapio"); $(`#i-${CSS.escape(id)}`)?.scrollIntoView({ behavior: "instant", block: "center" }); pede(id); }
 }
+/* Alguém mandou o link de um item e o cardápio já estava aberto nesta aba. */
+addEventListener("hashchange", () => {
+  const novo = decodeURIComponent(location.hash.slice(1));
+  if (history.state || !itemPorId.has(novo)) return; // voltar e avançar guardam estado; link novo, não
+  history.replaceState(null, "", "/cardapio");
+  pede(novo);
+});

@@ -16,8 +16,8 @@ const nivel = () => (history.state as { nivel?: number } | null)?.nivel ?? 0;
 
 export function abre(id: string, url?: string): HTMLDialogElement {
   const d = document.getElementById(id) as HTMLDialogElement;
+  if (d.classList.contains("saindo")) fim(d); // ainda estava fechando
   if (d.open) return d;
-  d.classList.remove("saindo");
   d.showModal();
   d.scrollTop = 0;
   pilha.push(d);
@@ -27,12 +27,13 @@ export function abre(id: string, url?: string): HTMLDialogElement {
   return d;
 }
 
+const relogio = new WeakMap<HTMLDialogElement, number>();
+function fim(d: HTMLDialogElement) { clearTimeout(relogio.get(d)); d.classList.remove("saindo"); d.close(); }
 function some(d: HTMLDialogElement) {
   d.dispatchEvent(new CustomEvent("fechou"));
-  const fim = () => { d.classList.remove("saindo"); d.close(); };
-  if (calmo) return fim();
+  if (calmo) return fim(d);
   d.classList.add("saindo");
-  setTimeout(fim, 250);
+  relogio.set(d, window.setTimeout(fim, 250, d));
 }
 
 let depois: (() => void) | undefined;

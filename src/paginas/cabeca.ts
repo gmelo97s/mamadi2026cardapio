@@ -6,17 +6,17 @@ const paginas = {
     titulo: "Mamadi Food | Boteco, burger e drinks na Praça Roosevelt",
     desc: "Comida de mãe e drink de diva em frente à Praça Roosevelt, São Paulo. Burgers, comidinhas caseiras, caipirinhas, Divas Pop e litrão trincando.",
     url: "/",
-    css: ["base", "folhas", "inicio"],
+    css: "inicio",
     imagem: `<link rel="preload" as="image" href="/casa/mamadi-800.webp" imagesrcset="/casa/mamadi-800.webp 800w, /casa/mamadi-1200.webp 1200w" imagesizes="(min-width:900px) 72svh, 112vw" type="image/webp" fetchpriority="high">`,
   },
   cardapio: {
     titulo: "Cardápio | Mamadi Food",
     desc: "O cardápio do Mamadi: burgers a partir de R$ 29,90, comidinhas da Mamadi, porções, tábuas, 12 Divas Pop por R$ 25, caipirinhas, copão e litrão.",
     url: "/cardapio",
-    css: ["base", "folhas", "cardapio"],
+    css: "cardapio",
     imagem: "",
   },
-  erro: { titulo: "Não achei | Mamadi Food", desc: "", url: "", css: ["base"], imagem: "" },
+  erro: { titulo: "Não achei | Mamadi Food", desc: "", url: "", css: "base", imagem: "" },
 } as const;
 type Pagina = keyof typeof paginas;
 
@@ -73,6 +73,6 @@ ${p === "erro" ? '<meta name="robots" content="noindex">' : publica(p)}
 <link rel="preload" as="font" type="font/woff2" href="/fontes/asap-texto.woff2" crossorigin>
 ${c.imagem}
 <script>${antes(p)}</script>
-${c.css.map((n) => `<link rel="stylesheet" href="/src/estilo/${n}.css">`).join("\n")}
+<link rel="stylesheet" href="/src/estilo/${c.css}.css">
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":["/cardapio*","/"]},"eagerness":"moderate"}]}</script>`;
 };

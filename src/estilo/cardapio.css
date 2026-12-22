@@ -1,3 +1,7 @@
+@import "./base.css";
+@import "./folhas.css";
+/* Um arquivo só por página: a ordem acima é a ordem que vale também na versão publicada. */
+
 /* ——— entrada do cardápio ——— */
 .topo { position: absolute; }
 .cardapio { padding-bottom: 60px; }
@@ -19,12 +23,12 @@
 .trilho-rola::-webkit-scrollbar { display: none; }
 .trilho-grupo { flex: none; align-self: stretch; display: grid; place-items: center; width: 34px; border-radius: 10px; background: var(--laranja); color: var(--preto); margin-right: 6px; }
 .trilho-grupo ~ .trilho-grupo { margin-left: 14px; background: var(--creme); }
-.trilho-grupo span { writing-mode: vertical-rl; rotate: 180deg; font: italic 900 1.12rem/1 Cartaz, Impact, sans-serif; font-stretch: 84%; text-transform: uppercase; }
+.trilho-grupo span { writing-mode: vertical-rl; rotate: 180deg; font: italic 900 1.12rem/1 Cartaz, Impact, sans-serif; font-stretch: var(--estreita); text-transform: uppercase; }
 .trilho-item { flex: none; width: 78px; display: grid; justify-items: center; gap: 7px; }
 .ti-disco { position: relative; width: 62px; height: 62px; border-radius: 50%; background: #2b1609; display: grid; place-items: center; transition: background-color 0.3s; }
 .ti-disco::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2.5px solid var(--anel); opacity: 0; transform: scale(0.8); transition: opacity 0.25s, transform 0.5s var(--quica); }
 .ti-disco img { width: 104%; max-width: none; height: 104%; object-fit: contain; translate: 0 -4%; transition: transform 0.5s var(--quica); }
-.trilho-item b { font: 700 0.75rem/1 Asap, sans-serif; font-stretch: 88%; white-space: nowrap; opacity: 0.72; transition: opacity 0.2s; }
+.trilho-item b { font: 700 0.75rem/1 Asap, sans-serif; font-stretch: var(--estreita); white-space: nowrap; opacity: 0.72; transition: opacity 0.2s; }
 .trilho-item.ativo .ti-disco { background: var(--disco); }
 .trilho-item.ativo .ti-disco::after { opacity: 1; transform: none; }
 .trilho-item.ativo .ti-disco img { transform: scale(1.12) translateY(-4%); }
@@ -37,7 +41,7 @@
 .cat-selo { width: min(80vw, 440px); }
 .cat-frase { width: 100%; max-width: 640px; margin-top: -10vw; position: relative; z-index: 2; padding-bottom: 12px; }
 .cat-frase .cartaz { --cabe: min(100vw - 2 * var(--lado), 640px); --teto: min(25vw, 8.6rem); text-shadow: 0 6px 24px rgb(11 6 4 / 0.8); }
-.cat-preco { position: absolute; right: 0; bottom: -12px; font: italic 900 1.6rem/1 Cartaz, Impact, sans-serif; font-stretch: 80%; text-transform: uppercase; background: var(--creme); color: #6a1504; padding: 9px 16px 11px; border-radius: 99px; transform: rotate(4deg); }
+.cat-preco { position: absolute; right: 0; bottom: -12px; font: italic 900 1.6rem/1 Cartaz, Impact, sans-serif; font-stretch: var(--estreita); text-transform: uppercase; background: var(--creme); color: #6a1504; padding: 9px 16px 11px; border-radius: 99px; transform: rotate(4deg); }
 .cat:not(.perto) .selo-giro { animation: none; }
 
 /* ——— pôster: foto grande, nome por cima ——— */
@@ -66,7 +70,7 @@
 /* ——— linha: nome, preço e foto ——— */
 .linha + .linha { border-top: 1.5px solid var(--fio); }
 .linha a { display: grid; grid-template-columns: 1fr 116px; gap: 16px; align-items: center; padding: 18px 0; }
-.linha h3 { font: italic 900 1.9rem/0.9 Cartaz, Impact, sans-serif; font-stretch: 80%; text-transform: uppercase; text-wrap: balance; }
+.linha h3 { font: italic 900 1.9rem/0.9 Cartaz, Impact, sans-serif; font-stretch: var(--estreita); text-transform: uppercase; text-wrap: balance; }
 .linha p { margin-top: 8px; font-size: 0.9375rem; line-height: 1.32; color: var(--suave); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .linha-pe { display: flex; align-items: center; gap: 10px; margin-top: 11px; flex-wrap: wrap; }
 .linha img { width: 116px; height: 138px; object-fit: cover; border-radius: 16px; background: #120805; transition: transform 0.5s var(--quica); }
@@ -83,7 +87,7 @@
 .dv img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
 .dv a::after { content: ""; position: absolute; inset: 50% 0 -1px; background: linear-gradient(180deg, transparent, rgb(11 6 4 / 0.94) 76%); }
 .dv-txt { position: absolute; z-index: 2; inset: auto 10px 16px; text-align: center; transform: rotate(-4deg); }
-.dv h3 { font: italic 900 min(8.4vw, 2.9rem)/0.86 Cartaz, Impact, sans-serif; font-stretch: 78%; text-transform: uppercase; }
+.dv h3 { font: italic 900 min(8.4vw, 2.9rem)/0.86 Cartaz, Impact, sans-serif; font-stretch: var(--estreita); text-transform: uppercase; }
 .dv em { font-style: inherit; color: var(--laranja); display: block; }
 .dv p { margin-top: 8px; font: 600 0.6875rem/1 Asap, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.84; }
 
@@ -94,7 +98,7 @@
 .tipos ul { position: relative; padding: 0 var(--lado); margin-top: -16vw; }
 .tipo { border-bottom: 1.5px solid var(--fio); }
 .tipo a { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 16px; padding: 15px 0 16px; }
-.tipo h3 { font: italic 900 1.95rem/0.92 Cartaz, Impact, sans-serif; font-stretch: 80%; text-transform: uppercase; text-wrap: balance; }
+.tipo h3 { font: italic 900 1.95rem/0.92 Cartaz, Impact, sans-serif; font-stretch: var(--estreita); text-transform: uppercase; text-wrap: balance; }
 .tipo-pe { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 7px; font-size: 0.875rem; color: var(--suave); }
 .tipo-pe:empty { display: none; }
 .tipo-pe > i:not(.marca) { font-style: normal; }
@@ -142,7 +146,7 @@
 .ficha-par ul { display: flex; gap: 12px; overflow-x: auto; margin: 14px calc(var(--lado) * -1) 0; padding: 0 var(--lado) 6px; scrollbar-width: none; }
 .ficha-par li { flex: 0 0 132px; }
 .ficha-par img { width: 132px; height: 158px; object-fit: cover; border-radius: 16px; background: #120805; }
-.ficha-par b { display: block; margin-top: 9px; font: italic 900 1.2rem/0.94 Cartaz, Impact, sans-serif; font-stretch: 80%; text-transform: uppercase; }
+.ficha-par b { display: block; margin-top: 9px; font: italic 900 1.2rem/0.94 Cartaz, Impact, sans-serif; font-stretch: var(--estreita); text-transform: uppercase; }
 .ficha-par .preco { font-size: 1.1rem; display: block; margin-top: 6px; }
 .ficha-nota { margin-top: 30px; font-size: 0.8125rem; color: rgb(244 232 208 / 0.62); }
 .ficha-barra { position: fixed; z-index: 4; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 14px var(--lado) calc(env(safe-area-inset-bottom, 0px) + 14px); background: linear-gradient(180deg, transparent, var(--preto) 26%); }

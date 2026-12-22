@@ -3,6 +3,7 @@
 @font-face { font-family: Mao; src: url("/fontes/mao.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
 :root {
+  --estreita: 80%; /* largura da letra do cartaz. Usar sempre a variável: número solto depois de "font:" some na versão publicada */
   /* do logo */
   --preto: #0b0604;
   --laranja: #fb7303;
@@ -49,7 +50,7 @@ a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transpar
 .pular:focus { top: 12px; }
 
 /* ——— título de cartaz: a letra do feed ——— */
-.cartaz { width: fit-content; font: italic 900 1rem/0.84 Cartaz, Impact, sans-serif; font-size: min(var(--teto, 9rem), calc(var(--cabe, calc(100vw - 2 * var(--lado))) / var(--u, 4))); font-stretch: 80%; letter-spacing: -0.012em; text-transform: uppercase; color: var(--creme); transform: rotate(-4deg); transform-origin: 0 100%; text-wrap: balance; }
+.cartaz { width: fit-content; font: italic 900 1rem/0.84 Cartaz, Impact, sans-serif; font-size: min(var(--teto, 9rem), calc(var(--cabe, calc(100vw - 2 * var(--lado))) / var(--u, 4))); font-stretch: var(--estreita); letter-spacing: -0.012em; text-transform: uppercase; color: var(--creme); transform: rotate(-4deg); transform-origin: 0 100%; text-wrap: balance; }
 .cartaz em { font-style: inherit; color: var(--laranja); }
 .cartaz .l { display: block; white-space: nowrap; }
 .cartaz .l + .l { margin-top: 0.02em; }
@@ -66,11 +67,11 @@ a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transpar
 .etiqueta--linha { display: inline-block; }
 .etiqueta--linha::after { content: ""; display: block; height: 3px; margin-top: 8px; background: var(--laranja); border-radius: 50% 40% 60% 30% / 100% 80% 100% 60%; width: 72%; transform: rotate(-1deg); }
 
-.preco { font: italic 900 1.7rem/1 Cartaz, Impact, sans-serif; font-stretch: 80%; color: var(--laranja); white-space: nowrap; font-variant-numeric: lining-nums; }
+.preco { font: italic 900 1.7rem/1 Cartaz, Impact, sans-serif; font-stretch: var(--estreita); color: var(--laranja); white-space: nowrap; font-variant-numeric: lining-nums; }
 .preco small { font-size: 0.56em; margin-right: 0.1em; vertical-align: 0.32em; }
 
 /* ——— botões ——— */
-.botao { --cor: var(--laranja); --txt: var(--preto); position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.55em; min-height: 58px; padding: 0.5em 1.35em 0.56em; font: italic 900 1.45rem/1 Cartaz, Impact, sans-serif; font-stretch: 82%; letter-spacing: 0.005em; text-transform: uppercase; background: var(--cor); color: var(--txt); border-radius: 14px; transition: transform 0.35s var(--sai), background-color 0.25s; }
+.botao { --cor: var(--laranja); --txt: var(--preto); position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.55em; min-height: 58px; padding: 0.5em 1.35em 0.56em; font: italic 900 1.45rem/1 Cartaz, Impact, sans-serif; font-stretch: var(--estreita); letter-spacing: 0.005em; text-transform: uppercase; background: var(--cor); color: var(--txt); border-radius: 14px; transition: transform 0.35s var(--sai), background-color 0.25s; }
 .botao:active { transform: scale(0.96); }
 .botao--creme { --cor: var(--creme); }
 .botao--vazado { --cor: transparent; --txt: var(--creme); box-shadow: inset 0 0 0 2px currentColor; }

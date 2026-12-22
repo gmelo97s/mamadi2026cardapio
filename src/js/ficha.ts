@@ -55,7 +55,7 @@ function monta(i: Item): void {
 export function abreFicha(id: string, de?: HTMLImageElement | null): void {
   const i = itemPorId.get(id);
   if (!i) return;
-  const troca = d.open;
+  const troca = d.open && !d.classList.contains("saindo");
   const faz = () => { monta(i); if (troca) history.replaceState(history.state, "", `#${id}`); else abre("ficha", `#${id}`); };
   if (calmo || !document.startViewTransition || !de) return faz();
   de.style.viewTransitionName = "foto";

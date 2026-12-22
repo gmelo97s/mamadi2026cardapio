@@ -35,7 +35,7 @@ html.travada { overflow: hidden; }
 @keyframes abre-menu { from { clip-path: circle(0 at calc(100% - 44px) 40px); } to { clip-path: circle(150% at calc(100% - 44px) 40px); } }
 .folha--menu .fecha { background: var(--preto); top: calc(env(safe-area-inset-top, 0px) + 10px); }
 .menu-links { display: grid; justify-items: start; gap: 0.6vh; transform: rotate(-4deg); transform-origin: 0 0; padding-top: 0.4em; }
-.menu-links > * { font: italic 900 min(20vw, 12.6svh)/0.92 Cartaz, Impact, sans-serif; font-stretch: 80%; text-transform: uppercase; letter-spacing: -0.012em; text-align: left; }
+.menu-links > * { font: italic 900 min(20vw, 12.6svh)/0.92 Cartaz, Impact, sans-serif; font-stretch: var(--estreita); text-transform: uppercase; letter-spacing: -0.012em; text-align: left; }
 .menu-links > * span { display: inline-block; transition: transform 0.4s var(--sai), color 0.2s; }
 @media (hover: hover) { .menu-links > *:hover span { transform: translateX(0.16em); color: var(--creme); } }
 .menu-pe { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
@@ -65,7 +65,7 @@ html.travada { overflow: hidden; }
 .busca-res { display: grid; gap: 4px; }
 .busca-res a { display: grid; grid-template-columns: 76px 1fr auto; gap: 14px; align-items: center; padding: 8px 0; }
 .busca-res img { width: 76px; height: 86px; object-fit: cover; border-radius: 12px; background: #120805; }
-.busca-res b { display: block; font: italic 900 1.35rem/0.95 Cartaz, Impact, sans-serif; font-stretch: 80%; text-transform: uppercase; }
+.busca-res b { display: block; font: italic 900 1.35rem/0.95 Cartaz, Impact, sans-serif; font-stretch: var(--estreita); text-transform: uppercase; }
 .busca-res :not(.preco) > small { display: block; margin-top: 5px; font-size: 0.875rem; line-height: 1.3; color: var(--suave); }
 @media (min-width: 900px) { .folha--busca { width: min(720px, 100%); left: auto; right: 0; top: 0; height: 100dvh; max-height: none; border-radius: 0; } @keyframes sobe { from { transform: translate(4%, 6%); opacity: 0; } } }
 
