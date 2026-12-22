@@ -47,7 +47,7 @@ const dadosGoogle = (p: "inicio" | "cardapio") => {
 
 /* Roda antes de desenhar a página: leva links do cardápio antigo ao lugar certo e decide se mostra a abertura. */
 const antes = (p: Pagina) => `(function(d,l){d.classList.add("js");var h=l.hash;
-if(h.indexOf("#/")===0){var a=h.slice(2).split("/"),x=a[0]==="busca"?"busca":a[1]||"";if(a[0]!=="sinuca"&&a[0]!=="")return l.replace("/cardapio"+(x?"#"+x:""));history.replaceState(null,"","/")}
+if(h.indexOf("#/")===0){var a=h.slice(2).split("/"),x=a[1]||(/^(busca|beber|comer)$/.test(a[0])?a[0]:"");if(a[0]!=="sinuca"&&a[0]!=="")return l.replace("/cardapio"+(x?"#"+x:""));history.replaceState(null,"","/")}
 ${p === "inicio" ? `try{if(!l.hash&&!sessionStorage.abriu&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("abrindo");setTimeout(function(){d.classList.remove("abrindo")},6500)}}catch(e){}` : ""}})(document.documentElement,location)`;
 
 /* O que o Google e o WhatsApp leem. */

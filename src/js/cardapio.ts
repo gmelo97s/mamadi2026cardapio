@@ -89,7 +89,7 @@ if (daMesa) {
 /* Endereço com # : parte do cardápio, item ou busca. */
 const id = daMesa ? "" : decodeURIComponent(location.hash.slice(1));
 if (id) {
-  if (document.getElementById(id) && !itemPorId.has(id)) requestAnimationFrame(() => document.getElementById(id)!.scrollIntoView({ behavior: "instant" }));
+  if (document.getElementById(id) && !itemPorId.has(id) && id !== "busca") requestAnimationFrame(() => document.getElementById(id)!.scrollIntoView({ behavior: "instant" }));
   else { history.replaceState(null, "", "/cardapio"); $(`#i-${CSS.escape(id)}`)?.scrollIntoView({ behavior: "instant", block: "center" }); pede(id); }
 }
 /* Alguém mandou o link de um item e o cardápio já estava aberto nesta aba. */
