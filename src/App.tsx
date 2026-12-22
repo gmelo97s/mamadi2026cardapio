@@ -1,201 +1,272 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { itemById } from "./data/menu";
-import { AppBar } from "./components/chrome/AppBar";
-import { BottomNav } from "./components/chrome/BottomNav";
-import { FizzLayer, FlyLayer } from "./components/fx/Fx";
-import { useFizz, useFlyover } from "./components/fx/useFx";
-import { ItemSheet } from "./components/sheet/ItemSheet";
-import { Promos } from "./components/home/Cartazes";
-import { Cardapio } from "./screens/Cardapio";
-import { Muro } from "./components/muro/Muro";
-import { Footer } from "./screens/Footer";
-import Intro from "./components/intro/Intro";
-import { hashFor, parseHash } from "./lib/route";
-import { spotId, UIContext, type Origin, type Theme, type UI } from "./lib/ui";
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import {
+  ArrowUpRight,
+  Heart,
+  MapPin,
+  Menu as Bars,
+  MessageCircle,
+  Mic,
+  Search as Lens,
+  Star,
+  X,
+} from 'lucide-react'
+import { Brand, Rays } from './Brand'
+import { Hero } from './Hero'
+import { Entry, Menu } from './Menu'
+import { ItemDetail } from './ItemDetail'
+import { Search } from './Search'
+import { feedbackLink, get, maps, whatsapp, type Item } from './catalog'
+import './style.css'
 
-const SearchOverlay = lazy(() => import("./components/search/SearchOverlay"));
-const Sinuca = lazy(() => import("./components/sinuca/Sinuca"));
+const google = import.meta.env.VITE_GOOGLE_REVIEW_URL || maps
+const external = { target: '_blank', rel: 'noopener noreferrer' }
 
-const THEME_KEY = "mamadi:tema";
-function initialTheme(): Theme {
-  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
-}
-
-function scrollToSpot(id: string, smooth: boolean) {
-  if (id === "topo") return window.scrollTo({ top: 0, behavior: smooth ? "smooth" : ("instant" as ScrollBehavior) });
-  document.getElementById(id)?.scrollIntoView({ behavior: smooth ? "smooth" : ("instant" as ScrollBehavior), block: "start" });
-}
-
-export default function App() {
-  const initial = useMemo(() => parseHash(), []);
-  const [introOpen, setIntroOpen] = useState(!initial.menu && !initial.item && !initial.search && !initial.game);
-  const [game, setGame] = useState<{ open: boolean; n: number }>({ open: !!initial.game, n: 0 });
-  const [itemId, setItemId] = useState<string | null>(initial.item ?? null);
-  const [search, setSearch] = useState<{ open: boolean; query?: string; voice?: boolean; origin?: Origin; n: number }>({ open: !!initial.search, n: 0 });
-  const [theme, setTheme] = useState<Theme>(initialTheme);
-  const { bursts, fizz } = useFizz();
-  const { sprites, fly } = useFlyover();
-  const itemRef = useRef(itemId);
-  useEffect(() => {
-    itemRef.current = itemId;
-  }, [itemId]);
-
-  // sem a abertura (link direto), a tela de carregamento sai na hora
-  useEffect(() => {
-    if (introOpen) return;
-    document.documentElement.classList.remove("boot");
-    document.getElementById("boot")?.remove();
-  }, [introOpen]);
-
-  // link direto para uma categoria
-  useEffect(() => {
-    if (initial.section && !initial.item) requestAnimationFrame(() => scrollToSpot(`sec-${initial.section}`, false));
-    else if (initial.menu) requestAnimationFrame(() => scrollToSpot("cardapio", false));
-  }, [initial]);
-
-  // "voltar" do celular fecha a ficha ou a busca
-  useEffect(() => {
-    const onPop = () => {
-      // o Scene Viewer (3D no Android) volta com esse endereço quando não abre; ele mesmo desfaz
-      if (location.hash === "#model-viewer-no-ar-fallback") return;
-      const r = parseHash();
-      setItemId(r.item ?? null);
-      setSearch((s) => (r.search ? (s.open ? s : { open: true, n: s.n + 1 }) : s.open ? { ...s, open: false } : s));
-      // a ficha aberta de dentro da sinuca volta para a sinuca
-      setGame((g) => (r.game ? (g.open ? g : { open: true, n: g.n + 1 }) : g.open && !r.item ? { ...g, open: false } : g));
-    };
-    window.addEventListener("popstate", onPop);
-    return () => window.removeEventListener("popstate", onPop);
-  }, []);
-
-  const goTo = useCallback<UI["goTo"]>(
-    (spot, opts) => {
-      if (opts?.origin) fizz(opts.origin, { count: 9 });
-      if (spot === "cardapio") fly();
-      scrollToSpot(spotId(spot), opts?.smooth ?? true);
-    },
-    [fizz, fly],
-  );
-
-  const openItem = useCallback<UI["openItem"]>(
-    (id, origin) => {
-      if (!itemById.has(id)) return;
-      if (origin) fizz(origin, { count: 8, tone: itemById.get(id)!.section === "divas" ? "pink" : "beer" });
-      if (itemRef.current) history.replaceState({ sheet: id }, "", hashFor({ item: id }));
-      else history.pushState({ sheet: id }, "", hashFor({ item: id }));
-      itemRef.current = id;
-      setItemId(id);
-    },
-    [fizz],
-  );
-
-  const closeItem = useCallback(() => {
-    if (history.state?.sheet) history.back();
-    else {
-      setItemId(null);
-      history.replaceState(null, "", hashFor({}));
+function Review() {
+  const [rating, rate] = useState(0)
+  const [topic, select] = useState('')
+  const [comment, write] = useState('')
+  const [copied, setCopied] = useState(false)
+  const text = useRef<HTMLTextAreaElement>(null)
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(comment)
+      setCopied(true)
+    } catch {
+      text.current?.select()
     }
-  }, []);
-
-  const openSearch = useCallback<UI["openSearch"]>(
-    (opts) => {
-      if (opts?.origin) fizz(opts.origin, { count: 10 });
-      setIntroOpen(false);
-      setSearch((s) => ({ open: true, query: opts?.query, voice: opts?.voice, origin: opts?.origin, n: s.n + 1 }));
-      // tocar numa tag dentro da ficha: a busca toma o lugar da ficha no histórico
-      if (itemRef.current) history.replaceState({ search: true }, "", hashFor({ search: true }));
-      else if (!history.state?.search) history.pushState({ search: true }, "", hashFor({ search: true }));
-      itemRef.current = null;
-      setItemId(null);
-    },
-    [fizz],
-  );
-
-  const closeSearch = useCallback(() => {
-    if (history.state?.search) history.back();
-    else {
-      setSearch((s) => ({ ...s, open: false }));
-      history.replaceState(null, "", hashFor({}));
-    }
-  }, []);
-
-  const openIntro = useCallback(() => setIntroOpen(true), []);
-
-  const openGame = useCallback<UI["openGame"]>(
-    (origin) => {
-      if (origin) fizz(origin, { count: 10, tone: "lime" });
-      setIntroOpen(false);
-      setGame((g) => (g.open ? g : { open: true, n: g.n + 1 }));
-      if (!history.state?.game) history.pushState({ game: true }, "", hashFor({ game: true }));
-    },
-    [fizz],
-  );
-  const closeGame = useCallback(() => {
-    if (history.state?.game) history.back();
-    else {
-      setGame((g) => ({ ...g, open: false }));
-      history.replaceState(null, "", hashFor({}));
-    }
-  }, []);
-
-  const toggleTheme = useCallback(() => {
-    setTheme((t) => {
-      const next = t === "dark" ? "light" : "dark";
-      document.documentElement.dataset.theme = next;
-      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "dark" ? "#111318" : "#fcf6ea");
-      try {
-        localStorage.setItem(THEME_KEY, next);
-      } catch {
-        /* ok */
-      }
-      return next;
-    });
-  }, []);
-
-  const ui = useMemo<UI>(
-    () => ({ introOpen, goTo, openItem, closeItem, openSearch, closeSearch, openGame, openIntro, fizz, theme, toggleTheme }),
-    [introOpen, goTo, openItem, closeItem, openSearch, closeSearch, openGame, openIntro, fizz, theme, toggleTheme],
-  );
-
-  // trava a página por baixo da abertura
-  useEffect(() => {
-    document.body.classList.toggle("is-intro", introOpen);
-  }, [introOpen]);
-
+  }
   return (
-    <UIContext.Provider value={ui}>
-      <div className="stage">
-        <div className="app" id="topo" aria-hidden={introOpen ? true : undefined}>
-          <Muro />
-          <AppBar />
-          <main className="page">
-            <Promos />
-            <Cardapio />
-            <Footer />
-          </main>
-          <BottomNav />
-        </div>
-
-        <ItemSheet itemId={itemId} onClose={closeItem} />
-
-        <Suspense fallback={null}>
-          {search.open && <SearchOverlay key={search.n} initialQuery={search.query} startVoice={search.voice} origin={search.origin} onClose={closeSearch} />}
-          {game.open && <Sinuca key={`g${game.n}`} onClose={closeGame} />}
-        </Suspense>
-
-        {introOpen && (
-          <Intro
-            onOpened={() => {
-              setIntroOpen(false);
-              window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-            }}
-            onSearch={() => openSearch()}
-          />
-        )}
-
-        <FlyLayer sprites={sprites} />
-        <FizzLayer bursts={bursts} />
+    <div className="sheet review">
+      <h2>Como foi por aqui?</h2>
+      <p>O que você conta ajuda a melhorar a casa.</p>
+      <div className="stars" role="group" aria-label="Nota da visita">
+        {[1, 2, 3, 4, 5].map((n) => (
+          <button
+            key={n}
+            aria-label={n + (n === 1 ? ' estrela' : ' estrelas')}
+            aria-pressed={n === rating}
+            onClick={() => rate(n === rating ? 0 : n)}
+          >
+            <Star size={36} fill={rating >= n ? 'currentColor' : 'none'} />
+          </button>
+        ))}
       </div>
-    </UIContext.Provider>
-  );
+      <fieldset>
+        <legend>Sobre o que você quer falar?</legend>
+        {['Comida', 'Bebida', 'Atendimento', 'Ambiente'].map((t) => (
+          <button aria-pressed={topic === t} key={t} onClick={() => select(t === topic ? '' : t)}>
+            {t}
+          </button>
+        ))}
+      </fieldset>
+      <textarea
+        ref={text}
+        maxLength={800}
+        value={comment}
+        onChange={(e) => {
+          setCopied(false)
+          write(e.target.value)
+        }}
+        aria-label="Mensagem para a casa"
+        placeholder={rating && rating < 4 ? 'O que podemos melhorar?' : 'Conte um pouco mais (opcional)'}
+      />
+      {comment.trim() && (
+        <button className="copy" onClick={copy}>
+          {copied ? 'Texto copiado' : 'Copiar meu comentário'}
+        </button>
+      )}
+      <div className="destinations">
+        <a {...external} href={google}>
+          <Star size={20} /> Avaliar no Google
+        </a>
+        <a {...external} href={feedbackLink(rating, topic, comment)}>
+          <MessageCircle size={20} /> Falar no WhatsApp
+        </a>
+      </div>
+      <small>
+        O WhatsApp abre com sua mensagem pronta. No Google, escolha a nota e escreva uma avaliação pública no
+        perfil do bar. Nada é enviado automaticamente.
+      </small>
+    </div>
+  )
+}
+function Dialog({ close, label, children }: { close: () => void; label: string; children: ReactNode }) {
+  const ref = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    const dialog = ref.current!
+    dialog.showModal()
+    return () => dialog.close()
+  }, [])
+  return (
+    <dialog
+      ref={ref}
+      aria-label={label}
+      onCancel={close}
+      onClick={(e) => {
+        if (e.target === ref.current) close()
+      }}
+    >
+      <div className="panel">
+        <button className="circle close" onClick={close} aria-label="Fechar">
+          <X size={22} />
+        </button>
+        {children}
+      </div>
+    </dialog>
+  )
+}
+
+export function App() {
+  const [page, show] = useState('')
+  const [item, open] = useState<Item | null>(null)
+  const [active, setActive] = useState('inicio')
+  const [scrolled, shrink] = useState(false)
+  const [saved, save] = useState<string[]>(() => {
+    try {
+      const ids: unknown = JSON.parse(localStorage.getItem('mamadi.favoritos') || '[]')
+      return Array.isArray(ids) ? ids.filter((id) => get(id)) : []
+    } catch {
+      return []
+    }
+  })
+  useEffect(() => {
+    const onScroll = () => {
+      shrink(scrollY > 45)
+      setActive(
+        ['casa', 'cardapio', 'inicio'].find(
+          (id) => document.getElementById(id)!.getBoundingClientRect().top < innerHeight * 0.45,
+        ) || 'inicio',
+      )
+    }
+    onScroll()
+    addEventListener('scroll', onScroll, { passive: true })
+    return () => removeEventListener('scroll', onScroll)
+  }, [])
+  function toggle(id: string) {
+    const next = saved.includes(id) ? saved.filter((value) => value !== id) : [...saved, id]
+    save(next)
+    try {
+      localStorage.setItem('mamadi.favoritos', JSON.stringify(next))
+    } catch {
+      /* O navegador pode bloquear o armazenamento. */
+    }
+  }
+  const actions = { toggle, open, saved }
+  const nav = (
+    <nav>
+      {Object.entries({ inicio: 'Início', cardapio: 'Cardápio', casa: 'A casa' }).map(([id, name]) => (
+        <a
+          key={id}
+          href={'#' + id}
+          aria-current={id === active ? 'location' : undefined}
+          onClick={() => show('')}
+        >
+          {name}
+        </a>
+      ))}
+      <button onClick={() => show('Avalie')}>Avalie</button>
+    </nav>
+  )
+  return (
+    <>
+      <header className={scrolled ? 'compact' : ''}>
+        <div className="inner bar">
+          <Brand />
+          {nav}
+          <div className="tools">
+            <button className="circle liked" aria-label="Favoritos" onClick={() => show('Favoritos')}>
+              <Heart size={21} />
+              {saved.length > 0 && <b>{saved.length}</b>}
+            </button>
+            <div className="find">
+              <button aria-label="Buscar" onClick={() => show('Buscar')}>
+                <Lens size={20} />
+                <span>Buscar</span>
+              </button>
+              <button aria-label="Busca por voz" onClick={() => show('Voz')}>
+                <Mic size={20} />
+              </button>
+            </div>
+            <button className="mobile" aria-label="Abrir navegação" onClick={() => show('Navegação')}>
+              <Bars />
+            </button>
+          </div>
+        </div>
+      </header>
+      <main>
+        <Hero open={open} />
+        <Menu {...actions} />
+        <section id="casa">
+          <div className="inner about">
+            <div className="stack" aria-hidden="true">
+              <img alt="" loading="lazy" src="/fotos/mini-pasteis.webp" />
+              <img alt="" loading="lazy" src="/fotos/litrao-brahma-skol-antarctica.webp" />
+              <Rays />
+            </div>
+            <div className="story">
+              <span className="eyebrow">A casa • Desde 2019</span>
+              <h2>
+                A praça é o<br />
+                nosso quintal.
+              </h2>
+              <p>
+                De frente pra Roosevelt, a gente divide a porção, brinda com as Divas Pop e estica a conversa.
+                No domingo tem baião de dois. Puxa uma cadeira.
+              </p>
+              <a className="address" href={maps} {...external}>
+                <MapPin size={22} /> Rua João Guimarães Rosa, 241
+                <br />
+                Consolação, São Paulo – SP <ArrowUpRight />
+              </a>
+              <a className="pill dark" href={whatsapp} {...external}>
+                Falar com a casa <MessageCircle size={20} />
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer>
+        <div className="inner">
+          <Brand />
+          <a href="https://www.instagram.com/mamadifood/" {...external}>
+            @mamadifood <ArrowUpRight size={18} />
+          </a>
+          <button onClick={() => show('Avalie')}>
+            <Star size={20} /> Avalie sua visita
+          </button>
+        </div>
+      </footer>
+      {page && (
+        <Dialog label={page} close={() => show('')}>
+          {page === 'Navegação' ? (
+            <div className="sheet">{nav}</div>
+          ) : page === 'Avalie' ? (
+            <Review />
+          ) : page === 'Favoritos' ? (
+            <div className="sheet">
+              <h2>Favoritos</h2>
+              {saved.length === 0 && (
+                <>
+                  <p>Toque no coração para guardar aqui o que deu vontade de provar.</p>
+                  <a className="pill dark" href="#cardapio" onClick={() => show('')}>
+                    Ver cardápio
+                  </a>
+                </>
+              )}
+              {saved.map(get).map((i) => (
+                <Entry key={i.id} item={i} {...actions} />
+              ))}
+            </div>
+          ) : (
+            <Search {...actions} voice={page === 'Voz'} />
+          )}
+        </Dialog>
+      )}
+      {item && (
+        <Dialog label={item.name} close={() => open(null)}>
+          <ItemDetail {...actions} item={item} />
+        </Dialog>
+      )}
+    </>
+  )
 }

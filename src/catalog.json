@@ -1,0 +1,1837 @@
+[
+  {
+    "id": "litrao-brahma-skol-antarctica",
+    "section": "cervejas",
+    "name": "Litrão Brahma, Skol ou Antarctica",
+    "price": 1700,
+    "unit": "garrafa de 1 L",
+    "options": [
+      {
+        "label": "Escolha",
+        "values": [
+          "Brahma Chopp",
+          "Skol",
+          "Antarctica"
+        ]
+      }
+    ],
+    "keywords": [
+      "brahma",
+      "skol",
+      "antartica",
+      "antarctica",
+      "chopp",
+      "pilsen",
+      "cerveja",
+      "breja",
+      "cerva",
+      "gelada",
+      "litro",
+      "litrao"
+    ]
+  },
+  {
+    "id": "litrao-petra",
+    "section": "cervejas",
+    "name": "Litrão Petra",
+    "price": 1700,
+    "unit": "garrafa de 1 L",
+    "keywords": [
+      "petra",
+      "cerveja",
+      "litro"
+    ]
+  },
+  {
+    "id": "litrao-amstel",
+    "section": "cervejas",
+    "name": "Litrão Amstel",
+    "price": 1800,
+    "unit": "garrafa de 1 L",
+    "keywords": [
+      "amstel",
+      "cerveja",
+      "litro"
+    ]
+  },
+  {
+    "id": "litrao-budweiser-duplo-malte",
+    "section": "cervejas",
+    "name": "Litrão Budweiser ou Brahma Duplo Malte",
+    "price": 2000,
+    "unit": "garrafa de 1 L",
+    "options": [
+      {
+        "label": "Escolha",
+        "values": [
+          "Budweiser",
+          "Brahma Duplo Malte"
+        ]
+      }
+    ],
+    "keywords": [
+      "budweiser",
+      "bud",
+      "duplo malte",
+      "brahma",
+      "cerveja",
+      "litro"
+    ]
+  },
+  {
+    "id": "litrao-original",
+    "section": "cervejas",
+    "name": "Litrão Original",
+    "price": 2400,
+    "unit": "garrafa de 1 L",
+    "keywords": [
+      "original",
+      "cerveja",
+      "litro",
+      "puro malte"
+    ]
+  },
+  {
+    "id": "promo-3-litrao",
+    "section": "cervejas",
+    "name": "3 Litrão Brahma ou Skol",
+    "price": 4500,
+    "unit": "3 garrafas de 1 L",
+    "desc": "Rodada de três: sai a R$ 15 cada.",
+    "options": [
+      {
+        "label": "Escolha",
+        "values": [
+          "Brahma Chopp",
+          "Skol"
+        ]
+      }
+    ],
+    "keywords": [
+      "promo",
+      "promocao",
+      "oferta",
+      "combo",
+      "balde",
+      "rodada",
+      "brahma",
+      "skol",
+      "tres",
+      "3"
+    ],
+    "confirmar": true,
+    "tags": [
+      "promo",
+      "compartilhar"
+    ]
+  },
+  {
+    "id": "promo-3-litrao-original",
+    "section": "cervejas",
+    "name": "3 Litrão Original",
+    "price": 6000,
+    "unit": "3 garrafas de 1 L",
+    "desc": "Três Original geladas: sai a R$ 20 cada.",
+    "keywords": [
+      "promo",
+      "promocao",
+      "oferta",
+      "combo",
+      "rodada",
+      "original",
+      "tres",
+      "3"
+    ],
+    "confirmar": true,
+    "tags": [
+      "promo",
+      "compartilhar"
+    ]
+  },
+  {
+    "id": "heineken-600",
+    "section": "cervejas",
+    "name": "Heineken 600 ml",
+    "price": 2400,
+    "unit": "garrafa",
+    "keywords": [
+      "heineken",
+      "cerveja",
+      "600",
+      "verdinha"
+    ]
+  },
+  {
+    "id": "eisenbahn-600",
+    "section": "cervejas",
+    "name": "Eisenbahn 600 ml",
+    "price": 1500,
+    "unit": "garrafa",
+    "keywords": [
+      "eisenbahn",
+      "cerveja",
+      "600"
+    ]
+  },
+  {
+    "id": "cacildis-600",
+    "section": "cervejas",
+    "name": "Cacildis 600 ml",
+    "price": 1500,
+    "unit": "garrafa",
+    "keywords": [
+      "cacildis",
+      "mussum",
+      "cerveja",
+      "600"
+    ]
+  },
+  {
+    "id": "cerveja-long-neck",
+    "section": "cervejas",
+    "name": "Cerveja long neck",
+    "price": 1500,
+    "keywords": [
+      "long neck",
+      "longneck",
+      "cerveja",
+      "garrafinha"
+    ]
+  },
+  {
+    "id": "cerveja-lata",
+    "section": "cervejas",
+    "name": "Cerveja lata 350 ml",
+    "price": 1300,
+    "keywords": [
+      "lata",
+      "latinha",
+      "cerveja",
+      "350"
+    ]
+  },
+  {
+    "id": "copao-vodka",
+    "section": "copao",
+    "name": "2 Copão de Vodka",
+    "price": 1500,
+    "unit": "2 copões",
+    "desc": "Dois copões de vodka no sabor que você escolher.",
+    "options": [
+      {
+        "label": "Sabores",
+        "values": [
+          "Tradicional",
+          "Tropical",
+          "Melancia",
+          "Morango",
+          "Maçã verde"
+        ]
+      }
+    ],
+    "keywords": [
+      "vodka",
+      "copao",
+      "copo",
+      "promo",
+      "dois",
+      "2",
+      "barato",
+      "tropical",
+      "melancia",
+      "morango",
+      "maca verde"
+    ],
+    "tags": [
+      "promo",
+      "compartilhar"
+    ]
+  },
+  {
+    "id": "copao-gin",
+    "section": "copao",
+    "name": "2 Copão de Gin",
+    "price": 3000,
+    "unit": "2 copões",
+    "desc": "Dois copões de gin no sabor que você escolher.",
+    "options": [
+      {
+        "label": "Sabores",
+        "values": [
+          "Tradicional",
+          "Tropical",
+          "Melancia",
+          "Morango",
+          "Maçã verde"
+        ]
+      }
+    ],
+    "keywords": [
+      "gin",
+      "copao",
+      "copo",
+      "promo",
+      "dois",
+      "2",
+      "tropical",
+      "melancia",
+      "morango",
+      "maca verde",
+      "tonica"
+    ],
+    "tags": [
+      "promo",
+      "compartilhar"
+    ]
+  },
+  {
+    "id": "chevette",
+    "section": "copao",
+    "name": "Chevette",
+    "price": 1000,
+    "desc": "O copão mais em conta da casa.",
+    "options": [
+      {
+        "label": "Sabores",
+        "values": [
+          "Tradicional",
+          "Morango",
+          "Maracujá"
+        ]
+      }
+    ],
+    "keywords": [
+      "chevette",
+      "chevete",
+      "copao",
+      "barato",
+      "morango",
+      "maracuja"
+    ]
+  },
+  {
+    "id": "copao-sorrah",
+    "section": "copao",
+    "name": "Copão da Sorrah",
+    "price": 2000,
+    "desc": "Dose de Dreher, limão, mel e energético.",
+    "keywords": [
+      "sorrah",
+      "sora",
+      "dreher",
+      "conhaque",
+      "energetico",
+      "mel",
+      "limao",
+      "copao"
+    ]
+  },
+  {
+    "id": "whisky-master-gold",
+    "section": "copao",
+    "name": "Whisky Master Gold",
+    "price": 1500,
+    "desc": "Master Gold + gelo de sabor + energético.",
+    "keywords": [
+      "whisky",
+      "uisque",
+      "master gold",
+      "energetico",
+      "gelo de coco",
+      "gelo de sabor",
+      "copao"
+    ]
+  },
+  {
+    "id": "caipirinha-viva-o-nordeste",
+    "section": "drinks",
+    "name": "Caipirinha Viva o Nordeste",
+    "price": 2500,
+    "desc": "Caipirinha com 3 limões (taiti, cravo e siciliano), cachaça 51 e rapadura.",
+    "keywords": [
+      "caipirinha",
+      "caipi",
+      "nordeste",
+      "rapadura",
+      "cachaca",
+      "51",
+      "limao",
+      "siciliano",
+      "cravo"
+    ],
+    "tags": [
+      "da-casa"
+    ]
+  },
+  {
+    "id": "caipilula",
+    "section": "drinks",
+    "name": "Caipilula",
+    "price": 1300,
+    "unit": "copo 300 ml",
+    "desc": "Caipirinha de gengibre com mel e limão.",
+    "keywords": [
+      "caipilula",
+      "lula",
+      "drink do lula",
+      "eleicao",
+      "presidente",
+      "caipirinha",
+      "caipi",
+      "gengibre",
+      "mel",
+      "limao",
+      "barato"
+    ],
+    "tags": [
+      "da-casa"
+    ]
+  },
+  {
+    "id": "choro-da-extrema-direita",
+    "section": "drinks",
+    "name": "Choro da Extrema Direita",
+    "price": 2500,
+    "desc": "Caipirinha de cachaça de jambu com maracujá e limão, e uma dose de 25/10/2026.",
+    "keywords": [
+      "choro",
+      "extrema direita",
+      "jambu",
+      "maracuja",
+      "caipirinha",
+      "caipi",
+      "eleicao",
+      "25/10"
+    ],
+    "tags": [
+      "da-casa"
+    ]
+  },
+  {
+    "id": "caipirinha-limao",
+    "section": "drinks",
+    "name": "Caipirinha de limão",
+    "price": 1500,
+    "unit": "copo 300 ml",
+    "options": [
+      {
+        "label": "Cachaça",
+        "values": [
+          "51",
+          "Velho Barreiro"
+        ]
+      }
+    ],
+    "keywords": [
+      "caipirinha",
+      "caipi",
+      "limao",
+      "cachaca",
+      "51",
+      "velho barreiro",
+      "classica"
+    ]
+  },
+  {
+    "id": "promo-3-caipirinhas",
+    "section": "drinks",
+    "name": "3 Caipirinhas de limão",
+    "price": 3000,
+    "unit": "3 copos de 300 ml",
+    "desc": "Três caipirinhas de limão: sai a R$ 10 cada.",
+    "keywords": [
+      "promo",
+      "promocao",
+      "oferta",
+      "combo",
+      "caipirinha",
+      "caipi",
+      "limao",
+      "tres",
+      "3",
+      "rodada"
+    ],
+    "confirmar": true,
+    "tags": [
+      "promo",
+      "compartilhar"
+    ]
+  },
+  {
+    "id": "caipirinha-sabores",
+    "section": "drinks",
+    "name": "Caipirinha de sabores",
+    "price": 2500,
+    "unit": "copo 550 ml",
+    "options": [
+      {
+        "label": "Base",
+        "values": [
+          "51",
+          "Velho Barreiro",
+          "Balalaika (vodka)",
+          "Jambu",
+          "Saquê"
+        ]
+      },
+      {
+        "label": "Sabor",
+        "values": [
+          "Kiwi",
+          "Morango",
+          "Maracujá",
+          "Caju",
+          "Limão"
+        ]
+      }
+    ],
+    "keywords": [
+      "caipirinha",
+      "caipi",
+      "caipiroska",
+      "caipisake",
+      "sake",
+      "saque",
+      "vodka",
+      "balalaika",
+      "jambu",
+      "kiwi",
+      "morango",
+      "maracuja",
+      "caju",
+      "limao",
+      "sabores"
+    ]
+  },
+  {
+    "id": "mojito",
+    "section": "drinks",
+    "name": "Mojito",
+    "price": 3000,
+    "desc": "Rum, limão e hortelã.",
+    "keywords": [
+      "mojito",
+      "rum",
+      "hortela",
+      "menta",
+      "limao",
+      "classico"
+    ]
+  },
+  {
+    "id": "cuba-libre",
+    "section": "drinks",
+    "name": "Cuba Libre",
+    "price": 3000,
+    "desc": "Rum, coca e limão.",
+    "keywords": [
+      "cuba libre",
+      "cuba",
+      "rum",
+      "coca",
+      "coca-cola",
+      "limao",
+      "classico"
+    ]
+  },
+  {
+    "id": "kariri-mel-limao",
+    "section": "drinks",
+    "name": "Kariri mel e limão",
+    "variants": [
+      {
+        "label": "copo 150 ml",
+        "price": 1500
+      },
+      {
+        "label": "copo 550 ml",
+        "price": 2500
+      }
+    ],
+    "keywords": [
+      "kariri",
+      "cachaca",
+      "mel",
+      "limao"
+    ]
+  },
+  {
+    "id": "dreher-mel-limao",
+    "section": "drinks",
+    "name": "Dreher mel e limão",
+    "price": 1800,
+    "keywords": [
+      "dreher",
+      "conhaque",
+      "mel",
+      "limao"
+    ]
+  },
+  {
+    "id": "batidao-tropical",
+    "section": "divas",
+    "name": "Batidão Tropical",
+    "price": 2500,
+    "desc": "Caipiroska de abacaxi com hortelã.",
+    "keywords": [
+      "pabllo",
+      "pablo",
+      "vittar",
+      "abacaxi",
+      "hortela",
+      "caipiroska",
+      "vodka",
+      "batidao"
+    ],
+    "artist": "Pabllo Vittar",
+    "tags": []
+  },
+  {
+    "id": "bad-romance",
+    "section": "divas",
+    "name": "Bad Romance",
+    "price": 2500,
+    "desc": "Caipiroska de morango com um toque de limão. Finalizada com espuma de gengibre e suspiro no topo.",
+    "keywords": [
+      "lady gaga",
+      "gaga",
+      "morango",
+      "limao",
+      "caipiroska",
+      "vodka"
+    ],
+    "artist": "Lady Gaga",
+    "tags": []
+  },
+  {
+    "id": "dangerous-woman",
+    "section": "divas",
+    "name": "Dangerous Woman",
+    "price": 2500,
+    "desc": "Caipiroska de goiaba com limão. Finalizada com espuma de gengibre e suspiro rosa no topo.",
+    "keywords": [
+      "ariana",
+      "grande",
+      "goiaba",
+      "limao",
+      "caipiroska",
+      "vodka",
+      "suspiro rosa"
+    ],
+    "artist": "Ariana Grande",
+    "tags": []
+  },
+  {
+    "id": "a-braba",
+    "section": "divas",
+    "name": "A Braba",
+    "price": 2500,
+    "desc": "Caipiroska de frutas vermelhas com maracujá. Finalizada com espuma de gengibre e suspiro no topo.",
+    "keywords": [
+      "luisa",
+      "sonza",
+      "braba",
+      "frutas vermelhas",
+      "maracuja",
+      "caipiroska",
+      "vodka"
+    ],
+    "artist": "Luísa Sonza",
+    "tags": []
+  },
+  {
+    "id": "texas-hold-em",
+    "section": "divas",
+    "name": "Texas Hold 'Em",
+    "price": 2500,
+    "desc": "Caipiroska de tangerina com manjericão. Finalizada com espuma de gengibre e suspiro no topo.",
+    "keywords": [
+      "beyonce",
+      "texas",
+      "tangerina",
+      "mexerica",
+      "manjericao",
+      "caipiroska",
+      "vodka"
+    ],
+    "artist": "Beyoncé",
+    "tags": []
+  },
+  {
+    "id": "envolver",
+    "section": "divas",
+    "name": "Envolver",
+    "price": 2500,
+    "desc": "Caipiroska de maracujá com manga. Finalizada com espuma de gengibre e suspiro no topo.",
+    "keywords": [
+      "anitta",
+      "anita",
+      "envolver",
+      "maracuja",
+      "manga",
+      "caipiroska",
+      "vodka"
+    ],
+    "artist": "Anitta",
+    "tags": []
+  },
+  {
+    "id": "vogue",
+    "section": "divas",
+    "name": "Vogue",
+    "price": 2500,
+    "desc": "Caipiroska de melancia com pimenta dedo-de-moça. Coberta com espuma de gengibre e uma pimenta no topo.",
+    "keywords": [
+      "madonna",
+      "vogue",
+      "melancia",
+      "pimenta",
+      "picante",
+      "dedo de moca",
+      "caipiroska",
+      "vodka"
+    ],
+    "artist": "Madonna",
+    "tags": []
+  },
+  {
+    "id": "toxic",
+    "section": "divas",
+    "name": "Toxic",
+    "price": 2500,
+    "desc": "Caipirinha com rum (Busca Brisa), kiwi e limão. Finalizada com espuma de gengibre e suspiro no topo.",
+    "keywords": [
+      "britney",
+      "spears",
+      "toxic",
+      "toxico",
+      "rum",
+      "busca brisa",
+      "kiwi",
+      "limao",
+      "caipirinha"
+    ],
+    "artist": "Britney Spears",
+    "tags": []
+  },
+  {
+    "id": "complicated",
+    "section": "divas",
+    "name": "Complicated",
+    "price": 2500,
+    "desc": "Caipiroska de caju com limão. Finalizada com espuma de gengibre e suspiro no topo.",
+    "keywords": [
+      "avril",
+      "lavigne",
+      "complicated",
+      "caju",
+      "limao",
+      "caipiroska",
+      "vodka"
+    ],
+    "artist": "Avril Lavigne",
+    "tags": []
+  },
+  {
+    "id": "cool-for-the-summer",
+    "section": "divas",
+    "name": "Cool for the Summer",
+    "price": 2500,
+    "desc": "Caipiroska de blueberry (mirtilo) com hortelã e limão. Finalizada com espuma de gengibre e suspiro no topo.",
+    "keywords": [
+      "demi",
+      "lovato",
+      "cool for the summer",
+      "blueberry",
+      "mirtilo",
+      "hortela",
+      "limao",
+      "caipiroska",
+      "vodka"
+    ],
+    "artist": "Demi Lovato",
+    "tags": []
+  },
+  {
+    "id": "diamonds",
+    "section": "divas",
+    "name": "Diamonds",
+    "price": 2500,
+    "desc": "Caipirinha com tequila ouro, maracujá e limão. Finalizada com espuma de gengibre e suspiro no topo.",
+    "keywords": [
+      "rihanna",
+      "riri",
+      "diamonds",
+      "tequila",
+      "maracuja",
+      "limao",
+      "caipirinha"
+    ],
+    "artist": "Rihanna",
+    "tags": []
+  },
+  {
+    "id": "o-cha",
+    "section": "divas",
+    "name": "O Chá",
+    "price": 2500,
+    "desc": "Caipiroska de amora com hortelã e limão. Finalizada com espuma de gengibre e suspiro no topo.",
+    "keywords": [
+      "gloria",
+      "groove",
+      "o cha",
+      "amora",
+      "hortela",
+      "limao",
+      "caipiroska",
+      "vodka",
+      "lady leste"
+    ],
+    "artist": "Glória Groove",
+    "tags": []
+  },
+  {
+    "id": "dose-jambu-dreher",
+    "section": "doses",
+    "name": "Jambu ou Dreher",
+    "price": 1300,
+    "unit": "dose",
+    "options": [
+      {
+        "label": "Escolha",
+        "values": [
+          "Cachaça de jambu",
+          "Dreher"
+        ]
+      }
+    ],
+    "keywords": [
+      "jambu",
+      "dreher",
+      "conhaque",
+      "cachaca",
+      "dose",
+      "treme"
+    ]
+  },
+  {
+    "id": "dose-51-velho-barreiro",
+    "section": "doses",
+    "name": "51 ou Velho Barreiro",
+    "price": 500,
+    "unit": "dose",
+    "options": [
+      {
+        "label": "Escolha",
+        "values": [
+          "51",
+          "Velho Barreiro"
+        ]
+      }
+    ],
+    "keywords": [
+      "51",
+      "velho barreiro",
+      "cachaca",
+      "pinga",
+      "dose",
+      "barato",
+      "branquinha"
+    ]
+  },
+  {
+    "id": "dose-gengibre-mel",
+    "section": "doses",
+    "name": "Gengibre com mel",
+    "price": 1000,
+    "unit": "dose",
+    "keywords": [
+      "gengibre",
+      "mel",
+      "cachaca",
+      "dose",
+      "licor"
+    ]
+  },
+  {
+    "id": "dose-bananinha-canelinha",
+    "section": "doses",
+    "name": "Bananinha ou Canelinha",
+    "price": 1000,
+    "unit": "dose",
+    "options": [
+      {
+        "label": "Escolha",
+        "values": [
+          "Bananinha",
+          "Canelinha"
+        ]
+      }
+    ],
+    "keywords": [
+      "bananinha",
+      "banana",
+      "canelinha",
+      "canela",
+      "cachaca",
+      "dose",
+      "licor"
+    ]
+  },
+  {
+    "id": "dose-licor-43",
+    "section": "doses",
+    "name": "Licor 43",
+    "price": 3000,
+    "unit": "dose",
+    "keywords": [
+      "licor 43",
+      "licor",
+      "dose",
+      "doce"
+    ]
+  },
+  {
+    "id": "dose-tequila-ouro",
+    "section": "doses",
+    "name": "Tequila ouro",
+    "price": 2800,
+    "unit": "dose",
+    "keywords": [
+      "tequila",
+      "ouro",
+      "gold",
+      "dose",
+      "shot"
+    ]
+  },
+  {
+    "id": "dose-tequila-prata",
+    "section": "doses",
+    "name": "Tequila prata",
+    "price": 2800,
+    "unit": "dose",
+    "keywords": [
+      "tequila",
+      "prata",
+      "silver",
+      "dose",
+      "shot"
+    ]
+  },
+  {
+    "id": "vinho-tinto",
+    "section": "prontos",
+    "name": "Vinho tinto",
+    "price": 3000,
+    "unit": "garrafa",
+    "keywords": [
+      "vinho",
+      "tinto",
+      "garrafa",
+      "wine"
+    ],
+    "tags": [
+      "compartilhar"
+    ]
+  },
+  {
+    "id": "vinho-rose",
+    "section": "prontos",
+    "name": "Vinho rosé",
+    "price": 4500,
+    "unit": "garrafa",
+    "keywords": [
+      "vinho",
+      "rose",
+      "garrafa",
+      "wine"
+    ],
+    "tags": [
+      "compartilhar"
+    ]
+  },
+  {
+    "id": "skol-beats",
+    "section": "prontos",
+    "name": "Skol Beats",
+    "price": 1800,
+    "keywords": [
+      "skol beats",
+      "beats",
+      "pronto",
+      "lata",
+      "ice"
+    ]
+  },
+  {
+    "id": "xeque-mate",
+    "section": "prontos",
+    "name": "Xeque Mate",
+    "price": 1800,
+    "keywords": [
+      "xeque mate",
+      "xeque-mate",
+      "mate",
+      "rum",
+      "pronto",
+      "lata"
+    ]
+  },
+  {
+    "id": "draft",
+    "section": "prontos",
+    "name": "Draft",
+    "price": 2000,
+    "keywords": [
+      "draft",
+      "pronto",
+      "lata"
+    ]
+  },
+  {
+    "id": "vibes",
+    "section": "prontos",
+    "name": "Vibes",
+    "price": 1300,
+    "keywords": [
+      "vibes",
+      "pronto",
+      "lata",
+      "barato"
+    ]
+  },
+  {
+    "id": "refrigerante",
+    "section": "sem-alcool",
+    "name": "Refrigerante",
+    "price": 1000,
+    "keywords": [
+      "refrigerante",
+      "refri",
+      "coca",
+      "guarana",
+      "soda",
+      "sem alcool"
+    ],
+    "tags": [
+      "sem-alcool"
+    ]
+  },
+  {
+    "id": "suco-natural",
+    "section": "sem-alcool",
+    "name": "Suco natural",
+    "price": 1500,
+    "desc": "Diversos sabores.",
+    "keywords": [
+      "suco",
+      "natural",
+      "fruta",
+      "sem alcool",
+      "laranja"
+    ],
+    "tags": [
+      "sem-alcool"
+    ]
+  },
+  {
+    "id": "soda-italiana",
+    "section": "sem-alcool",
+    "name": "Soda italiana",
+    "price": 1500,
+    "desc": "Diversos sabores.",
+    "keywords": [
+      "soda",
+      "italiana",
+      "sem alcool"
+    ],
+    "tags": [
+      "sem-alcool"
+    ]
+  },
+  {
+    "id": "agua",
+    "section": "sem-alcool",
+    "name": "Água ou água com gás",
+    "price": 600,
+    "options": [
+      {
+        "label": "Escolha",
+        "values": [
+          "Sem gás",
+          "Com gás"
+        ]
+      }
+    ],
+    "keywords": [
+      "agua",
+      "com gas",
+      "sem gas",
+      "sem alcool",
+      "hidratar"
+    ],
+    "tags": [
+      "sem-alcool"
+    ]
+  },
+  {
+    "id": "agua-tonica",
+    "section": "sem-alcool",
+    "name": "Água tônica",
+    "price": 1000,
+    "keywords": [
+      "tonica",
+      "agua tonica",
+      "sem alcool"
+    ],
+    "tags": [
+      "sem-alcool"
+    ]
+  },
+  {
+    "id": "monster",
+    "section": "sem-alcool",
+    "name": "Monster latão",
+    "price": 1800,
+    "keywords": [
+      "monster",
+      "energetico",
+      "latao",
+      "energy"
+    ],
+    "tags": [
+      "sem-alcool"
+    ]
+  },
+  {
+    "id": "red-bull",
+    "section": "sem-alcool",
+    "name": "Red Bull lata 250 ml",
+    "price": 1800,
+    "keywords": [
+      "red bull",
+      "redbull",
+      "energetico",
+      "lata",
+      "energy"
+    ],
+    "tags": [
+      "sem-alcool"
+    ]
+  },
+  {
+    "id": "gelo-sabor",
+    "section": "sem-alcool",
+    "name": "Gelo de sabor",
+    "price": 500,
+    "options": [
+      {
+        "label": "Sabores",
+        "values": [
+          "Coco",
+          "Maracujá",
+          "Morango"
+        ]
+      }
+    ],
+    "keywords": [
+      "gelo",
+      "gelo de coco",
+      "gelo de sabor",
+      "coco",
+      "maracuja",
+      "morango"
+    ]
+  },
+  {
+    "id": "copo-energetico",
+    "section": "sem-alcool",
+    "name": "Copo de energético",
+    "price": 500,
+    "unit": "300 ml",
+    "keywords": [
+      "energetico",
+      "copo",
+      "energy"
+    ]
+  },
+  {
+    "id": "copo-gelo-300",
+    "section": "sem-alcool",
+    "name": "Copo com gelo 300 ml",
+    "price": 200,
+    "keywords": [
+      "copo",
+      "gelo",
+      "copo com gelo"
+    ]
+  },
+  {
+    "id": "copo-gelo-770",
+    "section": "sem-alcool",
+    "name": "Copo com gelo 770 ml",
+    "price": 400,
+    "keywords": [
+      "copo",
+      "gelo",
+      "copo com gelo",
+      "copao"
+    ]
+  },
+  {
+    "id": "shot-limao-sal",
+    "section": "sem-alcool",
+    "name": "Shot de limão + sal",
+    "price": 100,
+    "unit": "50 ml",
+    "keywords": [
+      "limao",
+      "sal",
+      "shot",
+      "tequila"
+    ]
+  },
+  {
+    "id": "churrasco-da-mamadi",
+    "section": "pratos",
+    "name": "Churrasco da Mamadi",
+    "price": 2990,
+    "unit": "individual",
+    "desc": "Churrasco bem servido. Acompanha arroz, feijão, farofa e vinagrete.",
+    "keywords": [
+      "churrasco",
+      "carne",
+      "prato",
+      "almoco",
+      "sabado",
+      "domingo",
+      "fim de semana",
+      "arroz",
+      "feijao",
+      "farofa",
+      "vinagrete",
+      "pf"
+    ],
+    "tags": [
+      "fds",
+      "da-casa"
+    ]
+  },
+  {
+    "id": "prato-executivo",
+    "section": "pratos",
+    "name": "Prato executivo com 2 espetinhos",
+    "price": 2999,
+    "desc": "Acompanha arroz, feijão, fritas, vinagrete e farofa.",
+    "options": [
+      {
+        "label": "Escolha 2 espetinhos",
+        "values": [
+          "Carne",
+          "Frango",
+          "Linguiça",
+          "Pão de alho",
+          "Queijo coalho"
+        ]
+      }
+    ],
+    "keywords": [
+      "executivo",
+      "prato",
+      "pf",
+      "prato feito",
+      "almoco",
+      "espetinho",
+      "espeto",
+      "carne",
+      "frango",
+      "linguica",
+      "queijo coalho",
+      "pao de alho",
+      "arroz",
+      "feijao"
+    ]
+  },
+  {
+    "id": "baiao-de-dois",
+    "section": "pratos",
+    "name": "Baião de Dois",
+    "price": 5990,
+    "unit": "serve 2 pessoas",
+    "desc": "Servido com mandioca frita e tiras de contra-filé.",
+    "keywords": [
+      "baiao",
+      "baiao de dois",
+      "nordestino",
+      "contra-file",
+      "contra file",
+      "mandioca",
+      "domingo",
+      "prato",
+      "dividir",
+      "casal"
+    ],
+    "tags": [
+      "domingo",
+      "serve2"
+    ]
+  },
+  {
+    "id": "prato-vegano",
+    "section": "pratos",
+    "name": "Prato vegano de berinjela",
+    "price": 2990,
+    "desc": "Arroz, berinjela refogada, feijão, fritas, vinagrete e farofa.",
+    "keywords": [
+      "vegano",
+      "vegana",
+      "vegan",
+      "vegetariano",
+      "berinjela",
+      "sem carne",
+      "prato",
+      "almoco"
+    ],
+    "tags": [
+      "vegano"
+    ]
+  },
+  {
+    "id": "mini-pasteis",
+    "section": "porcoes",
+    "name": "Mini pastéis",
+    "variants": [
+      {
+        "label": "meia",
+        "price": 3000
+      },
+      {
+        "label": "inteira",
+        "price": 5500
+      }
+    ],
+    "options": [
+      {
+        "label": "Sabor",
+        "values": [
+          "Carne",
+          "Queijo",
+          "Misto"
+        ]
+      }
+    ],
+    "keywords": [
+      "pastel",
+      "pasteis",
+      "pastelzinho",
+      "carne",
+      "queijo",
+      "misto",
+      "porcao",
+      "petisco",
+      "frito"
+    ],
+    "tags": [
+      "compartilhar"
+    ]
+  },
+  {
+    "id": "coxinha",
+    "section": "porcoes",
+    "name": "Coxinha",
+    "price": 1800,
+    "unit": "4 unidades",
+    "options": [
+      {
+        "label": "Recheio",
+        "values": [
+          "Frango",
+          "Vegana (brócolis, cenoura e batata)"
+        ]
+      }
+    ],
+    "keywords": [
+      "coxinha",
+      "coxinhas",
+      "frango",
+      "vegana",
+      "salgado",
+      "porcao",
+      "petisco",
+      "frito"
+    ],
+    "confirmar": true,
+    "tags": [
+      "compartilhar"
+    ]
+  },
+  {
+    "id": "batata-simples",
+    "section": "porcoes",
+    "name": "Batata frita",
+    "variants": [
+      {
+        "label": "meia",
+        "price": 2500
+      },
+      {
+        "label": "inteira",
+        "price": 4500
+      }
+    ],
+    "keywords": [
+      "batata",
+      "fritas",
+      "batata frita",
+      "porcao",
+      "simples"
+    ],
+    "tags": [
+      "compartilhar"
+    ]
+  },
+  {
+    "id": "batata-cheddar-bacon",
+    "section": "porcoes",
+    "name": "Batata frita com cheddar e bacon",
+    "variants": [
+      {
+        "label": "meia",
+        "price": 3500
+      },
+      {
+        "label": "inteira",
+        "price": 5500
+      }
+    ],
+    "keywords": [
+      "batata",
+      "fritas",
+      "cheddar",
+      "bacon",
+      "porcao"
+    ],
+    "tags": [
+      "compartilhar"
+    ]
+  },
+  {
+    "id": "batata-mamadi",
+    "section": "porcoes",
+    "name": "Batata Mamadi",
+    "variants": [
+      {
+        "label": "meia",
+        "price": 4500
+      },
+      {
+        "label": "inteira",
+        "price": 6000
+      }
+    ],
+    "desc": "Cheddar, catupiry, bacon e parmesão ralado.",
+    "keywords": [
+      "batata",
+      "mamadi",
+      "cheddar",
+      "catupiry",
+      "bacon",
+      "parmesao",
+      "porcao"
+    ],
+    "tags": [
+      "compartilhar",
+      "da-casa"
+    ]
+  },
+  {
+    "id": "batata-louca",
+    "section": "porcoes",
+    "name": "Batata Louca",
+    "variants": [
+      {
+        "label": "meia",
+        "price": 4800
+      },
+      {
+        "label": "inteira",
+        "price": 6200
+      }
+    ],
+    "desc": "Batata rústica com carne de panela temperada e desfiada (a carne louca) e catupiry.",
+    "keywords": [
+      "batata",
+      "louca",
+      "rustica",
+      "carne louca",
+      "carne de panela",
+      "catupiry",
+      "porcao"
+    ],
+    "tags": [
+      "compartilhar"
+    ]
+  },
+  {
+    "id": "calabresa-acebolada",
+    "section": "porcoes",
+    "name": "Calabresa acebolada",
+    "variants": [
+      {
+        "label": "meia",
+        "price": 3890
+      },
+      {
+        "label": "inteira",
+        "price": 7990
+      }
+    ],
+    "keywords": [
+      "calabresa",
+      "acebolada",
+      "cebola",
+      "linguica",
+      "porcao",
+      "petisco"
+    ],
+    "tags": [
+      "compartilhar"
+    ]
+  },
+  {
+    "id": "mandioca-frita",
+    "section": "porcoes",
+    "name": "Mandioca frita",
+    "variants": [
+      {
+        "label": "meia",
+        "price": 2500
+      },
+      {
+        "label": "inteira",
+        "price": 4500
+      }
+    ],
+    "keywords": [
+      "mandioca",
+      "aipim",
+      "macaxeira",
+      "frita",
+      "porcao"
+    ],
+    "tags": [
+      "compartilhar"
+    ]
+  },
+  {
+    "id": "espetinho",
+    "section": "porcoes",
+    "name": "Espetinho",
+    "price": 1600,
+    "unit": "1 unidade",
+    "options": [
+      {
+        "label": "Sabores",
+        "values": [
+          "Carne",
+          "Frango",
+          "Linguiça",
+          "Queijo coalho",
+          "Pão de alho"
+        ]
+      }
+    ],
+    "keywords": [
+      "espetinho",
+      "espeto",
+      "churrasquinho",
+      "carne",
+      "frango",
+      "linguica",
+      "queijo coalho",
+      "pao de alho"
+    ]
+  },
+  {
+    "id": "couvert-da-mamadi",
+    "section": "porcoes",
+    "name": "Couvert da Mamadi",
+    "price": 3000,
+    "desc": "Sardela, caponata de berinjela, azeitonas, queijo temperado, calabresa curada e pão da casa.",
+    "keywords": [
+      "couvert",
+      "entrada",
+      "sardela",
+      "caponata",
+      "berinjela",
+      "azeitona",
+      "queijo",
+      "pao",
+      "beliscar"
+    ],
+    "tags": [
+      "compartilhar",
+      "da-casa"
+    ]
+  },
+  {
+    "id": "porcao-de-pao",
+    "section": "porcoes",
+    "name": "Porção de pão",
+    "price": 800,
+    "desc": "2 pães cortados e temperados com orégano e azeite.",
+    "keywords": [
+      "pao",
+      "paes",
+      "oregano",
+      "azeite",
+      "porcao"
+    ]
+  },
+  {
+    "id": "lanche-calabresa",
+    "section": "lanches",
+    "name": "Lanche de calabresa",
+    "price": 2890,
+    "desc": "Calabresa, queijo e cebola no pão. Acompanha maionese temperada.",
+    "keywords": [
+      "lanche",
+      "sanduiche",
+      "sanduba",
+      "calabresa",
+      "queijo",
+      "cebola"
+    ]
+  },
+  {
+    "id": "lanche-carne-louca",
+    "section": "lanches",
+    "name": "Lanche de carne louca",
+    "price": 2890,
+    "desc": "Carne de panela desfiada e temperada no pão. Acompanha maionese temperada.",
+    "keywords": [
+      "lanche",
+      "sanduiche",
+      "carne louca",
+      "carne de panela",
+      "desfiada"
+    ]
+  },
+  {
+    "id": "lanche-pernil",
+    "section": "lanches",
+    "name": "Lanche de pernil",
+    "price": 2890,
+    "desc": "Pernil com molho especial e cebola refogada no pão. Acompanha maionese temperada.",
+    "keywords": [
+      "lanche",
+      "sanduiche",
+      "pernil",
+      "porco",
+      "cebola"
+    ]
+  },
+  {
+    "id": "lanche-vegano",
+    "section": "lanches",
+    "name": "Lanche vegano",
+    "price": 2490,
+    "desc": "Berinjela temperada, azeitona, tomate e cebola no pão. Acompanha barbecue (vegano).",
+    "keywords": [
+      "lanche",
+      "vegano",
+      "vegana",
+      "vegan",
+      "vegetariano",
+      "berinjela",
+      "sem carne"
+    ],
+    "tags": [
+      "vegano"
+    ]
+  },
+  {
+    "id": "burger-original",
+    "section": "lanches",
+    "name": "Mamadi Original",
+    "price": 2990,
+    "desc": "Pão brioche, 70 g de carne, queijo cheddar e maionese especial.",
+    "keywords": [
+      "burger",
+      "hamburguer",
+      "hamburger",
+      "x-burger",
+      "brioche",
+      "cheddar",
+      "original",
+      "3d",
+      "realidade aumentada",
+      "ver na mesa"
+    ]
+  },
+  {
+    "id": "burger-bacon",
+    "section": "lanches",
+    "name": "Mamadi Bacon",
+    "price": 3290,
+    "desc": "Pão brioche, 70 g de carne, queijo cheddar, bacon, barbecue e maionese especial.",
+    "keywords": [
+      "burger",
+      "hamburguer",
+      "x-bacon",
+      "bacon",
+      "barbecue",
+      "brioche",
+      "cheddar"
+    ]
+  },
+  {
+    "id": "burger-classico",
+    "section": "lanches",
+    "name": "Mamadi Clássico",
+    "price": 3790,
+    "desc": "Pão australiano, 70 g de carne, queijo cheddar, cebola caramelizada, bacon, barbecue e maionese especial.",
+    "keywords": [
+      "burger",
+      "hamburguer",
+      "australiano",
+      "cebola caramelizada",
+      "bacon",
+      "barbecue",
+      "classico"
+    ],
+    "tags": [
+      "da-casa"
+    ]
+  },
+  {
+    "id": "maionese-barbecue",
+    "section": "lanches",
+    "name": "Maionese temperada ou barbecue",
+    "price": 100,
+    "unit": "potinho de 50 ml",
+    "options": [
+      {
+        "label": "Escolha",
+        "values": [
+          "Maionese temperada",
+          "Barbecue"
+        ]
+      }
+    ],
+    "keywords": [
+      "maionese",
+      "barbecue",
+      "molho",
+      "potinho",
+      "extra"
+    ]
+  },
+  {
+    "id": "extra-queijo",
+    "section": "lanches",
+    "name": "Extra queijo",
+    "price": 500,
+    "keywords": [
+      "extra",
+      "queijo",
+      "adicional"
+    ]
+  },
+  {
+    "id": "extra-abacaxi",
+    "section": "lanches",
+    "name": "Extra abacaxi",
+    "price": 500,
+    "keywords": [
+      "extra",
+      "abacaxi",
+      "adicional"
+    ]
+  },
+  {
+    "id": "tabua-espetinhos",
+    "section": "tabuas",
+    "name": "Tábua de espetinhos",
+    "price": 8990,
+    "desc": "6 espetos: 2 de carne, 1 de frango, 1 de linguiça, 1 de queijo coalho e 1 pão de alho. Acompanha farofa e vinagrete.",
+    "keywords": [
+      "tabua",
+      "espetinho",
+      "espeto",
+      "churrasco",
+      "carne",
+      "frango",
+      "linguica",
+      "queijo coalho",
+      "pao de alho",
+      "galera",
+      "turma"
+    ],
+    "tags": [
+      "compartilhar"
+    ]
+  },
+  {
+    "id": "tabua-mista",
+    "section": "tabuas",
+    "name": "Tábua Mista",
+    "price": 12990,
+    "desc": "Batata frita, calabresa acebolada, contra-filé acebolado, frango acebolado e mandioca frita. Acompanha pão, farofa, vinagrete e maionese temperada.",
+    "keywords": [
+      "tabua",
+      "mista",
+      "contra-file",
+      "frango",
+      "calabresa",
+      "batata",
+      "mandioca",
+      "galera",
+      "turma",
+      "dividir"
+    ],
+    "tags": [
+      "compartilhar"
+    ]
+  },
+  {
+    "id": "tabua-dupla-1",
+    "section": "tabuas",
+    "name": "Tábua Dupla 1",
+    "price": 6290,
+    "desc": "Batata frita e calabresa acebolada. Acompanha pão, vinagrete e maionese temperada.",
+    "keywords": [
+      "tabua",
+      "dupla",
+      "calabresa",
+      "batata",
+      "casal",
+      "dois"
+    ],
+    "tags": [
+      "compartilhar",
+      "serve2"
+    ]
+  },
+  {
+    "id": "tabua-dupla-2",
+    "section": "tabuas",
+    "name": "Tábua Dupla 2",
+    "price": 9990,
+    "desc": "Batata frita e contra-filé acebolado. Acompanha pão, vinagrete e maionese temperada.",
+    "keywords": [
+      "tabua",
+      "dupla",
+      "contra-file",
+      "carne",
+      "batata",
+      "casal",
+      "dois"
+    ],
+    "tags": [
+      "compartilhar",
+      "serve2"
+    ]
+  }
+]
