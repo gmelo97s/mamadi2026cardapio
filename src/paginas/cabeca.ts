@@ -16,7 +16,9 @@ const paginas = {
     css: ["base", "folhas", "cardapio"],
     imagem: "",
   },
+  erro: { titulo: "Não achei | Mamadi Food", desc: "", url: "", css: ["base"], imagem: "" },
 } as const;
+type Pagina = keyof typeof paginas;
 
 const real = (c: number) => (c / 100).toFixed(2);
 const endereco = { "@type": "PostalAddress", streetAddress: casa.rua, addressLocality: "São Paulo", addressRegion: "SP", postalCode: casa.cep, addressCountry: "BR" };
@@ -44,27 +46,33 @@ const dadosGoogle = (p: "inicio" | "cardapio") => {
 };
 
 /* Roda antes de desenhar a página: leva links do cardápio antigo ao lugar certo e decide se mostra a abertura. */
-const antes = (p: "inicio" | "cardapio") => `(function(d,l){d.classList.add("js");var h=l.hash;
+const antes = (p: Pagina) => `(function(d,l){d.classList.add("js");var h=l.hash;
 if(h.indexOf("#/")===0){var a=h.slice(2).split("/"),x=a[0]==="busca"?"busca":a[1]||"";if(a[0]!=="sinuca"&&a[0]!=="")return l.replace("/cardapio"+(x?"#"+x:""));history.replaceState(null,"","/")}
 ${p === "inicio" ? `try{if(!l.hash&&!sessionStorage.abriu&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("abrindo");setTimeout(function(){d.classList.remove("abrindo")},6500)}}catch(e){}` : ""}})(document.documentElement,location)`;
 
-export const cabeca = (p: "inicio" | "cardapio") => {
+/* O que o Google e o WhatsApp leem. */
+const publica = (p: "inicio" | "cardapio") => {
+  const c = paginas[p];
+  return `<meta name="description" content="${c.desc}">
+<link rel="canonical" href="${casa.site}${c.url}">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="${casa.nome}">
+<meta property="og:title" content="${c.titulo}"><meta property="og:description" content="${c.desc}"><meta property="og:url" content="${casa.site}${c.url}">
+<meta property="og:image" content="${casa.site}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${JSON.stringify(dadosGoogle(p)).replace(/</g, "\\u003c")}</script>`;
+};
+
+export const cabeca = (p: Pagina) => {
   const c = paginas[p];
   return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${c.titulo}</title>
-<meta name="description" content="${c.desc}">
-<link rel="canonical" href="${casa.site}${c.url}">
 <meta name="theme-color" content="#0b0604">
-<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="${casa.nome}">
-<meta property="og:title" content="${c.titulo}"><meta property="og:description" content="${c.desc}"><meta property="og:url" content="${casa.site}${c.url}">
-<meta property="og:image" content="${casa.site}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+${p === "erro" ? '<meta name="robots" content="noindex">' : publica(p)}
 <link rel="icon" href="/icones/icone.svg" type="image/svg+xml"><link rel="icon" href="/icones/icone-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/icones/apple.png"><link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" as="font" type="font/woff2" href="/fontes/asap-cartaz.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fontes/asap-texto.woff2" crossorigin>
 ${c.imagem}
 <script>${antes(p)}</script>
 ${c.css.map((n) => `<link rel="stylesheet" href="/src/estilo/${n}.css">`).join("\n")}
-<script type="speculationrules">{"prefetch":[{"where":{"href_matches":["/cardapio*","/"]},"eagerness":"moderate"}]}</script>
-<script type="application/ld+json">${JSON.stringify(dadosGoogle(p)).replace(/</g, "\\u003c")}</script>`;
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":["/cardapio*","/"]},"eagerness":"moderate"}]}</script>`;
 };

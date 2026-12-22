@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mamadi2026cardapio.vercel.app/sitemap.xml

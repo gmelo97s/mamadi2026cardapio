@@ -129,7 +129,7 @@ const fim = `<section class="fim" id="fim" aria-labelledby="t-fim">
 <div class="fim-logo" id="fim-logo">${logo("fim-l", "Mamadi Food")}</div>
 </section>`;
 
-export const paginaInicio = () => `<a class="pular" href="/cardapio">Ir direto para o cardápio</a>
+export const paginaInicio = () => `<nav aria-label="Atalho"><a class="pular" href="/cardapio">Ir direto para o cardápio</a></nav>
 ${defsLogo}${abertura}${topo(true)}
 <main id="conteudo">${hero}${comidinhas}${montagem}${palco}${tamanho}${voz}${lugar}${nota}${fim}</main>
 ${rodape()}${barra("inicio")}${menu()}${busca()}${comanda()}`;

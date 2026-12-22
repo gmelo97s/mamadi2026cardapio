@@ -155,6 +155,13 @@ html[data-vai="sobe"]::view-transition-old(root) { animation: vai-baixo 0.46s va
 ::view-transition-group(foto) { animation-duration: 0.44s; animation-timing-function: var(--sai); z-index: 5; }
 ::view-transition-old(foto), ::view-transition-new(foto) { height: 100%; width: 100%; object-fit: cover; overflow: clip; }
 
+/* endereço que não existe */
+.erro { min-height: 100svh; display: grid; align-content: center; justify-items: start; gap: 34px; padding: 40px var(--lado); max-width: 720px; margin: 0 auto; }
+.erro-rosto { width: min(46vw, 220px); }
+.erro .cartaz { --teto: min(26vw, 11rem); }
+.erro-ir { display: flex; flex-wrap: wrap; gap: 12px; }
+
+html:not(.js) .barra { display: none; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   .js .cartaz:not(.ja) .l { opacity: 1; transform: none; }

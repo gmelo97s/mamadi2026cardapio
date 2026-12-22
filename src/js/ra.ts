@@ -33,7 +33,7 @@ export function linkIphone(id: string): string {
 export function linkAndroid(id: string): string {
   const i = doModelo(id);
   const p = new URLSearchParams({ file: `${location.origin}/3d/${id}.glb`, mode: "ar_preferred", resizable: "false", title: `${i.nome} • R$ ${precoCurto(i.preco!)}`, link: `${location.origin}/cardapio#${i.id}` });
-  return `intent://arvr.google.com/scene-viewer/1.2?${p}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(`${location.origin}/cardapio?mesa=${id}&visor=1`)};end;`;
+  return `intent://arvr.google.com/scene-viewer/1.2?${p.toString().replace(/\+/g, "%20")}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(`${location.origin}/cardapio?mesa=${id}&visor=1`)};end;`;
 }
 
 /** Abre na câmera quando o aparelho sabe fazer isso; se não, mostra o 3D na tela. */
@@ -51,7 +51,12 @@ export async function naMesa(id: string, soVisor = false): Promise<void> {
     a.click();
     return;
   }
-  if (c === "android") { location.href = linkAndroid(id); return; }
+  if (c === "android") {
+    location.href = linkAndroid(id);
+    // se nada abriu por cima da página (celular sem o app do Google), mostra o 3D aqui mesmo
+    setTimeout(() => { if (document.visibilityState === "visible" && document.hasFocus()) void naTela(id); }, 2600);
+    return;
+  }
   await naTela(id);
 }
 

@@ -1,4 +1,5 @@
 import { catPorId } from "../dados/cardapio.ts";
+import { combina } from "../dados/combina.ts";
 import type { Item } from "../dados/tipos.ts";
 import { precoDe, preco } from "../paginas/pecas.ts";
 import { $, abre, fecha, fechaTudo, humor, olha } from "./comum.ts";
@@ -38,7 +39,9 @@ function mostra(r: Resposta): void {
   diz(r.fala[0], r.fala[1], r.humor);
   const extra = (r.aviso ? `<li class="busca-aviso">${r.aviso}</li>` : "") + (r.acao ? `<li class="busca-acao">${r.acao.href ? `<a class="botao" href="${r.acao.href}"${r.acao.href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${r.acao.texto}</a>` : `<button class="botao" type="button" data-abre="${r.acao.abre}">${r.acao.texto}</button>`}</li>` : "");
   const combos = r.combos.map((c) => `<li class="combo"><div class="combo-itens">${c.itens.map((i) => `<a href="/cardapio#${i.id}" data-item="${i.id}"><img src="/fotos/p/${i.foto}.webp" width="132" height="158" loading="lazy" alt=""><b>${i.nome}</b></a>`).join('<i aria-hidden="true">+</i>')}</div><p>${preco(c.total)}</p></li>`).join("");
-  res.innerHTML = extra + combos + r.itens.map(item).join("");
+  // achou uma coisa só: já mostra o que acompanha
+  const par = r.itens.length === 1 && !r.combos.length ? combina(r.itens[0]!, catPorId.get(r.itens[0]!.cat)!.grupo === "beber") : [];
+  res.innerHTML = extra + combos + r.itens.map(item).join("") + (par.length ? `<li class="busca-par"><span class="etiqueta etiqueta--linha">Vai bem com</span></li>${par.map(item).join("")}` : "");
   ideias.hidden = r.itens.length + r.combos.length > 0;
 }
 

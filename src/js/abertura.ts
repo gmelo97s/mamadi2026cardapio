@@ -31,7 +31,7 @@ export function abertura(pronta: () => void): void {
   const disco = $(".l-disco", tras)!;
   disco.style.transformOrigin = "510px 451px";
   anima(disco, [{ transform: "scale(0)" }, { transform: "scale(1)" }], 120, 620, QUICA);
-  anima($(".l-mascote", tras), [{ transform: "translateY(640px)" }, { transform: "none" }], 420, 620, QUICA);
+  anima($(".l-mascote", tras), [{ transform: "translateY(760px)" }, { transform: "none" }], 420, 620, QUICA);
   anima($(".l-arco-txt", tras), [{ opacity: 0 }, { opacity: 1 }], 700, 260, "linear");
   const fita = $(".af-faixa", frente)!;
   fita.style.transformOrigin = "540px 868px";

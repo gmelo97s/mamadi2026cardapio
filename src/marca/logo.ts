@@ -74,7 +74,7 @@ export const hamburguer = `<path class="h-pao" d="${T.pao}"/><path class="h-quei
 
 /** O logo completo, igual ao original, pronto para animar. */
 export function logo(classe = "", rotulo = "Mamadi Food") {
-  return `<svg class="logo ${classe}" viewBox="0 0 1020 1080" role="img" aria-label="${rotulo}">
+  return `<svg class="logo ${classe}" viewBox="0 0 1020 1080" ${rotulo ? `role="img" aria-label="${rotulo}"` : 'aria-hidden="true" focusable="false"'}>
 <g fill="none" stroke="#f2964a"><path class="l-arco l-arco-e" pathLength="1" stroke-width="8" d="${arco(516, 452, 499, 135.6, 214.6)}"/><path class="l-arco l-arco-d" pathLength="1" stroke-width="8" d="${arco(506, 452, 499, -35, 40)}"/><g clip-path="url(#cAlto)"><circle class="l-anel" pathLength="1" cx="511.3" cy="451" r="430.5" stroke="#f19a49" stroke-width="17.5" transform="rotate(90 511.3 451)"/></g></g>
 <g class="l-estrelas" fill="#f3f3f3">${estrelas}</g>
 <g clip-path="url(#cAlto)"><g class="l-disco">${disco}</g></g>

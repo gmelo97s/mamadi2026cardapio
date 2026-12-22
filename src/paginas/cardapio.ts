@@ -26,9 +26,10 @@ const selos: Partial<Record<Marca, string>> = { "da-casa": "Da casa", novo: "Nov
 export const etiquetas = (i: Item) => (i.marcas ?? []).flatMap((m) => (selos[m] ? [`<i class="marca marca--${m}">${selos[m]}</i>`] : [])).join("");
 const alt = (i: Item) => (i.desc ? `${i.nome}: ${i.desc}` : i.nome).replace(/"/g, "&quot;");
 
-const poster = (i: Item) => `<li class="poster" id="i-${i.id}"><a href="#${i.id}" data-item="${i.id}">
+/* Na foto com a Mamadi o rosto fica em cima: o nome vai para baixo. */
+const poster = (i: Item) => `<li class="poster${i.id === "caipirinha-viva-o-nordeste" ? " poster--baixo" : ""}" id="i-${i.id}"><a href="#${i.id}" data-item="${i.id}">
 <img src="/fotos/${i.foto}.webp" width="832" height="1040" loading="lazy" decoding="async" alt="${alt(i)}">
-<div class="poster-txt">${cartaz("h3", linhasNome(i.nome), { risco: false })}<p class="poster-pe">${precoDe(i)}${etiquetas(i)}</p></div></a></li>`;
+<div class="poster-txt">${cartaz("h3", i.id === "caipirinha-viva-o-nordeste" ? ["Caipirinha", "<em>viva o Nordeste</em>"] : linhasNome(i.nome), { risco: false })}<p class="poster-pe">${precoDe(i)}${etiquetas(i)}</p></div></a></li>`;
 
 const linha = (i: Item) => `<li class="linha" id="i-${i.id}"><a href="#${i.id}" data-item="${i.id}">
 <div class="linha-txt"><h3>${i.nome}</h3>${i.desc ? `<p>${i.desc}</p>` : i.un ? `<p>${i.un}</p>` : ""}<div class="linha-pe">${precoDe(i)}${etiquetas(i)}</div></div>

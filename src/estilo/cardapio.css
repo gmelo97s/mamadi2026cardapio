@@ -45,10 +45,16 @@
 .poster { margin: 0 calc(var(--lado) * -1); }
 .poster a { position: relative; display: block; overflow: clip; aspect-ratio: 0.8; background: #120805; }
 .poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
-.poster a::after { content: ""; position: absolute; inset: 45% 0 -1px; background: linear-gradient(180deg, transparent, rgb(11 6 4 / 0.82) 62%, var(--preto)); }
-.poster-txt { position: absolute; z-index: 2; left: var(--lado); right: var(--lado); bottom: 26px; }
+.poster a::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(11 6 4 / 0.62), rgb(11 6 4 / 0.2) 34%, transparent 46%, transparent 74%, rgb(11 6 4 / 0.78) 93%, var(--preto)); }
+/* o prato fica inteiro: nome em cima, preço embaixo */
+.poster-txt { position: absolute; z-index: 2; inset: 0; padding: 30px var(--lado) 24px; display: flex; flex-direction: column; justify-content: space-between; }
+.poster--baixo a { aspect-ratio: 0.6; }
+.poster--baixo img { object-position: 50% 0; height: 92%; }
+.poster--baixo a::after { background: linear-gradient(180deg, transparent 50%, rgb(11 6 4 / 0.7) 68%, var(--preto) 90%); }
+.poster--baixo .cartaz { --teto: min(15.5vw, 5rem); }
+.poster--baixo .poster-txt { justify-content: flex-end; gap: 20px; }
 .poster .cartaz { --teto: min(26vw, 7rem); }
-.poster-pe { display: flex; align-items: center; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+.poster-pe { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .poster .preco { font-size: 2.5rem; color: var(--creme); }
 .preco-de { display: inline-flex; align-items: baseline; gap: 0.5em; }
 .preco-de .etq { font-size: 0.8125rem; font-weight: 600; opacity: 0.74; }
@@ -96,9 +102,9 @@
 
 /* ——— virada para as bebidas ——— */
 .virada { height: 150svh; position: relative; scroll-margin-top: 0; }
-.virada-tela { position: sticky; top: 0; height: 100svh; display: grid; align-content: center; padding: 0 var(--lado); background: #fb6a02; overflow: clip; clip-path: polygon(0 9vw, 100% 0, 100% calc(100% - 9vw), 0 100%); }
+.virada-tela { position: sticky; top: 0; height: 100svh; display: grid; align-content: center; padding: 0 var(--lado); background: #ea5e00; overflow: clip; clip-path: polygon(0 9vw, 100% 0, 100% calc(100% - 9vw), 0 100%); }
 .virada .cartaz { --teto: 21rem; color: var(--preto); }
-.virada .cartaz em { color: var(--creme); }
+.virada .cartaz em { color: #fff3dc; }
 .virada .risco { fill: var(--preto); }
 .js .virada .cartaz .l, .js .virada .cartaz .risco { opacity: 1; transition: none; }
 
@@ -111,14 +117,14 @@
 .folha--item { height: calc(100dvh - env(safe-area-inset-top, 0px) - 8px); background: var(--preto); }
 .ficha { position: relative; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 112px); }
 .ficha-foto { position: relative; height: min(118vw, 62dvh); overflow: clip; background: #120805; }
-.ficha-foto img, .ficha-foto video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; }
-.ficha-foto::after { content: ""; position: absolute; inset: 42% 0 -1px; background: linear-gradient(180deg, transparent, rgb(11 6 4 / 0.7) 60%, var(--preto)); }
+.ficha-foto img, .ficha-foto video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 82%; }
+.ficha-foto::after { content: ""; position: absolute; inset: 64% 0 -1px; background: linear-gradient(180deg, transparent, rgb(11 6 4 / 0.6) 58%, var(--preto)); }
 .ficha-mesa { position: absolute; z-index: 3; right: var(--lado); bottom: 22%; display: grid; justify-items: center; gap: 5px; width: 84px; height: 84px; place-content: center; border-radius: 50%; background: var(--creme); color: var(--preto); font: 800 0.625rem/1 Asap, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; text-align: center; box-shadow: 0 0 0 4px var(--preto), 0 0 0 7px var(--anel); }
 .ficha-mesa svg { width: 28px; }
 .ficha-mesa span { width: min-content; }
 .ficha-mesa.chama { animation: chama 1.1s var(--quica) 0.5s 4; }
 @keyframes chama { 40% { transform: scale(1.22) rotate(-7deg); } }
-.ficha-txt { position: relative; z-index: 2; padding: 0 var(--lado); margin-top: -19vw; max-width: 760px; }
+.ficha-txt { position: relative; z-index: 2; padding: 0 var(--lado); margin-top: -10vw; max-width: 760px; }
 .ficha-txt .cartaz { --cabe: min(100vw - 2 * var(--lado), 640px); --teto: min(23vw, 6.4rem); }
 .ficha-diva { display: inline-block; margin-top: 20px; font: 600 0.75rem/1.2 Asap, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: var(--creme); }
 .ficha-gancho { font: 700 1.5rem/1.15 Mao, cursive; color: var(--papel); margin-top: 16px; transform: rotate(-1.5deg); }
@@ -161,7 +167,7 @@
   .poster { margin: 0; }
   .poster a { border-radius: 22px; }
   .poster .cartaz { --cabe: 320px; --teto: 5rem; }
-  .poster-txt { left: 26px; right: 26px; }
+  .poster-txt { padding: 28px 28px 24px; }
   .linha + .linha { border-top: 0; }
   .linha { align-self: center; }
   .dvs { grid-template-columns: repeat(3, 1fr); padding: 0; gap: 10px; }
