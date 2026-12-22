@@ -18,7 +18,9 @@ export function abre(id: string, url?: string): HTMLDialogElement {
   const d = document.getElementById(id) as HTMLDialogElement;
   if (d.classList.contains("saindo")) fim(d); // ainda estava fechando
   if (d.open) return d;
+  d.tabIndex = -1;
   d.showModal();
+  d.focus({ preventScroll: true }); // o leitor de tela anuncia a folha, sem acender o contorno do botão fechar
   d.scrollTop = 0;
   pilha.push(d);
   history.pushState({ nivel: pilha.length }, "", url ?? location.href);

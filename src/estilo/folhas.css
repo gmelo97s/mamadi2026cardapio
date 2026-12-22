@@ -16,6 +16,7 @@
 @media (min-width: 900px) { .mesa-pilula { left: auto; right: 34px; transform: rotate(-2deg); } @keyframes pula { 40% { transform: rotate(4deg) scale(1.16); } } }
 
 /* ——— folhas que sobem ——— */
+.folha:focus { outline: 0; }
 .folha { position: fixed; inset: auto 0 0; z-index: 100; width: 100%; max-width: none; height: auto; max-height: calc(100dvh - 18px); margin: 0; padding: 0; border: 0; background: var(--brasa); color: var(--creme); border-radius: 26px 26px 0 0; overflow: auto; overscroll-behavior: contain; }
 .folha::backdrop { background: rgb(5 2 1 / 0.72); }
 .folha[open] { animation: sobe 0.5s var(--sai); }

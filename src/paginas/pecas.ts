@@ -33,8 +33,8 @@ export function linhasNome(nome: string): string[] {
   if (p.length === 1) return [`<em>${nome}</em>`];
   let melhor = [nome], nota = Infinity;
   const tenta = (l: string[]) => {
-    const solta = l.slice(0, -1).filter((x) => /(^| )(de|da|do|e|o|a|ou|com|em)$/i.test(x)).length;
-    const n = Math.max(...l.map(larguraCartaz)) * (1 + l.length * 0.16) + solta * 0.8;
+    const solta = l.slice(0, -1).filter((x) => /(^| )(\d+|de|da|do|e|o|a|ou|com|em)$/i.test(x)).length;
+    const n = Math.max(...l.map(larguraCartaz)) * (1 + l.length * 0.16) + solta * 2.6;
     if (n < nota) { nota = n; melhor = l; }
   };
   for (let i = 1; i < p.length; i++) {
