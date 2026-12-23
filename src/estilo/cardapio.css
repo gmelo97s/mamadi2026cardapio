@@ -88,13 +88,14 @@
 .edit--real .edit-nome .cartaz { --teto: 11svh; }
 .edit-pe { position: absolute; left: var(--lado); right: var(--lado); top: calc(100svh - var(--barra) - 86px); display: flex; align-items: center; justify-content: center; gap: 22px; }
 @media (min-width: 900px) and (min-height: 501px) {
-  .edit-quadro { --ia: 150vh; }
-  .edit-foto { left: auto; right: 0; margin: 0; top: calc((100vh - var(--ia)) * 0.62); -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 22%, #000 88%, transparent); right: 4vw; }
+  .edit-quadro { --ia: 150vh; --nome-e: max(var(--lado), calc((100vw - var(--largo)) / 2)); }
+  .edit-foto { left: auto; right: 4vw; margin: 0; top: calc((100vh - var(--ia)) * 0.62); -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent 99%); mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent 99%); }
+  .edit-frente { -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 72%, transparent 97%); mask-image: linear-gradient(90deg, transparent, #000 3%, #000 72%, transparent 97%); } /* a comida é inteira: a letra não aparece através dela */
   .edit--real .edit-quadro { --ia: 128vh; }
   .edit--real .edit-foto { top: 2vh; right: 6vw; } /* na foto dela, o rosto inteiro aparece */
   .edit--real .edit-foto:not(.edit-frente)::after { background: linear-gradient(180deg, transparent 56%, rgb(11 6 4 / 0.8) 70%, var(--preto) 77%); }
-  .edit-nome { left: max(var(--lado), calc((100vw - var(--largo)) / 2)); right: auto; top: 52svh !important; transform: translateY(-50%); }
-  .edit-nome .cartaz { --cabe: 52vw; --teto: min(15rem, 29svh) !important; }
+  .edit-nome { left: var(--nome-e); right: auto; top: 52svh !important; transform: translateY(-50%); }
+  .edit-nome .cartaz { --cabe: min(52vw, calc(96vw - var(--ia) * 0.5575 - var(--nome-e))); --teto: min(15rem, 29svh) !important; } /* o nome termina onde a comida começa */
   .edit--real .edit-nome .cartaz { --cabe: 45vw; }
   .edit-pe { left: max(var(--lado), calc((100vw - var(--largo)) / 2)); right: auto; top: 80svh; justify-content: flex-start; gap: 34px; }
 }

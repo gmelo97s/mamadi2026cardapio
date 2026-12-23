@@ -1,4 +1,5 @@
 import { categorias, catPorId, modelo } from "../dados/cardapio.ts";
+import { frenteDe, recorteDe, storyDe } from "../dados/arquivos.ts";
 import { casa } from "../dados/casa.ts";
 import { medida, modelos, quadrosDa, type Quadro } from "../dados/quadros.ts";
 import type { Categoria, Item } from "../dados/tipos.ts";
@@ -10,6 +11,7 @@ import { $, $$, abre, calmo, chegou, deitado, fecha, telaLarga, trava } from "./
 import { poe, quantosDe } from "./comanda.ts";
 import { guardado } from "./favoritos.ts";
 import { abreFicha, manda } from "./ficha.ts";
+import { podeFilme, filmeEmPe, type Filme } from "./filme.ts";
 
 /*
  * Destaques: cada parte do cardápio abre em stories, com os gestos que todo mundo já conhece.
@@ -76,7 +78,7 @@ const giroLargo = 333, giros = (i: Item) => Math.max(2, Math.round(30 / ((i.diva
 const semLitrao = (n: string) => n.replace(/^(3 )?(Litrão|litrões) (?!Original$)/, "").replace(/^3 litrões /, "");
 
 function quadro(q: Quadro): string {
-  const i = q.itens[0]!, varios = q.itens.length > 1, real = q.foto === "caipirinha-viva-o-nordeste", src = `/stories/${q.foto}.webp`;
+  const i = q.itens[0]!, varios = q.itens.length > 1, real = q.foto === "caipirinha-viva-o-nordeste", src = storyDe(q.foto);
   const linhas = real ? ["Caipirinha", "<em>viva o Nordeste</em>"] : quebra(varios ? q.titulo : i.nome, q.foto);
   const v = Math.min(...(i.variantes?.map((x) => x.preco) ?? [i.preco ?? 0])), m = modelos[i.cat], nome = `<div class="st-nome">${cartaz("h2", linhas, { risco: false, classe: "ja" })}</div>`;
   const valor = `<button class="st-preco st-preco--${m}${precoCurto(v).length > 3 ? " st-preco--longo" : ""}" type="button" data-ficha="${i.id}" aria-label="${i.nome}: ${i.variantes ? "a partir de " : ""}R$ ${precoCurto(v)}. Ver mais">${m === "selo" ? `<svg viewBox="0 0 140 140" aria-hidden="true"><text><textPath href="#st-arco" textLength="${giroLargo}">${`${(i.diva?.artista ?? catPorId.get(i.cat)!.arco)} ★ `.repeat(giros(i))}</textPath></text></svg>` : m === "papel" ? volta() : ""}<span>${i.variantes ? "<small>a partir de</small>" : ""}${preco(v)}</span></button>`;
@@ -86,7 +88,7 @@ function quadro(q: Quadro): string {
     : `${real ? nome : ""}<div class="st-lado">${marcas ? `<p class="st-marcas">${marcas}</p>` : ""}${i.diva ? `<p class="st-gancho">${i.diva.gancho}</p>` : ""}${i.desc || !texto ? "" : `<p class="st-desc">${texto}</p>`}</div>${valor}${i.desc ? `<p class="st-desc">${texto}</p>` : ""}`;
   return `<div class="st-quadro${q.itens.length > 3 ? " st-quadro--longa" : ""}${real ? " st-quadro--real" : ""}" data-foto="${q.foto}" data-linhas="${linhas.length}"><div class="st-foto"><img src="${src}" width="1080" height="1920" decoding="sync" alt="${q.itens.map((x) => x.nome).join(", ")}" draggable="false"></div>
 ${real ? "" : nome}
-<div class="st-foto st-frente" aria-hidden="true"><img src="${src}" width="1080" height="1920" decoding="sync" alt="" draggable="false" style="-webkit-mask-image:url(/stories/m/${q.foto}.webp);mask-image:url(/stories/m/${q.foto}.webp)"></div>
+<div class="st-foto st-frente" aria-hidden="true"><img src="${src}" width="1080" height="1920" decoding="sync" alt="" draggable="false" style="${frenteDe(q.foto)}"></div>
 <div class="st-baixo${varios ? "" : ` st-baixo--${m}`}">${embaixo}</div></div>`;
 }
 const linha2 = (q: Quadro) => { const i = q.itens[0]!; return i.diva ? `<span class="st-som" aria-hidden="true"><i></i><i></i><i></i></span>${i.diva.artista} • ${i.nome}` : casa.bairro.split(",")[0]!; };
@@ -131,7 +133,7 @@ const fotos = new Map<string, { imgs: HTMLImageElement[]; pronta: Promise<void> 
 function carrega(foto: string): Promise<void> {
   const ja = fotos.get(foto);
   if (ja) return ja.pronta;
-  const imgs = [`/stories/${foto}.webp`, `/stories/m/${foto}.webp`].map((u) => { const i = new Image(); i.src = u; return i; });
+  const imgs = [storyDe(foto), recorteDe(foto)].map((u) => { const i = new Image(); i.src = u; return i; });
   const pronta = Promise.all(imgs.map((i) => i.decode().catch(() => {}))).then(() => {});
   fotos.set(foto, { imgs, pronta });
   if (fotos.size > 12) fotos.delete(fotos.keys().next().value!);
@@ -140,8 +142,10 @@ function carrega(foto: string): Promise<void> {
 /** Deixa prontos os dois próximos e o começo do destaque seguinte. */
 function adianta(): void { const l = lista(); [l[n + 1], l[n + 2], quadros.get(categorias[c + 1]?.id ?? "lanches")![0]].forEach((q) => { if (q) void carrega(q.foto); }); }
 
-function para(porque: string): void { parado.add(porque); barra?.pause(); d.classList.add("parado"); }
-function segue(porque: string): void { parado.delete(porque); if (!parado.size) { barra?.play(); d.classList.remove("parado"); } }
+let filme: Filme | undefined;
+function para(porque: string): void { parado.add(porque); barra?.pause(); filme?.para(); d.classList.add("parado"); }
+function segue(porque: string): void { parado.delete(porque); if (!parado.size) { barra?.play(); filme?.toca(); d.classList.remove("parado"); } }
+function apaga(): void { filme?.larga(); filme = undefined; }
 
 async function toca(pronto: Promise<void> = Promise.resolve()): Promise<void> {
   const eu = ++vez, q = lista()[n]!, i = q.itens[0]!;
@@ -156,7 +160,9 @@ async function toca(pronto: Promise<void> = Promise.resolve()): Promise<void> {
   clearTimeout(espera);
   if (eu === vez) d.classList.remove("esperando");
   if (eu !== vez || !d.open) return;
+  apaga();
   adianta();
+  if (i.video && q.itens.length === 1 && podeFilme()) { filme = filmeEmPe($(".st-foto", atual)!, $(".st-frente", atual)!, q.foto); if (!parado.size) filme?.toca(); }
   if (calmo) { (b.firstElementChild as HTMLElement).style.transform = "none"; return; } // sem animação: só avança no toque
   barra = b.firstElementChild!.animate([{ transform: "scaleX(0)" }, { transform: "none" }], { duration: DURA + Math.min(2200, (i.desc?.length ?? 0) * 14), fill: "forwards" });
   barra.onfinish = () => { if (eu === vez) anda(1); };
@@ -249,6 +255,8 @@ palco.addEventListener("pointercancel", larga);
 /* ——— botões ——— */
 function detalhe(id: string): void { para("ficha"); abreFicha(id); }
 $("#ficha")!.addEventListener("fechou", () => { if (d.open) segue("ficha"); });
+d.addEventListener("fechou", () => filme?.para());
+d.addEventListener("sumiu", apaga);
 /* a comanda e as etiquetas abrem por cima dos stories: eles esperam */
 for (const id of ["comanda", "grupo"]) {
   $(`#${id}`)!.addEventListener("abriu", () => { if (d.open) para(id); });
@@ -301,7 +309,7 @@ function arredores(): void {
   for (const p of [-1, 1] as const) {
     const b = $(`[data-vira="${p}"]`, d)!, k = categorias[c + p];
     b.hidden = !k;
-    if (k) b.innerHTML = `<img src="/stories/${quadros.get(k.id)![0]!.foto}.webp" width="1080" height="1920" loading="lazy" alt=""><span><img src="/selos/p/${k.id}.webp" width="132" height="132" alt="">${k.curto}</span>`;
+    if (k) b.innerHTML = `<img src="${storyDe(quadros.get(k.id)![0]!.foto)}" width="1080" height="1920" loading="lazy" alt=""><span><img src="/selos/p/${k.id}.webp" width="132" height="132" alt="">${k.curto}</span>`;
   }
 }
 

@@ -35,8 +35,8 @@ export interface Item {
   diva?: { artista: string; gancho: string };
   /** arquivo em /fotos (sem extensão) */
   foto: string;
-  /** quando existir, o vídeo curto em looping toma o lugar da foto: /videos/<nome>.mp4 */
-  video?: string;
+  /** tem vídeo: a foto ganha vida na ficha (/videos), no story e no destaque (/stories/v) */
+  video?: true;
   /** modelo em /3d para ver na mesa: só quando o nome é diferente do nome da foto. `false` = item sem modelo */
   ra?: string | false;
   /** preço que não estava no cardápio mais recente: confirmar com a casa */

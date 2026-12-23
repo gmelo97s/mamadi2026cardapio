@@ -1,3 +1,4 @@
+import { miniDe } from "../dados/arquivos.ts";
 import { etiquetaPorId, etiquetas, etiquetasDe, nomeEm, quemTem } from "../dados/etiquetas.ts";
 import { cartaz, precoDe } from "../paginas/pecas.ts";
 import { $, abre, calmo, fecha } from "./comum.ts";
@@ -16,7 +17,7 @@ function monta(id: string): void {
   const perto = [...conta].sort((a, b) => b[1] - a[1]).map(([x]) => x), resto = etiquetas.map((x) => x.id).filter((x) => x !== id && !conta.has(x));
   outras.innerHTML = [...perto, ...resto].slice(0, 9).map((x) => { const y = etiquetaPorId.get(x)!; return `<button class="marca marca--${x}" type="button" data-etiqueta="${x}">${y.nome}</button>`; }).join("");
   outras.scrollLeft = 0;
-  lista.innerHTML = l.map((i, n) => `<li style="--n:${Math.min(n, 9)}"><a href="#${i.id}" data-item="${i.id}"><img src="/fotos/p/${i.foto}.webp" width="264" height="330" alt=""><span><b>${i.nome}</b>${e.em?.[i.id] ? `<small>${nomeEm(e, i)}</small>` : i.desc ? `<small>${i.desc}</small>` : ""}</span>${precoDe(i)}</a></li>`).join("");
+  lista.innerHTML = l.map((i, n) => `<li style="--n:${Math.min(n, 9)}"><a href="#${i.id}" data-item="${i.id}"><img src="${miniDe(i.foto)}" width="264" height="330" alt=""><span><b>${i.nome}</b>${e.em?.[i.id] ? `<small>${nomeEm(e, i)}</small>` : i.desc ? `<small>${i.desc}</small>` : ""}</span>${precoDe(i)}</a></li>`).join("");
   d.scrollTop = 0;
 }
 

@@ -1,3 +1,4 @@
+import { miniDe } from "../dados/arquivos.ts";
 import { itemPorId } from "../dados/cardapio.ts";
 import type { Item } from "../dados/tipos.ts";
 import { icone, reais } from "../paginas/pecas.ts";
@@ -53,7 +54,7 @@ function bilhete(l: Linha): void {
   }
   // sem a tira de baixo na tela (stories, primeira tela), o próprio bilhete mostra o total
   const frente = folha(), semTira = frente ? frente.id !== "favoritos" : !!$("#doca.no-hero");
-  papel.innerHTML = `<button type="button" class="bn"><img src="/fotos/p/${i.foto}.webp" width="264" height="330" alt=""><b class="bn-tit">Tá na comanda!</b><span class="bn-nome">${l.q} × ${i.nome}${det ? ` <small>${det}</small>` : ""}</span><em>${reais(precoLinha(i, l.v) * l.q)}</em>${semTira ? `<span class="bn-total"><span>Total: ${c.valor}</span><span>Ver comanda</span></span>` : ""}</button>`;
+  papel.innerHTML = `<button type="button" class="bn"><img src="${miniDe(i.foto)}" width="264" height="330" alt=""><b class="bn-tit">Tá na comanda!</b><span class="bn-nome">${l.q} × ${i.nome}${det ? ` <small>${det}</small>` : ""}</span><em>${reais(precoLinha(i, l.v) * l.q)}</em>${semTira ? `<span class="bn-total"><span>Total: ${c.valor}</span><span>Ver comanda</span></span>` : ""}</button>`;
   papel.classList.remove("some");
   (frente ?? document.body).append(papel); // fora da folha da frente o toque nele não funcionaria
   if ("showPopover" in papel) { if (papel.matches(":popover-open")) papel.hidePopover(); papel.showPopover(); }
@@ -93,7 +94,7 @@ function desenha(): void {
   $("#np-sub")!.textContent = tem ? c.itens : "";
   $("#np-itens")!.innerHTML = linhas.map((l, k) => {
     const i = itemPorId.get(l.id)!, det = detalhe(l), v = precoLinha(i, l.v);
-    return `<li><img src="/fotos/p/${i.foto}.webp" width="264" height="330" alt=""><div class="np-nome"><span class="np-vezes">${l.q} × </span>${i.nome}${det ? `<small>${det}</small>` : ""}</div><b class="np-valor">${reais(v * l.q)}</b>
+    return `<li><img src="${miniDe(i.foto)}" width="264" height="330" alt=""><div class="np-nome"><span class="np-vezes">${l.q} × </span>${i.nome}${det ? `<small>${det}</small>` : ""}</div><b class="np-valor">${reais(v * l.q)}</b>
 <span class="np-q"><button type="button" data-muda="-1" data-k="${k}" aria-label="${l.q === 1 ? "Tirar da comanda" : "Menos um"}: ${i.nome}">${l.q === 1 ? icone.lixo : icone.menos}</button><b>${l.q}</b><button type="button" data-muda="1" data-k="${k}" aria-label="Mais um: ${i.nome}">${icone.mais}</button></span>${l.q > 1 ? `<small class="np-un">${reais(v)} cada</small>` : ""}</li>`;
   }).join("");
   $("#np-total")!.textContent = c.valor;

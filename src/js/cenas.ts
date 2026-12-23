@@ -1,4 +1,5 @@
-import { $, $$, calmo, cena, px, quica, sai, trecho, vaivem } from "./comum.ts";
+import { $, $$, calmo, cena, folha, px, quica, sai, trecho, vaivem } from "./comum.ts";
+import { podeFilme, filmeEmPe, type Filme } from "./filme.ts";
 
 /* As cenas dentro do cardápio: os pratos do fim de semana que rolam pela mesa e o prato que abre cada parte. */
 
@@ -40,8 +41,19 @@ function abre(el: HTMLElement): void {
   });
 }
 
+/** Prato com vídeo: carrega quando a pessoa está chegando nele, só toca com ele na tela, sem nada por cima, e longe dali devolve a memória do celular. */
+function filma(el: HTMLElement): void {
+  let v: Filme | undefined, perto = false;
+  const acerta = () => { if (perto && !folha()) v?.toca(); else v?.para(); };
+  new IntersectionObserver((l) => { if (v || !l.at(-1)!.isIntersecting) return; v = filmeEmPe($(".edit-foto", el)!, $(".edit-frente", el)!, el.dataset["video"]!); acerta(); }, { rootMargin: "70% 0px" }).observe(el);
+  new IntersectionObserver((l) => { perto = l.at(-1)!.isIntersecting; acerta(); }, { rootMargin: "-25% 0px" }).observe(el);
+  new IntersectionObserver((l) => { if (!l.at(-1)!.isIntersecting) { v?.larga(); v = undefined; } }, { rootMargin: "300% 0px" }).observe(el);
+  document.addEventListener("folhas", acerta);
+}
+
 export function ligaCenas(): void {
   if (calmo) return;
   pregao();
   $$("[data-edit]").forEach(abre);
+  if (podeFilme()) $$("[data-video]").forEach(filma);
 }

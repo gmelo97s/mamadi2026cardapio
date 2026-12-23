@@ -19,8 +19,9 @@
   /* o prato que abre cada parte */
   .edit-quadro { --ia: 170vh; }
   .edit-foto { left: auto; right: 5vw; margin: 0; top: calc((100vh - var(--ia)) * 0.72); -webkit-mask-image: linear-gradient(90deg, transparent, #000 20%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 20%, #000 86%, transparent); }
-  .edit-nome { right: auto; top: calc(var(--topo) + 4svh) !important; transform: none; }
-  .edit-nome .cartaz { --cabe: 46vw; --teto: 15svh !important; }
+  .edit-frente { -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 78%, transparent); mask-image: linear-gradient(90deg, transparent, #000 3%, #000 78%, transparent); }
+  .edit-nome { right: auto; top: calc(var(--topo) + 7svh) !important; transform: none; }
+  .edit-nome .cartaz { --cabe: 46vw; --teto: 13.2svh !important; }
   .edit-pe { right: auto; top: calc(100svh - var(--barra) - 66px); }
   /* a foto dela com os copos: menor, para caber do rosto às mãos */
   .edit--real .edit-quadro { --ia: 132vh; }

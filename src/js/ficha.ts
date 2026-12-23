@@ -1,3 +1,4 @@
+import { fotoDe, miniDe } from "../dados/arquivos.ts";
 import { casa } from "../dados/casa.ts";
 import { combina } from "../dados/combina.ts";
 import { ehBebida, itemPorId, modelo } from "../dados/cardapio.ts";
@@ -6,6 +7,7 @@ import { cartaz, etiquetas, icone, linhasNome, preco, precoCurto, precoDe } from
 import { $, $$, abre, calmo, fecha, folha, telaLarga } from "./comum.ts";
 import { poe, precoLinha, quantosDe, type Linha } from "./comanda.ts";
 import { guardado } from "./favoritos.ts";
+import { podeFilme, filmeNaFicha, type Filme } from "./filme.ts";
 
 /*
  * Ficha do item: cabe inteira na tela, sem rolar. A foto fica com a altura que sobra; embaixo dela vêm nome, descrição, etiquetas,
@@ -24,12 +26,12 @@ const escolhe = (nome: string) => `Escolhe ${nomes[nome] ?? nome.replace(/^Escol
 
 let pares: Item[] = [];
 function html(i: Item): string {
-  const foto = i.video && !calmo ? `<video src="/videos/${i.video}.mp4" poster="/fotos/${i.foto}.webp" autoplay muted loop playsinline></video>` : `<img src="/fotos/${i.foto}.webp" width="832" height="1040" decoding="async" alt="${i.nome}">`;
+  const foto = `<img src="${fotoDe(i.foto)}" width="832" height="1040" decoding="async" alt="${i.nome}">`;
   const chips = (legenda: string, id: string, dentro: string, radio = false) => `<fieldset class="ficha-op" id="${id}"><legend>${legenda}</legend><div class="ficha-chips"${radio ? ' role="radiogroup"' : ""}>${dentro}</div></fieldset>`;
   let n = 0;
   const vez = () => `style="--n:${n++}"`;
   pares = combina(i, ehBebida(i));
-  return `<div class="ficha-foto${ehBebida(i) ? " ficha-foto--copo" : ""}" style="background-image:url(/fotos/p/${i.foto}.webp)">${foto}</div>
+  return `<div class="ficha-foto${ehBebida(i) ? " ficha-foto--copo" : ""}" style="background-image:url(${miniDe(i.foto)})">${foto}</div>
 <div class="ficha-txt">
 ${cartaz("h3", linhasNome(i.nome), { risco: false, classe: "ja" }).replace("<h3", '<h3 id="f-nome"')}
 ${i.diva ? `<p class="ficha-diva"><b>${i.diva.artista}</b> <span>${i.diva.gancho}</span></p>` : ""}
@@ -38,7 +40,7 @@ ${i.confirmar ? `<p class="ficha-aviso">Confirma com a equipe se tá valendo hoj
 <div class="ficha-linha"><div class="ficha-marcas">${etiquetas(i, 3)}</div>${modelo(i) ? `<button class="ficha-mesa" type="button" data-ra="${i.id}">${icone.cubo}<span>Ver na mesa</span></button>` : ""}</div>
 ${i.variantes ? chips("Tamanho", "f-tam", i.variantes.map((x, k) => `<button type="button" role="radio" aria-checked="${k === 0}" data-tam="${k}" ${vez()}>${x.nome} • ${precoCurto(x.preco)}</button>`).join(""), true) : ""}
 ${(i.opcoes ?? []).map((o, g) => chips(escolhe(o.nome), `f-op-${g}`, o.itens.map((x) => `<button type="button" aria-pressed="false" data-g="${g}" data-o="${x}" ${vez()}>${x}</button>`).join(""))).join("")}
-<div class="ficha-par"><div class="par-fotos" role="group" aria-label="Vai bem com">${pares.map((x, k) => `<button type="button" data-par="${k}" aria-pressed="${k === 0}" aria-label="${x.nome}"><img src="/fotos/p/${x.foto}.webp" width="264" height="330" alt=""></button>`).join("")}</div><a class="par-diz" id="par-diz" href="#"></a></div>
+<div class="ficha-par"><div class="par-fotos" role="group" aria-label="Vai bem com">${pares.map((x, k) => `<button type="button" data-par="${k}" aria-pressed="${k === 0}" aria-label="${x.nome}"><img src="${miniDe(x.foto)}" width="264" height="330" alt=""></button>`).join("")}</div><a class="par-diz" id="par-diz" href="#"></a></div>
 </div>`;
 }
 
@@ -97,7 +99,9 @@ function valor(): void {
   ja.textContent = `Já tem ${n} na comanda`;
 }
 
+let filme: Filme | undefined;
 function monta(i: Item): void {
+  filme?.larga(); filme = undefined;
   item = i; v = 0; q = 1; escolhas = (i.opcoes ?? []).map((o) => (o.itens.length === 1 ? [o.itens[0]!] : []));
   corpo.innerHTML = html(i);
   encaixe();
@@ -107,6 +111,7 @@ function monta(i: Item): void {
   coracao.setAttribute("aria-pressed", String(guardado(i.id)));
   coracao.setAttribute("aria-label", `Guardar nos favoritos: ${i.nome}`);
   valor();
+  if (i.video && podeFilme()) { filme = filmeNaFicha($(".ficha-foto", corpo)!, i.foto); filme.toca(); }
 }
 
 /* ——— a foto voa da lista para a ficha e volta ——— */
@@ -160,7 +165,7 @@ export function abreFicha(id: string, de?: HTMLImageElement | null): void {
 }
 let entra: Linha | undefined;
 d.addEventListener("fechou", () => {
-  $<HTMLVideoElement>("video", corpo)?.pause();
+  filme?.para();
   // volta para a foto de onde saiu, se ela continua na tela e a ficha está no começo
   if (voo) pousa();
   clearTimeout(parado);
@@ -168,6 +173,7 @@ d.addEventListener("fechou", () => {
 });
 d.addEventListener("sumiu", () => {
   pousa(); origem = undefined;
+  filme?.larga(); filme = undefined;
   corpo.replaceChildren();
   if (entra) { const l = entra; entra = undefined; poe(l); } // a foto voltou para a lista; agora sobe o bilhete
 });

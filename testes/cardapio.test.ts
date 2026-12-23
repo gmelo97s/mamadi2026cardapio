@@ -26,7 +26,7 @@ test("preços conferidos com os PDFs de 06/11/2026", () => {
     ["29,90", "32,90", "37,90", "29,90", "59,90", "29,99", "25", "15", "30", "45", "30", "13"],
   );
 });
-test("quatro itens seguem marcados para confirmar o preço", () => assert.equal(itens.filter((i) => i.confirmar).length, 4));
+test("três itens seguem marcados para confirmar o preço", () => assert.equal(itens.filter((i) => i.confirmar).length, 3));
 test("doze divas, cada uma com artista e frase", () => {
   const d = itens.filter((i) => i.cat === "divas");
   assert.equal(d.length, 12);

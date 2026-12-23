@@ -34,6 +34,7 @@ export function abre(id: string, url?: string): HTMLDialogElement {
   history.scrollRestoration = "manual"; // fechar com o voltar não mexe na rolagem: a página já está onde deve ficar
   history.pushState({ nivel: pilha.length }, "", url ?? location.href);
   raizEl.classList.add("travada");
+  document.dispatchEvent(new CustomEvent("folhas")); // o que se mexe na página descansa enquanto está coberto
   d.dispatchEvent(new CustomEvent("abriu"));
   return d;
 }
@@ -59,7 +60,7 @@ addEventListener("popstate", (e) => {
   const n = nivel(), seco = tampada || !!(e as PopStateEvent & { hasUAVisualTransition?: boolean }).hasUAVisualTransition; // o iPhone já animou o voltar com o dedo
   tampada = false;
   while (pilha.length > n) some(pilha.pop()!, seco);
-  if (!pilha.length) { raizEl.classList.remove("travada"); setTimeout(() => { if (!pilha.length) history.scrollRestoration = "auto"; }, 120); }
+  if (!pilha.length) { raizEl.classList.remove("travada"); document.dispatchEvent(new CustomEvent("folhas")); setTimeout(() => { if (!pilha.length) history.scrollRestoration = "auto"; }, 120); }
   const f = depois;
   depois = undefined;
   if (f) setTimeout(f, 30);

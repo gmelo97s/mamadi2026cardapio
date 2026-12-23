@@ -3,6 +3,7 @@ import {
   NeutralToneMapping, PerspectiveCamera, PlaneGeometry, PMREMGenerator, Scene, SRGBColorSpace, Vector3, WebGLRenderer, type Material, type Object3D,
 } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { glbDe } from "../dados/arquivos.ts";
 import { T } from "../marca/tracos.ts";
 import { calmo, quica, sai, trava } from "./comum.ts";
 
@@ -188,7 +189,7 @@ export async function visor(el: HTMLElement): Promise<Visor> {
   return {
     async mostra(id) {
       pedido = id;
-      if (!prontos.has(id)) prontos.set(id, carrega.loadAsync(`/3d/${id}.glb`).then(({ scene: o }) => ({ o, para: pose(o) })));
+      if (!prontos.has(id)) prontos.set(id, carrega.loadAsync(glbDe(id)).then(({ scene: o }) => ({ o, para: pose(o) })));
       const { o, para } = await prontos.get(id)!.catch((e: unknown) => { prontos.delete(id); throw e; });
       if (pedido !== id || atual === o) return;
       const primeiro = !atual;

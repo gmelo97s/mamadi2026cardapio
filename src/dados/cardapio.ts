@@ -8,8 +8,8 @@ import type { CatId, Categoria, Item } from "./tipos.ts";
  * Para trocar um preço: mude o número dentro de R(...).
  * Para trocar uma foto: substitua o arquivo em public/fotos com o mesmo nome.
  * Item novo sem modelo 3D: escreva `ra: false` nele, e o botão "Ver na mesa" não aparece.
- * Para usar um vídeo em looping no lugar da foto: coloque o arquivo em public/videos
- * e escreva `video: "nome-do-arquivo"` no item.
+ * Item com vídeo: os dois arquivos (public/videos e public/stories/v) levam o nome da foto, e o item ganha `video: true`.
+ * Quem tem vídeo abre o story da categoria. Trocou os arquivos de um item? Suba o número dele em versoes.json.
  */
 
 const R = (reais: number) => Math.round(reais * 100);
@@ -57,7 +57,7 @@ export const itens: Item[] = [
   { id: "calabresa-acebolada", cat: "porcoes", nome: "Calabresa acebolada", variantes: [{ nome: "meia", preco: R(38.9) }, { nome: "inteira", preco: R(79.9) }], marcas: ["compartilhar"], foto: "calabresa-acebolada", palavras: "calabresa | acebolada | cebola | linguica | porcao | petisco" },
   { id: "mandioca-frita", cat: "porcoes", nome: "Mandioca frita", variantes: [{ nome: "meia", preco: R(25) }, { nome: "inteira", preco: R(45) }], marcas: ["compartilhar"], foto: "mandioca-frita", palavras: "mandioca | aipim | macaxeira | frita | porcao" },
   { id: "espetinho", cat: "porcoes", nome: "Espetinho", preco: R(16), un: "1 unidade", opcoes: [{ nome: "Sabores", itens: ["Carne", "Frango", "Linguiça", "Queijo coalho", "Pão de alho"] }], foto: "espetinho", palavras: "espetinho | espeto | churrasquinho | carne | frango | linguica | queijo coalho | pao de alho" },
-  { id: "couvert-da-mamadi", cat: "porcoes", nome: "Couvert da Mamadi", preco: R(30), desc: "Sardela, caponata de berinjela, azeitonas, queijo temperado, calabresa curada e pão da casa.", marcas: ["compartilhar", "da-casa"], foto: "couvert-da-mamadi", palavras: "couvert | entrada | sardela | caponata | berinjela | azeitona | queijo | pao | beliscar" },
+  { id: "couvert-da-mamadi", cat: "porcoes", nome: "Couvert da Mamadi", preco: R(30), desc: "Sardela, caponata de berinjela, azeitonas, queijo temperado, calabresa curada e pão da casa.", marcas: ["compartilhar", "da-casa"], foto: "couvert-da-mamadi", video: true, palavras: "couvert | entrada | sardela | caponata | berinjela | azeitona | queijo | pao | beliscar" },
   { id: "porcao-de-pao", cat: "porcoes", nome: "Porção de pão", preco: R(8), desc: "2 pães cortados e temperados com orégano e azeite.", foto: "porcao-de-pao", palavras: "pao | paes | oregano | azeite | porcao" },
 
   /* Tábuas */
@@ -85,7 +85,7 @@ export const itens: Item[] = [
   { id: "caipilula", cat: "drinks", nome: "Caipilula", preco: R(13), un: "copo 300 ml", desc: "Caipirinha de gengibre com mel e limão.", marcas: ["da-casa"], foto: "caipilula", palavras: "caipilula | lula | drink do lula | eleicao | presidente | caipirinha | caipi | gengibre | mel | limao | barato" },
   { id: "choro-da-extrema-direita", cat: "drinks", nome: "Choro da Extrema Direita", preco: R(25), desc: "Caipirinha de cachaça de jambu com maracujá e limão, e uma dose de 25/10/2026.", marcas: ["novo", "da-casa"], foto: "choro-da-extrema-direita", palavras: "choro | extrema direita | jambu | maracuja | caipirinha | caipi | eleicao | 25/10" },
   { id: "caipirinha-limao", cat: "drinks", nome: "Caipirinha de limão", preco: R(15), un: "copo 300 ml", opcoes: [{ nome: "Cachaça", itens: ["51", "Velho Barreiro"] }], foto: "caipirinha-limao", ra: "caipirinha", palavras: "caipirinha | caipi | limao | cachaca | 51 | velho barreiro | classica" },
-  { id: "promo-3-caipirinhas", cat: "drinks", nome: "3 Caipirinhas de limão", preco: R(30), un: "3 copos de 300 ml", desc: "Sai a R$ 10 cada.", marcas: ["promo", "compartilhar"], foto: "promo-3-caipirinhas", confirmar: true, palavras: "promo | promocao | oferta | combo | caipirinha | caipi | limao | tres | 3 | rodada" },
+  { id: "promo-3-caipirinhas", cat: "drinks", nome: "3 Caipirinhas de limão", preco: R(30), un: "3 copos de 300 ml", desc: "Sai a R$ 10 cada.", marcas: ["promo", "compartilhar"], foto: "promo-3-caipirinhas", video: true, palavras: "promo | promocao | oferta | combo | caipirinha | caipi | limao | tres | 3 | rodada" },
   { id: "caipirinha-sabores", cat: "drinks", nome: "Caipirinha de sabores", preco: R(25), un: "copo 550 ml", opcoes: [{ nome: "Base", itens: ["51", "Velho Barreiro", "Balalaika (vodka)", "Jambu", "Saquê"] }, { nome: "Sabor", itens: ["Kiwi", "Morango", "Maracujá", "Caju", "Limão"] }], foto: "caipirinha-sabores", palavras: "caipirinha | caipi | caipiroska | caipisake | sake | saque | vodka | balalaika | jambu | kiwi | morango | maracuja | caju | limao | sabores" },
   { id: "mojito", cat: "drinks", nome: "Mojito", preco: R(30), desc: "Rum, limão e hortelã.", foto: "mojito", palavras: "mojito | rum | hortela | menta | limao | classico" },
   { id: "cuba-libre", cat: "drinks", nome: "Cuba Libre", preco: R(30), desc: "Rum, coca e limão.", foto: "cuba-libre", palavras: "cuba libre | cuba | rum | coca | limao | classico" },

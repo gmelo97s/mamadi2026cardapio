@@ -1,3 +1,4 @@
+import { glbDe, usdzDe } from "../dados/arquivos.ts";
 import { catPorId, itemPorId, itens, menorPreco, modelo } from "../dados/cardapio.ts";
 import type { Item } from "../dados/tipos.ts";
 import { cartaz, icone, linhasNome, precisaEscolher, precoCurto } from "../paginas/pecas.ts";
@@ -28,11 +29,11 @@ export function caminho(): Caminho {
 
 export function linkIphone(i: Item): string {
   const p = { allowsContentScaling: "0", canonicalWebPageURL: `${location.origin}/cardapio?mesa=${i.id}`, callToAction: precisaEscolher(i) ? "Escolher" : "Quero esse", checkoutTitle: i.nome, checkoutSubtitle: i.desc ?? i.un ?? catPorId.get(i.cat)!.nome, price: valor(i) };
-  return `/3d/${modelo(i)}.usdz#${Object.entries(p).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&")}`;
+  return `${usdzDe(modelo(i)!)}#${Object.entries(p).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&")}`;
 }
 
 export function linkAndroid(i: Item): string {
-  const p = new URLSearchParams({ file: `${location.origin}/3d/${modelo(i)}.glb`, mode: "ar_preferred", resizable: "false", title: `${i.nome} • ${valor(i)}`, link: `${location.origin}/cardapio#${i.id}` });
+  const p = new URLSearchParams({ file: `${location.origin}${glbDe(modelo(i)!)}`, mode: "ar_preferred", resizable: "false", title: `${i.nome} • ${valor(i)}`, link: `${location.origin}/cardapio#${i.id}` });
   return `intent://arvr.google.com/scene-viewer/1.2?${p.toString().replace(/\+/g, "%20")}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(`${location.origin}/cardapio?mesa=${i.id}&visor=1`)};end;`;
 }
 

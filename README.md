@@ -22,8 +22,8 @@ Tudo que entra na branch `main` é publicado sozinho pela Vercel.
 | O quê | Onde |
 | --- | --- |
 | Item, preço, descrição | `src/dados/cardapio.ts` (o preço é o número dentro de `R(...)`) |
-| Foto | troque o arquivo em `public/fotos` (832 x 1040) e a miniatura em `public/fotos/p` (264 x 330), mesmo nome |
-| Vídeo curto no lugar da foto | `public/videos/nome.mp4` e `video: "nome"` no item |
+| Foto | troque o arquivo em `public/fotos` (832 x 1040), a miniatura em `public/fotos/p` (264 x 330) e o story em `public/stories`, mesmo nome, e suba o número do item em `src/dados/versoes.json` (é o que faz quem já visitou receber a nova na hora) |
+| Vídeo do item | `public/videos/nome.mp4` (ficha) e `public/stories/v/nome.mp4` (story e destaque), mais `video: true` no item |
 | "Vai bem com" | `src/dados/combina.ts` |
 | Etiqueta que junta itens parecidos (Promo, Com bacon, Docinho) | `src/dados/etiquetas.ts` |
 | Fotos do carrossel da casa | `public/casa/turma-*.webp` (a pessoa recortada) e `turma-*-fundo.webp`, e a frase em `src/paginas/site.ts` |
@@ -37,6 +37,7 @@ Itens com `confirmar: true` aparecem com o aviso "Confirma com a equipe se tá v
 - `src/paginas` monta o HTML na publicação: o cardápio inteiro já vem pronto, antes do JavaScript.
 - `src/js/comum.ts` move as cenas conforme a rolagem. Cada cena tem o seu arquivo: `comer.ts` (a foto vira moeda e o burger se desmonta), `beber.ts` e `liquido.ts` (a tela enche de drink), `roda.ts` (o carrossel que se divide em quatro).
 - `src/js/doca.ts` leva os botões Comer e Beber da capa até a barra de baixo. `src/js/viagem.ts` faz a passagem quando alguém toca neles.
+- `src/js/filme.ts` dá vida à foto de quem tem vídeo: na ficha, no story e no destaque. O nome do item fica entre o fundo e a comida. Internet fraca, economia de dados ou menos movimento: fica a foto.
 - `src/js/vivo.ts` põe cada linha em movimento na hora em que ela chega, sem deixar buraco para quem rola rápido.
 - `src/js/entende.ts` entende o pedido falado ou escrito ("tô com fome e tenho 30 reais", "drink da Beyoncé") no próprio aparelho. Nada é enviado para fora por nós; a transcrição da voz é a do navegador.
 - `src/js/ra.ts` abre a câmera em tamanho real: Visualização Rápida no iPhone, Scene Viewer no Android, 3D com código para o celular no computador.
@@ -51,4 +52,4 @@ Para imprimir num QR na mesa ou na conta: https://mamadi2026cardapio.vercel.app/
 
 ## Imagens
 
-As fotos da Mamadi e da fachada são da casa. As fotos dos itens são ilustrativas, geradas por IA a partir da descrição de cada item, e estão avisadas no site. Conforme as fotos reais ficarem prontas, é só trocar os arquivos.
+As fotos da Mamadi e da fachada são da casa. O couvert e as 3 caipirinhas usam a foto e o vídeo enviados pela casa. As outras fotos de itens são ilustrativas, geradas por IA a partir da descrição de cada item, e estão avisadas no site.
