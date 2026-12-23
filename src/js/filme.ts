@@ -23,10 +23,12 @@ function rolo(src: string, mostra: () => void, pinta?: (v: HTMLVideoElement) => 
   v.preload = "auto"; v.tabIndex = -1;
   v.setAttribute("aria-hidden", "true"); // a foto por baixo já tem a descrição
   v.src = src;
-  let quer = false, visto = false, marcado = false;
-  const quadro = () => {
+  let quer = false, visto = false, marcado = false, voltas = 0;
+  const quadro = (_: number, m?: { mediaTime: number }) => {
     marcado = false;
     if (fim.signal.aborted || v.readyState < 2) return;
+    // celular lento: o vídeo andou antes de aparecer. Volta ao quadro da foto, senão a borda do prato sai dupla na troca
+    if (!visto && (m?.mediaTime ?? v.currentTime) > 0.25 && voltas < 8) { if (!voltas++) v.currentTime = 0; marca(); return; }
     pinta?.(v);
     if (!visto) { visto = true; mostra(); }
     if (pinta) marca();
@@ -87,7 +89,7 @@ export function filmeEmPe(fundo: HTMLElement, frente: HTMLElement, id: string): 
   let troca = 0;
   const f = rolo(videoEmPeDe(id), () => {
     caixa.classList.add("filme-on"); tela.classList.add("filme-on");
-    troca = window.setTimeout(() => frente.classList.add("filme-troca"), 520); // a foto da frente só sai depois que o vídeo cobriu
+    troca = window.setTimeout(() => frente.classList.add("filme-troca"), 340); // a foto da frente só sai depois que o vídeo cobriu
   }, pinta);
   caixa.style.setProperty("--alto", String(1 + (faixa[1] - faixa[0]) / 2));
   tela.style.top = `${faixa[0] * 100}%`; tela.style.height = `${(faixa[1] - faixa[0]) * 100}%`;

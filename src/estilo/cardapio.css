@@ -83,6 +83,7 @@
 .edit-foto:not(.edit-frente)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(11 6 4 / 0.4), transparent 40%, transparent 66%, rgb(11 6 4 / 0.82) 90%, var(--preto)); }
 .edit-nome { --pe: calc((100vh - var(--ia)) / 2 + var(--n) * var(--ia) + 2.5svh); position: absolute; left: var(--lado); right: var(--lado); top: var(--pe); transform: translateY(-100%); }
 .edit-nome .cartaz { --teto: min(34vw, calc((var(--pe) - var(--topo) - 14px) / (var(--ls) * 0.88))); text-shadow: 0 8px 30px rgb(11 6 4 / 0.5); }
+.edit[data-video] .edit-nome { --pe: calc((100vh - var(--ia)) / 2 + var(--n) * var(--ia) + 0.5svh); } /* a câmera do vídeo também chega perto: o nome começa um pouco mais alto */
 .edit--real .edit-foto:not(.edit-frente)::after { background: linear-gradient(180deg, transparent 44%, rgb(11 6 4 / 0.86) 64%, var(--preto) 82%); }
 .edit--real .edit-nome { top: calc(100svh - var(--barra) - 104px); }
 .edit--real .edit-nome .cartaz { --teto: 11svh; }

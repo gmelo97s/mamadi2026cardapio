@@ -219,7 +219,7 @@ html:not(.js) .doca { display: none; }
 @keyframes onda { 0% { transform: scale(0.86); opacity: 0; } 20% { opacity: 0.8; } 100% { transform: scale(1.5); opacity: 0; } }
 
 /* ——— item com vídeo (js/filme.ts): entra por cima da foto, no mesmo quadro, e sai antes de a ficha fechar ——— */
-.filme { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; transition: opacity 0.45s linear; }
+.filme { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; transition: opacity 0.3s linear; }
 .filme.filme-on { opacity: 1; }
 .saindo .filme { opacity: 0; transition-duration: 0.12s; }
 .stories.saindo .filme { opacity: 1; }

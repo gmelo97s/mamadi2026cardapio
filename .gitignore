@@ -29,3 +29,8 @@ video/*.wav
 video/*.mp4
 video/roteiro.json
 video/x264*
+
+# ferramentas de troca de foto, vídeo e 3D: programas instalados, recortes e quadros
+ferramentas/.trabalho
+__pycache__
+prova-*.png

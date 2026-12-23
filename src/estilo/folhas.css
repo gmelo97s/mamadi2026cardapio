@@ -9,11 +9,11 @@
 #df-barra { fill: #190e08; }
 #g-doca stop { stop-color: var(--laranja); }
 #g-doca stop:nth-child(n + 3) { stop-color: var(--faixa); }
-.barra-ir { position: absolute; left: 0; top: 0; display: grid; place-items: center; pointer-events: auto; color: var(--creme); touch-action: manipulation; transition: color 0.25s; will-change: transform; }
+.barra-ir { position: absolute; left: 0; top: 0; display: grid; place-items: center; justify-content: center; pointer-events: auto; color: var(--creme); touch-action: manipulation; transition: color 0.25s; will-change: transform; }
 .barra-ir[data-ir="comer"].acesa { color: var(--preto); }
 .barra-txt { display: flex; align-items: center; gap: 0.34em; font: italic 900 1.9rem/1 Cartaz, Impact, sans-serif; font-stretch: var(--estreita); text-transform: uppercase; white-space: nowrap; }
 .barra-txt b { font-weight: inherit; padding-bottom: 0.06em; }
-.barra-txt svg { width: 1.06em; height: 1.06em; color: inherit; }
+.barra-txt svg { flex: none; width: 1.06em; height: 1.06em; color: inherit; } /* em celular estreito o desenho não encolhe: o conjunto já é reduzido por inteiro */
 .barra-ir:not(.acesa) .barra-txt svg { color: var(--laranja); }
 .barra-ir:active .barra-txt b { opacity: 0.7; }
 .barra-voz { position: absolute; left: 50%; bottom: 4px; width: 84px; height: 84px; border-radius: 50%; background: var(--preto); box-shadow: 0 0 0 4px var(--preto), inset 0 0 0 4px var(--anel); padding: 8px; pointer-events: auto; visibility: hidden; transform: translate(-50%, 34px) scale(0); }
@@ -29,7 +29,7 @@
 .tira-a b { font-size: 1.375rem; }
 .tira-b { display: flex; align-items: center; justify-content: flex-end; gap: 5px; }
 .tira-b svg { width: 15px; flex: none; }
-@media (max-width: 359px) { .tira { left: 0; right: 0; gap: 84px; padding-inline: 13px; font-size: 0.875rem; } .tira-a b { font-size: 1.25rem; } .tira-b svg { display: none; } }
+@media (max-width: 359px) { .barra-txt { font-size: 1.7rem; } .tira { left: 0; right: 0; gap: 84px; padding-inline: 13px; font-size: 0.875rem; } .tira-a b { font-size: 1.25rem; } .tira-b svg { display: none; } }
 @media (min-width: 900px) and (min-height: 501px) { .doca { left: auto; right: 28px; bottom: 24px; margin: 0; } }
 
 /* o bilhete: o que acabou de entrar, impresso na hora */

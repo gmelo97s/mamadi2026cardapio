@@ -32,6 +32,8 @@ Tudo que entra na branch `main` é publicado sozinho pela Vercel.
 
 Itens com `confirmar: true` aparecem com o aviso "Confirma com a equipe se tá valendo hoje". Apague a marca quando o preço estiver certo.
 
+Chegou foto ou vídeo novo de um item? Um comando troca tudo de uma vez, com o preço junto: `ferramentas/troca.sh nome-do-item --foto foto.jpg --video video.mp4 --preco 30`. O passo a passo, com o 3D, está em [ferramentas/README.md](ferramentas/README.md).
+
 ## Como funciona
 
 - `src/paginas` monta o HTML na publicação: o cardápio inteiro já vem pronto, antes do JavaScript.

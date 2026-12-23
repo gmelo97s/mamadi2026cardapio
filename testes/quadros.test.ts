@@ -34,7 +34,8 @@ test("as versões dos arquivos trocados só falam de fotos que existem", () => {
     assert.ok(Number.isInteger(n) && n > 1, `${id}: a primeira troca é a versão 2`);
     assert.equal(fotoDe(id), `/fotos/${id}.webp?v=${n}`);
   }
-  assert.equal(fotoDe("coxinha"), "/fotos/coxinha.webp");
+  const igual = itens.find((i) => !(i.foto in versoes)); // quem não foi trocado continua no endereço de sempre
+  if (igual) assert.equal(fotoDe(igual.foto), `/fotos/${igual.foto}.webp`);
 });
 test("cada quadro tem foto em pé, recorte da frente e a altura do nome", () => {
   const faltam: string[] = [];
