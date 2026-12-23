@@ -1,6 +1,6 @@
 import { casa } from "../dados/casa.ts";
 import { combina } from "../dados/combina.ts";
-import { ehBebida, itemPorId } from "../dados/cardapio.ts";
+import { ehBebida, itemPorId, modelo } from "../dados/cardapio.ts";
 import type { Item } from "../dados/tipos.ts";
 import { cartaz, icone, linhasNome, preco, precoCurto, precoDe } from "../paginas/pecas.ts";
 import { etiquetas } from "../paginas/cardapio.ts";
@@ -24,7 +24,7 @@ const escolhe = (nome: string) => `Escolhe ${nomes[nome] ?? nome.replace(/^Escol
 
 function html(i: Item): string {
   const foto = i.video && !calmo ? `<video src="/videos/${i.video}.mp4" poster="/fotos/${i.foto}.webp" autoplay muted loop playsinline></video>` : `<img src="/fotos/${i.foto}.webp" width="832" height="1040" decoding="async" alt="${i.nome}">`;
-  return `<div class="ficha-foto" style="background-image:url(/fotos/p/${i.foto}.webp)">${foto}${i.ra ? `<button class="ficha-mesa" type="button" data-ra="${i.id}">${icone.cubo}<span>Ver na mesa</span></button>` : ""}</div>
+  return `<div class="ficha-foto" style="background-image:url(/fotos/p/${i.foto}.webp)">${foto}${modelo(i) ? `<button class="ficha-mesa" type="button" data-ra="${i.id}">${icone.cubo}<span>Ver na mesa</span></button>` : ""}</div>
 <div class="ficha-txt">
 ${cartaz("h3", linhasNome(i.nome), { risco: false, classe: "ja" }).replace("<h3", '<h3 id="f-nome"')}
 ${i.diva ? `<p class="ficha-diva">${i.diva.artista}</p><p class="ficha-gancho">${i.diva.gancho}</p>` : ""}

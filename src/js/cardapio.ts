@@ -1,5 +1,5 @@
 import { avisoCozinha } from "../dados/casa.ts";
-import { itemPorId, itens } from "../dados/cardapio.ts";
+import { itemPorId, itens, modelo } from "../dados/cardapio.ts";
 import { abertura } from "./abertura.ts";
 import { $, $$, abre, busca, calmo, cena, comeca, trecho, sai, vai } from "./comum.ts";
 import { abreFicha } from "./ficha.ts";
@@ -87,7 +87,7 @@ $$(".tipos").forEach((t) => {
 $(".barra-item[aria-current]")?.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); abre("menu"); });
 
 /* Quem leu o código no computador chega aqui já com o item aberto e o botão da mesa chamando. */
-const pedido = new URLSearchParams(location.search), mesa = pedido.get("mesa"), daMesa = mesa && (itemPorId.get(mesa) ?? itens.find((i) => i.ra === mesa));
+const pedido = new URLSearchParams(location.search), mesa = pedido.get("mesa"), daMesa = mesa && (itemPorId.get(mesa) ?? itens.find((i) => modelo(i) === mesa));
 if (daMesa) {
   history.replaceState(null, "", "/cardapio");
   abreFicha(daMesa.id);

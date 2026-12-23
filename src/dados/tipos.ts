@@ -37,8 +37,8 @@ export interface Item {
   foto: string;
   /** quando existir, o vídeo curto em looping toma o lugar da foto: /videos/<nome>.mp4 */
   video?: string;
-  /** modelo em /3d para ver na mesa */
-  ra?: string;
+  /** modelo em /3d para ver na mesa: só quando o nome é diferente do nome da foto. `false` = item sem modelo */
+  ra?: string | false;
   /** preço que não estava no cardápio mais recente: confirmar com a casa */
   confirmar?: true;
   /** palavras de busca, separadas por "|" */

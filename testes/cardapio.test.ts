@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
-import { existsSync, statSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { test } from "node:test";
-import { categorias, catPorId, ehBebida, itemPorId, itens, menorPreco } from "../src/dados/cardapio.ts";
+import { categorias, catPorId, ehBebida, itemPorId, itens, menorPreco, modelo } from "../src/dados/cardapio.ts";
 import { avisoCozinha } from "../src/dados/casa.ts";
 import { combina } from "../src/dados/combina.ts";
 import { paginaCardapio } from "../src/paginas/cardapio.ts";
@@ -49,11 +49,31 @@ test("todo arquivo citado nas páginas existe", () => {
   const faltam = new Set<string>();
   for (const h of [paginaInicio(), paginaCardapio()])
     for (const [, u] of h.matchAll(/(\/(?:fotos|selos|casa|videos|3d|icones)\/[\w./-]+)/g)) if (!existsSync(publico + u)) faltam.add(u!);
-  for (const i of itens) for (const u of [`/fotos/${i.foto}.webp`, `/fotos/p/${i.foto}.webp`, ...(i.ra ? [`/3d/${i.ra}.glb`, `/3d/${i.ra}.usdz`] : [])]) if (!existsSync(publico + u)) faltam.add(u);
+  for (const i of itens) for (const u of [`/fotos/${i.foto}.webp`, `/fotos/p/${i.foto}.webp`, `/3d/${modelo(i)}.glb`, `/3d/${modelo(i)}.usdz`]) if (!existsSync(publico + u)) faltam.add(u);
   assert.deepEqual([...faltam], []);
 });
 test("modelos 3D leves para o 4G", () => {
-  for (const i of itens) if (i.ra) for (const e of ["glb", "usdz"]) assert.ok(statSync(`${publico}/3d/${i.ra}.${e}`).size < 2.2e6, `${i.ra}.${e}`);
+  for (const i of itens) for (const e of ["glb", "usdz"]) assert.ok(statSync(`${publico}/3d/${modelo(i)}.${e}`).size < 2.2e6, `${modelo(i)}.${e}`);
+});
+test("todo item pode ir para a mesa: modelo que a câmera do Android e do iPhone aceitam", () => {
+  const vistos = new Set(itens.map((i) => modelo(i)!));
+  for (const n of vistos) {
+    // Android (Scene Viewer): glTF 2 com até 10 materiais, 100 mil triângulos e sem compressão especial
+    const b = readFileSync(`${publico}/3d/${n}.glb`);
+    assert.equal(b.toString("latin1", 0, 4), "glTF", n);
+    assert.equal(b.readUInt32LE(8), b.length, n);
+    const g = JSON.parse(b.toString("utf8", 20, 20 + b.readUInt32LE(12))) as { nodes: { mesh?: number }[]; meshes: { primitives: { indices: number }[] }[]; accessors: { count: number }[]; materials: unknown[]; extensionsUsed?: string[] };
+    const tri = g.nodes.reduce((t, x) => t + (x.mesh === undefined ? 0 : g.meshes[x.mesh]!.primitives.reduce((s, p) => s + g.accessors[p.indices]!.count / 3, 0)), 0);
+    assert.ok(tri > 1000 && tri <= 100_000, `${n}: ${tri} triângulos`);
+    assert.ok(g.materials.length <= 10, `${n}: ${g.materials.length} materiais`);
+    assert.deepEqual(g.extensionsUsed ?? [], [], n);
+    // iPhone (Visualização Rápida): pacote zip sem compressão, com o .usdc na frente
+    const u = readFileSync(`${publico}/3d/${n}.usdz`);
+    assert.equal(u.toString("latin1", 0, 4), "PK\u0003\u0004", n);
+    assert.equal(u.readUInt16LE(8), 0, `${n}: usdz comprimido`);
+    assert.match(u.toString("latin1", 30, 30 + u.readUInt16LE(26)), /\.usdc$/, n);
+  }
+  assert.ok(vistos.size >= 80);
 });
 test("horário das comidinhas segue São Paulo", () => {
   const em = (s: string) => avisoCozinha(new Date(s));

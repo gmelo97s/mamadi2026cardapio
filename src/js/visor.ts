@@ -11,8 +11,9 @@ import { calmo, quica, sai, trava } from "./comum.ts";
 export interface Visor { mostra: (id: string) => Promise<void>; larga: () => void }
 
 const R = 0.094; // raio do medalhão, em metros
+const FRENTE = -0.08; // de frente, com um tiquinho de lado
 
-/** De uma dose a uma tábua: mede o modelo e diz o tamanho do medalhão, da sombra e onde fica a câmera. */
+/** De uma dose a uma tábua: mede o modelo (antes de ir para o prato que gira) e diz o tamanho do medalhão, da sombra e onde fica a câmera. */
 function pose(o: Object3D) {
   const v = new Vector3();
   let alto = 0, raio = 0, x = 0, z = 0;
@@ -109,13 +110,14 @@ export async function visor(el: HTMLElement): Promise<Visor> {
   const s = new Scene(), cam = new PerspectiveCamera(26, 1, 0.05, 6), roda = new Group(), lugar = new Group(), som = sombra(), selo = await medalhao();
   s.environment = luz(r);
   s.add(roda);
-  roda.add(selo, som, lugar);
+  lugar.add(som);
+  roda.add(selo, lugar);
   const olho = { y: 0.04, d: 0.44, prato: 1, para: { y: 0.04, d: 0.44, prato: 1, sombra: [0.06, 0.06] as readonly [number, number] }, inc: 0.27 };
   el.append(r.domElement);
 
   const mede = () => { const l = el.clientWidth, a = el.clientHeight; if (!l || !a) return; r.setSize(l, a, false); cam.aspect = l / a; cam.updateProjectionMatrix(); pinta(); };
   let giro = -0.5, vel = 0, solto = 0, dedo = 0, antes = 0, naTela = false, rodando = false, vivo = true;
-  let entra: { o: Object3D; t: number } | undefined, saindo: { o: Object3D; t: number } | undefined;
+  let entra: { o: Object3D; t: number } | undefined, saindo: { o: Object3D; t: number; som: Vector3 } | undefined;
 
   function pinta(): void {
     roda.rotation.y = giro;
@@ -140,8 +142,10 @@ export async function visor(el: HTMLElement): Promise<Visor> {
       const p = Math.min(1, saindo.t);
       saindo.o.scale.setScalar(Math.max(0.001, 1 - p * p));
       saindo.o.rotation.y = p * p * 2.4;
+      som.scale.set(saindo.som.x * Math.max(0.001, 1 - p * p), saindo.som.y * Math.max(0.001, 1 - p * p), 1);
       if (p >= 1) { lugar.remove(saindo.o); saindo = undefined; }
     } else if (entra) {
+      if (!entra.t) lugar.rotation.y = FRENTE - giro; // o prato segue girando, e o item novo entra virado para quem olha
       entra.t += dt / 0.62;
       const p = Math.min(1, entra.t);
       entra.o.visible = true;
@@ -157,7 +161,7 @@ export async function visor(el: HTMLElement): Promise<Visor> {
     requestAnimationFrame(quadro);
   }
   const acorda = () => { if (!rodando && vivo) { rodando = true; antes = performance.now(); requestAnimationFrame(quadro); } };
-  const escurece = (p: number) => som.scale.set(olho.para.sombra[0] * p, olho.para.sombra[1] * p, 1);
+  const escurece = (p: number) => som.scale.set(olho.para.sombra[0] * Math.max(0.001, p), olho.para.sombra[1] * Math.max(0.001, p), 1);
 
   el.addEventListener("pointerdown", (e) => { dedo = e.pointerId; vel = 0; el.setPointerCapture(e.pointerId); acorda(); });
   el.addEventListener("pointermove", (e) => {
@@ -179,24 +183,29 @@ export async function visor(el: HTMLElement): Promise<Visor> {
   vista.observe(el);
   document.addEventListener("visibilitychange", acorda);
 
-  const prontos = new Map<string, Promise<Object3D>>(), carrega = new GLTFLoader();
+  const prontos = new Map<string, Promise<{ o: Object3D; para: ReturnType<typeof pose> }>>(), carrega = new GLTFLoader();
   let atual: Object3D | undefined, pedido = "";
   return {
     async mostra(id) {
       pedido = id;
-      if (!prontos.has(id)) prontos.set(id, carrega.loadAsync(`/3d/${id}.glb`).then((g) => g.scene));
-      const o = await prontos.get(id)!.catch((e: unknown) => { prontos.delete(id); throw e; });
+      if (!prontos.has(id)) prontos.set(id, carrega.loadAsync(`/3d/${id}.glb`).then(({ scene: o }) => ({ o, para: pose(o) })));
+      const { o, para } = await prontos.get(id)!.catch((e: unknown) => { prontos.delete(id); throw e; });
       if (pedido !== id || atual === o) return;
-      if (atual) saindo = { o: atual, t: 0 };
+      const primeiro = !atual;
+      if (saindo) lugar.remove(saindo.o); // trocou de novo antes de o outro sair
+      if (atual) saindo = { o: atual, t: 0, som: som.scale.clone() };
       atual = o;
+      vel = 0;
+      solto = performance.now() + 700; // um respiro de frente antes de voltar a girar
       o.visible = false;
       lugar.add(o);
       o.scale.setScalar(1); o.position.set(0, 0, 0);
-      olho.para = pose(o);
+      olho.para = para;
+      if (primeiro || calmo) { olho.y = para.y; olho.d = para.d; selo.scale.setScalar((olho.prato = para.prato)); }
       if (calmo) {
         if (saindo) { lugar.remove(saindo.o); saindo = undefined; }
-        o.visible = true; olho.y = olho.para.y; olho.d = olho.para.d; selo.scale.setScalar((olho.prato = olho.para.prato)); escurece(1);
-      } else entra = { o, t: 0 };
+        o.visible = true; lugar.rotation.y = FRENTE - giro; escurece(1);
+      } else { if (primeiro) escurece(0); entra = { o, t: 0 }; }
       mede();
       acorda();
     },

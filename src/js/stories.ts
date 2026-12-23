@@ -1,4 +1,4 @@
-import { categorias, catPorId } from "../dados/cardapio.ts";
+import { categorias, catPorId, modelo } from "../dados/cardapio.ts";
 import { casa } from "../dados/casa.ts";
 import { medida, modelos, quadrosDa, type Quadro } from "../dados/quadros.ts";
 import type { Categoria, Item } from "../dados/tipos.ts";
@@ -95,7 +95,7 @@ const querer = (i: Item) => (precisaEscolher(i) ? "Escolher" : quantosDe(i.id) ?
 const acao = (atributo: string, desenho: string, nome: string, rotulo: string, classe = "") => `<button class="st-acao ${classe}" type="button" ${atributo} aria-label="${rotulo}">${desenho}<span>${nome}</span></button>`;
 function pe(q: Quadro): string {
   const i = q.itens[0]!, um = q.itens.length === 1;
-  return `${um ? `<button class="botao st-quero" type="button" data-quero="${i.id}">${querer(i)}</button>${acao(`data-fav="${i.id}" aria-pressed="${guardado(i.id)}"`, icone.coracao, "Guardar", `Guardar nos favoritos: ${i.nome}`, "st-fav")}` : `<button class="botao st-quero" type="button" data-lista>Ver no cardápio</button>`}${um && i.ra ? acao(`data-ra="${i.id}"`, icone.cubo, "Na mesa", "Ver na mesa, em realidade aumentada") : ""}${acao(`data-manda="${i.id}"`, icone.manda, "Mandar", "Mandar para alguém")}`;
+  return `${um ? `<button class="botao st-quero" type="button" data-quero="${i.id}">${querer(i)}</button>${acao(`data-fav="${i.id}" aria-pressed="${guardado(i.id)}"`, icone.coracao, "Guardar", `Guardar nos favoritos: ${i.nome}`, "st-fav")}` : `<button class="botao st-quero" type="button" data-lista>Ver no cardápio</button>`}${um && modelo(i) ? acao(`data-ra="${i.id}"`, icone.cubo, "Na mesa", "Ver na mesa, em realidade aumentada") : ""}${acao(`data-manda="${i.id}"`, icone.manda, "Mandar", "Mandar para alguém")}`;
 }
 const face = (c: Categoria, n = 0): HTMLElement => {
   const f = document.createElement("section"), l = quadros.get(c.id)!;

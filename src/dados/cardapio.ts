@@ -7,6 +7,7 @@ import type { CatId, Categoria, Item } from "./tipos.ts";
  *
  * Para trocar um preço: mude o número dentro de R(...).
  * Para trocar uma foto: substitua o arquivo em public/fotos com o mesmo nome.
+ * Item novo sem modelo 3D: escreva `ra: false` nele, e o botão "Ver na mesa" não aparece.
  * Para usar um vídeo em looping no lugar da foto: coloque o arquivo em public/videos
  * e escreva `video: "nome-do-arquivo"` no item.
  */
@@ -148,4 +149,6 @@ export const itemPorId = new Map(itens.map((i) => [i.id, i]));
 export const catPorId = new Map(categorias.map((c) => [c.id, c]));
 export const itensDa = (c: CatId) => itens.filter((i) => i.cat === c);
 export const menorPreco = (i: Item) => (i.variantes ? Math.min(...i.variantes.map((v) => v.preco)) : (i.preco ?? 0));
+/** Todo item tem um modelo em tamanho real em /3d, com o mesmo nome da foto (salvo quando `ra` diz outro). */
+export const modelo = (i: Item) => (i.ra === false ? undefined : (i.ra ?? i.foto));
 export const ehBebida = (i: Item) => catPorId.get(i.cat)?.grupo === "beber";

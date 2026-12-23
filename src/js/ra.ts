@@ -1,7 +1,7 @@
-import { catPorId, itemPorId, itens, menorPreco } from "../dados/cardapio.ts";
+import { catPorId, itemPorId, itens, menorPreco, modelo } from "../dados/cardapio.ts";
 import type { Item } from "../dados/tipos.ts";
 import { cartaz, icone, linhasNome, precisaEscolher, precoCurto } from "../paginas/pecas.ts";
-import { $, $$, abre } from "./comum.ts";
+import { $, $$, abre, calmo } from "./comum.ts";
 import { poe } from "./comanda.ts";
 import type { Visor } from "./visor.ts";
 
@@ -12,7 +12,7 @@ import type { Visor } from "./visor.ts";
  */
 
 /** Item pelo endereço dele ou pelo nome do modelo (os primeiros links usavam o modelo). */
-export const itemDaMesa = (id: string): Item | undefined => { const i = itemPorId.get(id) ?? itens.find((x) => x.ra === id); return i?.ra ? i : undefined; };
+export const itemDaMesa = (id: string): Item | undefined => { const i = itemPorId.get(id) ?? itens.find((x) => modelo(x) === id); return i && modelo(i) ? i : undefined; };
 const valor = (i: Item) => `${i.variantes ? "a partir de " : ""}R$ ${precoCurto(menorPreco(i))}`;
 
 const ua = navigator.userAgent;
@@ -28,11 +28,11 @@ export function caminho(): Caminho {
 
 export function linkIphone(i: Item): string {
   const p = { allowsContentScaling: "0", canonicalWebPageURL: `${location.origin}/cardapio?mesa=${i.id}`, callToAction: precisaEscolher(i) ? "Escolher" : "Quero esse", checkoutTitle: i.nome, checkoutSubtitle: i.desc ?? i.un ?? catPorId.get(i.cat)!.nome, price: valor(i) };
-  return `/3d/${i.ra}.usdz#${Object.entries(p).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&")}`;
+  return `/3d/${modelo(i)}.usdz#${Object.entries(p).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&")}`;
 }
 
 export function linkAndroid(i: Item): string {
-  const p = new URLSearchParams({ file: `${location.origin}/3d/${i.ra}.glb`, mode: "ar_preferred", resizable: "false", title: `${i.nome} • ${valor(i)}`, link: `${location.origin}/cardapio#${i.id}` });
+  const p = new URLSearchParams({ file: `${location.origin}/3d/${modelo(i)}.glb`, mode: "ar_preferred", resizable: "false", title: `${i.nome} • ${valor(i)}`, link: `${location.origin}/cardapio#${i.id}` });
   return `intent://arvr.google.com/scene-viewer/1.2?${p.toString().replace(/\+/g, "%20")}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(`${location.origin}/cardapio?mesa=${i.id}&visor=1`)};end;`;
 }
 
@@ -93,7 +93,7 @@ async function naTela(i: Item): Promise<void> {
   vista?.larga();
   vista = await visor($("#mesa-tela")!);
   if (!d.open || d.classList.contains("saindo")) { vista.larga(); vista = undefined; return; } // fechou antes de carregar
-  await vista.mostra(i.ra!);
+  await vista.mostra(modelo(i)!);
   $(".mesa-espera")?.remove();
 }
 const soToque = () => matchMedia("(pointer: coarse)").matches && !matchMedia("(any-pointer: fine)").matches;
@@ -108,9 +108,13 @@ export async function palco(): Promise<void> {
   escolha.innerHTML = vitrine.map((i, n) => `<button type="button" aria-pressed="${n === 0}" data-modelo="${i.id}"><img src="/fotos/p/${i.foto}.webp" width="44" height="44" alt="">${i.nome}</button>`).join("");
   const troca = async (id: string) => {
     ver.dataset["ra"] = id;
-    $$("button", escolha).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset["modelo"] === id)));
+    $$("button", escolha).forEach((b) => {
+      const este = b.dataset["modelo"] === id;
+      b.setAttribute("aria-pressed", String(este));
+      if (este) escolha.scrollBy({ left: b.getBoundingClientRect().left - (innerWidth - b.offsetWidth) / 2, behavior: calmo ? "auto" : "smooth" });
+    });
     area.classList.add("carregando");
-    await v.mostra(itemPorId.get(id)!.ra!).finally(() => area.classList.remove("carregando"));
+    await v.mostra(modelo(itemPorId.get(id)!)!).finally(() => area.classList.remove("carregando"));
   };
   escolha.addEventListener("click", (e) => { const b = (e.target as Element).closest<HTMLElement>("[data-modelo]"); if (b) void troca(b.dataset["modelo"]!).catch(() => {}); });
   ver.addEventListener("click", () => void naMesa(ver.dataset["ra"]!));
