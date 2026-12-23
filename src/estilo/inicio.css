@@ -1,24 +1,10 @@
 @import "./base.css";
 @import "./folhas.css";
+@import "./abertura.css";
 /* Um arquivo só por página: a ordem acima é a ordem que vale também na versão publicada. */
 
-/* ——— abertura ——— */
-.abertura { position: fixed; inset: 0; z-index: 120; display: none; pointer-events: none; }
-.abrindo .abertura { display: block; pointer-events: auto; }
-.abre-logo { position: absolute; left: 50%; top: 46%; width: min(82vw, 62svh, 560px); aspect-ratio: 1020 / 1080; transform: translate(-50%, -50%); }
-.abre-logo svg { width: 100%; height: 100%; overflow: visible; }
-.abre-frente { z-index: 2; }
-.abrindo { overflow: hidden; }
-.abrindo body { overflow: hidden; }
-.abrindo .topo, .abrindo .hero-base, .abrindo .hero-tit { opacity: 0; }
-.abrindo .barra, .abrindo .mesa-pilula { visibility: hidden; transition: none; }
-.abrindo:not(.virou) .hero { visibility: hidden; }
-.abrindo #abre-tras .l-faixa, .abrindo #abre-tras .l-lanche { display: none; }
-/* antes do JavaScript: já aparece o logo parado, sem piscar */
-.abertura::before { content: ""; position: absolute; inset: 0; background: var(--preto); }
-.virou .abertura::before { display: none; }
-
 /* ——— primeira tela ——— */
+.abrindo :is(.hero-base, .hero-tit) { opacity: 0; } /* chegam depois da Mamadi */
 .hero { --fw: max(100vw, 49.5svh); --fh: calc(var(--fw) * 1.5575); --ft: -4.4svh; --fx: 0px; position: relative; height: 100svh; min-height: 540px; overflow: clip; background: var(--preto); }
 .hero-cena { position: absolute; inset: 0; will-change: transform; }
 .hero-fundo { position: absolute; inset: -4%; background: linear-gradient(200deg, rgb(74 24 6 / 0.35), rgb(74 18 4 / 0.72)), url("data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAADQBwCdASowADwAPqVGnUm1pCyhNVgMArAUiUAY5OaJRhGhDucuiHde9AuW0DayV9QHnO2T2uekjsJb3kNBNf/JKs6HZ5JxAAD+9NHTgo/8n5Bupll98eqPnclgb9Z/AAYsE8h0bXpe8KNKPdNwlQJiPBCxspVTqYmsjIk74B0TbdtUHa4ayTEGOohCSJ51Y17rOV/peHWgLd7kFnV8d/r/FIOmXq0WuYkMXmBrKNn2jp6N37iyxWGIb3gMtPJsMwGoYCvl77ZIQ1uO9YAAAA==") 50% 30% / cover; filter: brightness(0.55) saturate(1.1); }
@@ -265,6 +251,7 @@ html:not(.js) .pregao { height: auto; } html:not(.js) .pregao-tela { position: s
 .fim .botao { min-width: 220px; min-height: 68px; font-size: 1.9rem; }
 .fim-logo { width: min(84vw, 520px); margin-top: 5svh; }
 .rodape { padding: 26px var(--lado) calc(env(safe-area-inset-bottom, 0px) + 116px); display: grid; gap: 8px; text-align: center; font-size: 0.8125rem; line-height: 1.4; color: rgb(244 232 208 / 0.62); }
+.tem-comanda .rodape { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 164px); }
 @media (min-width: 900px) {
   .voz .cartaz, .nota .cartaz { --cabe: min(46vw, 640px); }
   .alma .cartaz { --cabe: min(44vw, 620px); }

@@ -5,10 +5,11 @@ import type { Categoria, Item } from "../dados/tipos.ts";
 import { hamburguer } from "../marca/logo.ts";
 import { volta } from "../marca/pincel.ts";
 import { larguraCartaz } from "../marca/letras.ts";
-import { cartaz, icone, preco, precoCurto, precoDe } from "../paginas/pecas.ts";
+import { cartaz, icone, precisaEscolher, preco, precoCurto, precoDe } from "../paginas/pecas.ts";
 import { etiquetas } from "../paginas/cardapio.ts";
 import { $, $$, abre, calmo, fecha, fechaTudo, trava, vai } from "./comum.ts";
-import { poe } from "./comanda.ts";
+import { poe, quantosDe } from "./comanda.ts";
+import { guardado } from "./favoritos.ts";
 import { abreFicha, manda } from "./ficha.ts";
 
 /*
@@ -73,7 +74,6 @@ function quebra(nome: string, foto: string): string[] {
 }
 /* volta de letrinhas do selo: repete o nome até encher o círculo */
 const giroLargo = 333, giros = (i: Item) => Math.max(2, Math.round(30 / ((i.diva?.artista ?? catPorId.get(i.cat)!.arco).length + 3)));
-const precisaEscolher = (i: Item) => !!i.variantes || !!i.opcoes?.length;
 const semLitrao = (n: string) => n.replace(/^(3 )?(Litrão|litrões) (?!Original$)/, "").replace(/^3 litrões /, "");
 
 function quadro(q: Quadro): string {
@@ -85,15 +85,17 @@ function quadro(q: Quadro): string {
   const embaixo = varios
     ? `<ul class="st-lista">${q.itens.map((x) => `<li><button type="button" data-ficha="${x.id}"><span>${semLitrao(x.nome)}</span>${precoDe(x)}</button></li>`).join("")}</ul>`
     : `${real ? nome : ""}<div class="st-lado">${marcas ? `<p class="st-marcas">${marcas}</p>` : ""}${i.diva ? `<p class="st-gancho">${i.diva.gancho}</p>` : ""}${i.desc || !texto ? "" : `<p class="st-desc">${texto}</p>`}</div>${valor}${i.desc ? `<p class="st-desc">${texto}</p>` : ""}`;
-  return `<div class="st-quadro${q.itens.length > 3 ? " st-quadro--longa" : ""}${real ? " st-quadro--real" : ""}" data-foto="${q.foto}" data-linhas="${linhas.length}"><div class="st-foto"><img src="${src}" width="1080" height="1920" alt="${q.itens.map((x) => x.nome).join(", ")}" draggable="false"></div>
+  return `<div class="st-quadro${q.itens.length > 3 ? " st-quadro--longa" : ""}${real ? " st-quadro--real" : ""}" data-foto="${q.foto}" data-linhas="${linhas.length}"><div class="st-foto"><img src="${src}" width="1080" height="1920" decoding="sync" alt="${q.itens.map((x) => x.nome).join(", ")}" draggable="false"></div>
 ${real ? "" : nome}
-<div class="st-foto st-frente" aria-hidden="true"><img src="${src}" width="1080" height="1920" alt="" draggable="false" style="-webkit-mask-image:url(/stories/m/${q.foto}.webp);mask-image:url(/stories/m/${q.foto}.webp)"></div>
+<div class="st-foto st-frente" aria-hidden="true"><img src="${src}" width="1080" height="1920" decoding="sync" alt="" draggable="false" style="-webkit-mask-image:url(/stories/m/${q.foto}.webp);mask-image:url(/stories/m/${q.foto}.webp)"></div>
 <div class="st-baixo${varios ? "" : ` st-baixo--${m}`}">${embaixo}</div></div>`;
 }
 const linha2 = (q: Quadro) => { const i = q.itens[0]!; return i.diva ? `<span class="st-som" aria-hidden="true"><i></i><i></i><i></i></span>${i.diva.artista} • ${i.nome}` : casa.bairro.split(",")[0]!; };
+const querer = (i: Item) => (precisaEscolher(i) ? "Escolher" : quantosDe(i.id) ? "Mais um" : "Quero esse");
+const acao = (atributo: string, desenho: string, nome: string, rotulo: string, classe = "") => `<button class="st-acao ${classe}" type="button" ${atributo} aria-label="${rotulo}">${desenho}<span>${nome}</span></button>`;
 function pe(q: Quadro): string {
   const i = q.itens[0]!, um = q.itens.length === 1;
-  return `${um ? `<button class="botao st-quero" type="button" data-quero="${i.id}">${precisaEscolher(i) ? "Escolher" : "Quero esse"}</button>` : `<button class="botao st-quero" type="button" data-lista>Ver no cardápio</button>`}${um && i.ra ? `<button class="st-redondo" type="button" data-ra="${i.ra}" aria-label="Ver na mesa">${icone.cubo}</button>` : ""}<button class="st-redondo" type="button" data-manda="${i.id}" aria-label="Mandar para alguém">${icone.manda}</button>`;
+  return `${um ? `<button class="botao st-quero" type="button" data-quero="${i.id}">${querer(i)}</button>${acao(`data-fav="${i.id}" aria-pressed="${guardado(i.id)}"`, icone.coracao, "Guardar", `Guardar nos favoritos: ${i.nome}`, "st-fav")}` : `<button class="botao st-quero" type="button" data-lista>Ver no cardápio</button>`}${um && i.ra ? acao(`data-ra="${i.id}"`, icone.cubo, "Na mesa", "Ver na mesa, em realidade aumentada") : ""}${acao(`data-manda="${i.id}"`, icone.manda, "Mandar", "Mandar para alguém")}`;
 }
 const face = (c: Categoria, n = 0): HTMLElement => {
   const f = document.createElement("section"), l = quadros.get(c.id)!;
@@ -103,38 +105,57 @@ const face = (c: Categoria, n = 0): HTMLElement => {
 <div class="st-quem"><img src="/selos/p/${c.id}.webp" width="132" height="132" alt=""><p><b>${casa.instagram}</b> ${c.curto}<small></small></p>
 <button type="button" data-pausa aria-label="Pausar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="st-ico-pausa" d="M7 4.5h3.4v15H7zM13.6 4.5H17v15h-3.4z"/><path class="st-ico-toca" d="M7.5 4v16L20 12z"/></svg></button>
 <button type="button" data-fecha aria-label="Fechar">${icone.fecha}</button></div></header></div><footer class="st-pe"></footer>`;
-  desenha(f, n);
+  void desenha(f, n);
   return f;
 };
-function desenha(f: HTMLElement, n: number): void {
-  const l = quadros.get(f.dataset["cat"] as Categoria["id"])!, q = l[n]!, tela = $(".st-tela", f)!;
+/** Troca o quadro. O de antes fica na tela até a foto nova estar pronta: a troca é um corte seco, sem piscar preto. */
+function desenha(f: HTMLElement, n: number): Promise<void> {
+  const l = quadros.get(f.dataset["cat"] as Categoria["id"])!, q = l[n]!, tela = $(".st-tela", f)!, velho = !!tela.firstElementChild;
   f.dataset["n"] = String(n);
-  tela.innerHTML = quadro(q);
-  ajusta(tela.firstElementChild as HTMLElement);
+  const molde = document.createElement("template");
+  molde.innerHTML = quadro(q);
+  const novo = molde.content.firstElementChild as HTMLElement;
+  const entra = () => { if (f.dataset["n"] !== String(n)) return; tela.replaceChildren(novo); ajusta(novo); };
+  let pronto = Promise.resolve();
+  if (velho) pronto = Promise.race([carrega(q.foto), new Promise<void>((ok) => setTimeout(ok, 2500))]).then(entra); else entra();
   $(".st-quem small", f)!.innerHTML = linha2(q);
   $(".st-pe", f)!.innerHTML = pe(q);
   $$(".st-barras i", f).forEach((b, k) => { b.className = k < n ? "cheia" : ""; });
+  return pronto;
 }
 
 /* ——— tocando ——— */
 let c = 0, n = 0, atual: HTMLElement, barra: Animation | undefined, parado = new Set<string>(), vez = 0;
 const lista = () => quadros.get(categorias[c]!.id)!;
-const carrega = (foto: string) => { const i = new Image(); i.src = `/stories/${foto}.webp`; new Image().src = `/stories/m/${foto}.webp`; return i.decode().catch(() => {}); };
+/* as fotos já pedidas ficam guardadas aqui: o navegador não joga fora a que vem a seguir */
+const fotos = new Map<string, { imgs: HTMLImageElement[]; pronta: Promise<void> }>();
+function carrega(foto: string): Promise<void> {
+  const ja = fotos.get(foto);
+  if (ja) return ja.pronta;
+  const imgs = [`/stories/${foto}.webp`, `/stories/m/${foto}.webp`].map((u) => { const i = new Image(); i.src = u; return i; });
+  const pronta = Promise.all(imgs.map((i) => i.decode().catch(() => {}))).then(() => {});
+  fotos.set(foto, { imgs, pronta });
+  if (fotos.size > 12) fotos.delete(fotos.keys().next().value!);
+  return pronta;
+}
 /** Deixa prontos os dois próximos e o começo do destaque seguinte. */
 function adianta(): void { const l = lista(); [l[n + 1], l[n + 2], quadros.get(categorias[c + 1]?.id ?? "lanches")![0]].forEach((q) => { if (q) void carrega(q.foto); }); }
 
 function para(porque: string): void { parado.add(porque); barra?.pause(); d.classList.add("parado"); }
 function segue(porque: string): void { parado.delete(porque); if (!parado.size) { barra?.play(); d.classList.remove("parado"); } }
 
-async function toca(): Promise<void> {
+async function toca(pronto: Promise<void> = Promise.resolve()): Promise<void> {
   const eu = ++vez, q = lista()[n]!, i = q.itens[0]!;
   barra?.cancel();
   viu(categorias[c]!.id);
   aviso.textContent = `${q.itens.map((x) => `${x.nome}, R$ ${precoCurto(x.variantes ? Math.min(...x.variantes.map((v) => v.preco)) : x.preco ?? 0)}`).join("; ")}. ${n + 1} de ${lista().length} em ${categorias[c]!.nome}.`;
   const b = $$(".st-barras i", atual)[n]!;
   b.className = "agora";
-  const foto = $<HTMLImageElement>(".st-foto img", atual)!;
-  if (!foto.complete) { d.classList.add("esperando"); await foto.decode().catch(() => {}); d.classList.remove("esperando"); }
+  const espera = setTimeout(() => d.classList.add("esperando"), 160);
+  await pronto;
+  await $<HTMLImageElement>(".st-foto img", atual)?.decode().catch(() => {});
+  clearTimeout(espera);
+  if (eu === vez) d.classList.remove("esperando");
   if (eu !== vez || !d.open) return;
   adianta();
   if (calmo) { (b.firstElementChild as HTMLElement).style.transform = "none"; return; } // sem animação: só avança no toque
@@ -144,8 +165,8 @@ async function toca(): Promise<void> {
 }
 function anda(p: 1 | -1): void {
   const m = n + p;
-  if (m >= 0 && m < lista().length) { n = m; desenha(atual, n); void toca(); return; }
-  if (c + p < 0) { desenha(atual, 0); void toca(); return; }
+  if (m >= 0 && m < lista().length) { n = m; void toca(desenha(atual, n)); return; }
+  if (c + p < 0) { void toca(desenha(atual, 0)); return; }
   if (c + p >= categorias.length) return fecha();
   vira(p);
 }
@@ -229,6 +250,10 @@ palco.addEventListener("pointercancel", larga);
 /* ——— botões ——— */
 function detalhe(id: string): void { para("ficha"); abreFicha(id); }
 $("#ficha")!.addEventListener("fechou", () => { if (d.open) segue("ficha"); });
+/* a comanda abre por cima dos stories: eles esperam */
+$("#comanda")!.addEventListener("abriu", () => { if (d.open) para("comanda"); });
+$("#comanda")!.addEventListener("fechou", () => { if (d.open) segue("comanda"); });
+document.addEventListener("comanda", () => { const b = d.open && $("[data-quero]", atual), q = d.open && lista()[n]; if (b && q) b.textContent = querer(q.itens[0]!); });
 /** O hambúrguer do logo sobe que nem as reações. */
 function festa(b: HTMLElement): void {
   if (calmo) return;
@@ -252,9 +277,8 @@ d.addEventListener("click", (e) => {
   if (x["quero"]) {
     const i = lista()[n]!.itens[0]!;
     if (precisaEscolher(i)) return detalhe(i.id);
-    poe({ id: i.id, q: 1 });
-    b.textContent = "Tá na comanda!";
-    b.classList.add("foi");
+    poe({ id: i.id, q: 1 }); // o bilhete que sobe mostra o que entrou e o total
+    b.textContent = querer(i);
     festa(b);
   }
   if ("lista" in x) { const id = categorias[c]!.id; fechaTudo(() => vai(id)); }
@@ -300,7 +324,30 @@ export async function abreStory(id: string, disco?: HTMLElement): Promise<void> 
   atual = face(categorias[c]!);
   palco.append(atual);
   arredores();
+  ensina();
   void toca();
+}
+
+/* ——— na primeira vez, os gestos aparecem escritos em cima da foto ——— */
+const GESTOS = "mamadi-gestos";
+function ensina(): void {
+  let ja = calmo;
+  try { ja ||= !!localStorage.getItem(GESTOS); localStorage.setItem(GESTOS, "1"); } catch { ja = true; }
+  if (ja) return;
+  const verbo = matchMedia("(pointer: fine)").matches ? "Clica" : "Toca", m = document.createElement("div");
+  m.className = "st-gestos";
+  m.innerHTML = `<p>${verbo} aqui<br>pra voltar</p><p>${verbo} aqui<br>pra passar</p>`;
+  palco.append(m);
+  para("gestos");
+  const some = () => {
+    clearTimeout(t);
+    palco.removeEventListener("pointerdown", some, true);
+    segue("gestos");
+    void m.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: "forwards" }).finished.finally(() => m.remove());
+  };
+  const t = setTimeout(some, 2600);
+  palco.addEventListener("pointerdown", some, true);
+  d.addEventListener("fechou", () => { clearTimeout(t); m.remove(); }, { once: true });
 }
 d.addEventListener("fechou", () => {
   vez++; barra?.cancel(); g = undefined;

@@ -46,7 +46,7 @@ export const defsLogo = `<svg class="defs" width="0" height="0" aria-hidden="tru
 <g id="p-sobD"><path d="${T.sobD}" fill="#7f3d0a"/></g>
 </defs></svg>`;
 
-const estrelas = [[149, 291], [118, 444], [149, 607], [874, 301], [905, 454], [874, 607]]
+export const estrelas = [[149, 291], [118, 444], [149, 607], [874, 301], [905, 454], [874, 607]]
   .map(([x, y]) => `<path class="l-estrela" transform="translate(${x} ${y})" d="${T.estrela}"/>`).join("");
 
 /** Só a cabeça da Mamadi (sem disco), com olhos, sobrancelhas e bocas separados. */
@@ -67,15 +67,18 @@ export const cabeca = `<g class="m-cabeca">
 <g class="m-chapeu"><use href="#p-chapeu"/></g>
 </g>`;
 
-const disco = `<circle cx="510" cy="451" r="361" fill="url(#gDisco)"/><image href="/casa/disco.webp" x="148" y="89" width="724" height="724"/>`;
+export const disco = `<circle cx="510" cy="451" r="361" fill="url(#gDisco)"/><image href="/casa/disco.webp" x="148" y="89" width="724" height="724"/>`;
 
 /** Hambúrguer do logo em quatro peças: vira o botão de menu. */
 export const hamburguer = `<path class="h-pao" d="${T.pao}"/><path class="h-queijo" d="${T.queijo}"/><path class="h-carne" d="${T.carne}"/><path class="h-base" d="${T.base}"/>`;
 
-/** O logo completo, igual ao original, pronto para animar. */
+export const arcos = `<path class="l-arco l-arco-e" pathLength="1" d="${arco(516, 452, 499, 135.6, 214.6)}"/><path class="l-arco l-arco-d" pathLength="1" d="${arco(506, 452, 499, -35, 40)}"/>`;
+export const anel = `<circle class="l-anel" pathLength="1" cx="511.3" cy="451" r="430.5" stroke="#f19a49" stroke-width="17.5" transform="rotate(90 511.3 451)"/>`;
+
+/** O logo completo, igual ao original. A abertura usa as mesmas peças, uma por camada (paginas/abertura.ts). */
 export function logo(classe = "", rotulo = "Mamadi Food") {
   return `<svg class="logo ${classe}" viewBox="0 0 1020 1080" ${rotulo ? `role="img" aria-label="${rotulo}"` : 'aria-hidden="true" focusable="false"'}>
-<g fill="none" stroke="#f2964a"><path class="l-arco l-arco-e" pathLength="1" stroke-width="8" d="${arco(516, 452, 499, 135.6, 214.6)}"/><path class="l-arco l-arco-d" pathLength="1" stroke-width="8" d="${arco(506, 452, 499, -35, 40)}"/><g clip-path="url(#cAlto)"><circle class="l-anel" pathLength="1" cx="511.3" cy="451" r="430.5" stroke="#f19a49" stroke-width="17.5" transform="rotate(90 511.3 451)"/></g></g>
+<g fill="none" stroke="#f2964a" stroke-width="8">${arcos}<g clip-path="url(#cAlto)">${anel}</g></g>
 <g class="l-estrelas" fill="#f3f3f3">${estrelas}</g>
 <g clip-path="url(#cAlto)"><g class="l-disco">${disco}</g></g>
 <g class="l-arco-txt" fill="none" stroke="#f4f4f4" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round">${T.burger.map((d) => `<path d="${d}"/>`).join("")}</g>
@@ -122,7 +125,7 @@ export function anelGiro(palavras: string[]) {
  */
 export function selo(o: { foto?: string; nome?: string; giro?: string[]; classe?: string; alt?: string; largura?: number; altura?: number; preguica?: boolean }) {
   return `<div class="selo ${o.classe ?? ""}">
-<svg class="selo-base" viewBox="0 0 1020 1080" aria-hidden="true" focusable="false"><g fill="none" stroke="#f2964a" stroke-width="8"><path class="l-arco l-arco-e" pathLength="1" d="${arco(516, 452, 499, 135.6, 214.6)}"/><path class="l-arco l-arco-d" pathLength="1" d="${arco(506, 452, 499, -35, 40)}"/></g><circle class="l-anel" cx="511.3" cy="451" r="430.5" fill="#0b0604" stroke="#f19a49" stroke-width="17.5"/><g class="l-disco">${disco}</g></svg>
+<svg class="selo-base" viewBox="0 0 1020 1080" aria-hidden="true" focusable="false"><g fill="none" stroke="#f2964a" stroke-width="8">${arcos}</g><circle class="l-anel" cx="511.3" cy="451" r="430.5" fill="#0b0604" stroke="#f19a49" stroke-width="17.5"/><g class="l-disco">${disco}</g></svg>
 ${o.giro ? anelGiro(o.giro) : ""}
 ${o.foto ? `<img class="selo-foto" src="${o.foto}" alt="${o.alt ?? ""}"${o.largura ? ` width="${o.largura}" height="${o.altura}"` : ""}${o.preguica === false ? "" : ' loading="lazy"'} decoding="async">` : ""}
 ${o.nome ? faixa(o.nome, "selo-faixa") : ""}

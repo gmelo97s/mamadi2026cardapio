@@ -32,10 +32,11 @@
   --barra: calc(env(safe-area-inset-bottom, 0px) + 98px); /* o que a barra de baixo e o botão da Mamadi ocupam; no computador ela fica no canto */
   color-scheme: dark;
 }
-@media (min-width: 900px) { :root { --barra: 0px; } }
+.tem-comanda { --barra: calc(env(safe-area-inset-bottom, 0px) + 142px); } /* com a tira da comanda saindo de trás da barra */
+@media (min-width: 900px) { :root, .tem-comanda { --barra: 0px; } }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { background: var(--preto); overflow-x: hidden; overflow-x: clip; -webkit-text-size-adjust: 100%; scrollbar-color: #5a3a22 var(--preto); }
+html { background: var(--preto); scrollbar-gutter: stable; overflow-x: hidden; overflow-x: clip; -webkit-text-size-adjust: 100%; scrollbar-color: #5a3a22 var(--preto); }
 body { margin: 0; background: var(--preto); color: var(--creme); font: 500 1.0625rem/1.45 Asap, "Trebuchet MS", sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: clip; }
 h1, h2, h3, h4, p, ul, ol, figure, dl, dd { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
@@ -126,10 +127,24 @@ a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transpar
 .topo-marca .logo { width: 46px; }
 .topo-marca .etiqueta { letter-spacing: 0.34em; font-size: 0.8125rem; transition: opacity 0.3s, translate 0.5s var(--sai); }
 .desceu .topo-marca .etiqueta { opacity: 0; translate: -10px 0; }
+.topo-lado { display: flex; align-items: center; gap: 6px; }
 .menu-botao { position: relative; width: 54px; height: 54px; display: grid; place-items: center; margin-right: -6px; border-radius: 50%; background: rgb(11 6 4 / 0.72); }
 .menu-botao svg { width: 32px; height: 32px; fill: var(--laranja); overflow: visible; }
 .menu-botao path { transition: transform 0.45s var(--quica); transform-box: fill-box; }
 @media (hover: hover) { .menu-botao:hover .h-pao { transform: translateY(-14px) rotate(-6deg); } .menu-botao:hover .h-base { transform: translateY(10px); } }
+
+/* ——— corações: guardar um item e ver os guardados ——— */
+.fav { flex: none; display: grid; place-items: center; width: 48px; height: 48px; color: var(--creme); }
+.fav svg { width: 25px; height: 25px; filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.65)); }
+.fav[aria-pressed="true"] { color: var(--marcador); }
+.fav[aria-pressed="true"] svg { fill: currentColor; }
+.fav-voa { position: fixed; z-index: 200; width: 30px; color: var(--marcador); pointer-events: none; }
+.fav-voa svg { fill: currentColor; }
+.ver-fav { position: relative; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; background: rgb(11 6 4 / 0.72); }
+.ver-fav svg { width: 27px; height: 27px; }
+.ver-fav.tem svg { width: 35px; height: 35px; fill: var(--faixa); stroke: none; }
+.ver-fav b { position: absolute; inset: 0 0 2px; display: grid; place-items: center; font: 800 0.875rem/1 Asap, sans-serif; color: #fff; }
+.ver-fav b:empty { display: none; }
 
 /* ——— entradas: o título bate na página e a pincelada corre por baixo ——— */
 .js .cartaz:not(.ja) .l { opacity: 0; transform: translate3d(0, 0.34em, 0) rotate(2.5deg) scale(1.14); transform-origin: 0 100%; }
@@ -140,22 +155,28 @@ a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transpar
 .js .cartaz.visto .risco { clip-path: inset(-20% -4% -20% 0); transition: clip-path 0.7s cubic-bezier(0.6, 0, 0.2, 1) 0.34s; }
 
 /* ——— trocas de tela ——— */
-@view-transition { navigation: auto; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.34s; animation-timing-function: var(--sai); mix-blend-mode: normal; }
-::view-transition-new(root) { animation-name: chega; }
-::view-transition-old(root) { animation-name: apaga; }
+/* a troca animada entre páginas é ligada no <head> (cabeca.ts): se chegasse com este arquivo, o navegador desistia dela em links com # */
+/* de uma página para a outra: a de antes apaga primeiro, a nova acende depois, sem as duas se misturarem */
+::view-transition-group(root) { animation-duration: 0.4s; }
+::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }
+::view-transition-old(root) { animation: apaga 0.13s linear both; }
+::view-transition-new(root) { animation: chega 0.27s 0.12s linear both; }
 @keyframes chega { from { opacity: 0; } }
 @keyframes apaga { to { opacity: 0; } }
-html[data-vai="desce"]::view-transition-new(root) { animation: vem-baixo 0.46s var(--sai); }
-html[data-vai="desce"]::view-transition-old(root) { animation: vai-cima 0.46s var(--sai) forwards; }
-html[data-vai="sobe"]::view-transition-new(root) { animation: vem-cima 0.46s var(--sai); }
-html[data-vai="sobe"]::view-transition-old(root) { animation: vai-baixo 0.46s var(--sai) forwards; }
+/* pulo comprido dentro do cardápio: só a página anda; barra, abas e topo ficam no lugar */
+html[data-vai]::view-transition-new(root), html[data-vai]::view-transition-old(root) { animation: vem-baixo 0.46s var(--sai) both; }
+html[data-vai="desce"]::view-transition-old(root) { animation-name: vai-cima; }
+html[data-vai="sobe"]::view-transition-new(root) { animation-name: vem-cima; }
+html[data-vai="sobe"]::view-transition-old(root) { animation-name: vai-baixo; }
 @keyframes vem-baixo { from { transform: translateY(100vh); } }
 @keyframes vai-cima { to { transform: translateY(-40vh); filter: brightness(0.3); } }
 @keyframes vem-cima { from { transform: translateY(-100vh); } }
 @keyframes vai-baixo { to { transform: translateY(40vh); filter: brightness(0.3); } }
-::view-transition-group(foto) { animation-duration: 0.44s; animation-timing-function: var(--sai); z-index: 5; }
-::view-transition-old(foto), ::view-transition-new(foto) { height: 100%; width: 100%; object-fit: cover; overflow: clip; }
+html[data-vai] .doca { view-transition-name: doca; }
+html[data-vai] .abas { view-transition-name: abas; }
+::view-transition-group(doca), ::view-transition-group(abas) { z-index: 5; animation: none; }
+::view-transition-old(doca), ::view-transition-old(abas) { display: none; }
+::view-transition-new(doca), ::view-transition-new(abas) { animation: none; }
 
 /* endereço que não existe */
 .erro { min-height: 100svh; display: grid; align-content: center; justify-items: start; gap: 34px; padding: 40px var(--lado); max-width: 720px; margin: 0 auto; }
@@ -169,7 +190,7 @@ html[data-vai="sobe"]::view-transition-old(root) { animation: vai-baixo 0.46s va
   .hero, .pregao-tela, .painel, .monta, .divas, .diva, .ra, .voz, .nota, .fim, .porta, .poster a, .dv a, .tipos-foto, .virada-tela, .ficha-foto, .mesa-qr { overflow: hidden; }
 }
 
-html:not(.js) .barra { display: none; }
+html:not(.js) .doca { display: none; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   .js .cartaz:not(.ja) .l { opacity: 1; transform: none; }

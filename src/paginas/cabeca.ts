@@ -45,10 +45,15 @@ const dadosGoogle = (p: "inicio" | "cardapio") => {
   };
 };
 
-/* Roda antes de desenhar a página: leva links do cardápio antigo ao lugar certo e decide se mostra a abertura. */
+/*
+ * Roda antes de desenhar a página: leva links do cardápio antigo ao lugar certo e liga a abertura.
+ * O logo se forma toda vez que alguém abre ou recarrega o link. Não repete quando a pessoa só anda de uma página do site
+ * para a outra, volta, ou chega pelo código da mesa (?mesa=), que precisa abrir o item na hora.
+ */
 const antes = (p: Pagina) => `(function(d,l){d.classList.add("js");var h=l.hash;
 if(h.indexOf("#/")===0){var a=h.slice(2).split("/"),x=a[1]||(/^(busca|beber|comer)$/.test(a[0])?a[0]:"");if(a[0]!=="sinuca"&&a[0]!=="")return l.replace("/cardapio"+(x?"#"+x:""));history.replaceState(null,"","/")}
-${p === "inicio" ? `try{if(!l.hash&&!sessionStorage.abriu&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("abrindo");setTimeout(function(){d.classList.remove("abrindo")},6500)}}catch(e){}` : ""}})(document.documentElement,location)`;
+${p === "erro" ? "" : `try{var n=performance.getEntriesByType("navigation")[0],t=n?n.type:"navigate",r=document.referrer;
+if(t!=="back_forward"&&(t==="reload"||r.indexOf(l.origin+"/")!==0)&&!/[?&]mesa=/.test(l.search)&&!sessionStorage.semabertura){d.classList.add("abrindo");setTimeout(function(){d.classList.remove("abrindo")},7000)}}catch(e){}`}})(document.documentElement,location)`;
 
 /* O que o Google e o WhatsApp leem. */
 const publica = (p: "inicio" | "cardapio") => {
@@ -73,6 +78,7 @@ ${p === "erro" ? '<meta name="robots" content="noindex">' : publica(p)}
 <link rel="preload" as="font" type="font/woff2" href="/fontes/asap-texto.woff2" crossorigin>
 ${c.imagem}
 <script>${antes(p)}</script>
+<style>@view-transition{navigation:auto}</style>
 <link rel="stylesheet" href="/src/estilo/${c.css}.css">
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":["/cardapio*","/"]},"eagerness":"moderate"}]}</script>`;
 };

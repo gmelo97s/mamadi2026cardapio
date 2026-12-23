@@ -2,7 +2,9 @@ import { links } from "../dados/casa.ts";
 import { categorias, itensDa } from "../dados/cardapio.ts";
 import type { CatId, Categoria, Item, Marca } from "../dados/tipos.ts";
 import { defsLogo, rosto, selo } from "../marca/logo.ts";
-import { barra, busca, cartaz, comanda, doisTons, icone, linhasNome, menu, precoDe, rodape, topo } from "./pecas.ts";
+import { seta } from "../marca/pincel.ts";
+import { abertura } from "./abertura.ts";
+import { barra, busca, cartaz, comanda, doisTons, fav, favoritos, icone, linhasNome, menu, precoDe, rodape, topo, verFavoritos } from "./pecas.ts";
 
 /* Itens que ganham foto grande em cada parte do cardápio. Os outros saem em linha, com foto menor. */
 const cartazes = new Set(["burger-original", "burger-classico", "churrasco-da-mamadi", "baiao-de-dois", "batata-mamadi", "batata-louca", "tabua-mista", "caipirinha-viva-o-nordeste", "copao-vodka", "copao-gin"]);
@@ -29,15 +31,15 @@ const alt = (i: Item) => (i.desc ? `${i.nome}: ${i.desc}` : i.nome).replace(/"/g
 /* Na foto com a Mamadi o rosto fica em cima: o nome vai para baixo. */
 const poster = (i: Item) => `<li class="poster${i.id === "caipirinha-viva-o-nordeste" ? " poster--baixo" : ""}" id="i-${i.id}"><a href="#${i.id}" data-item="${i.id}">
 <img src="/fotos/${i.foto}.webp" width="832" height="1040" loading="lazy" decoding="async" alt="${alt(i)}">
-<div class="poster-txt">${cartaz("h3", i.id === "caipirinha-viva-o-nordeste" ? ["Caipirinha", "<em>viva o Nordeste</em>"] : linhasNome(i.nome), { risco: false })}<p class="poster-pe">${precoDe(i)}${etiquetas(i)}</p></div></a></li>`;
+<div class="poster-txt">${cartaz("h3", i.id === "caipirinha-viva-o-nordeste" ? ["Caipirinha", "<em>viva o Nordeste</em>"] : linhasNome(i.nome), { risco: false })}<p class="poster-pe">${precoDe(i)}${etiquetas(i)}</p></div></a>${fav(i, false, "fav--foto")}</li>`;
 
 const linha = (i: Item) => `<li class="linha" id="i-${i.id}"><a href="#${i.id}" data-item="${i.id}">
 <div class="linha-txt"><h3>${i.nome}</h3>${i.desc ? `<p>${i.desc}</p>` : i.un ? `<p>${i.un}</p>` : ""}<div class="linha-pe">${precoDe(i)}${etiquetas(i)}</div></div>
-<img src="/fotos/p/${i.foto}.webp" width="264" height="330" loading="lazy" decoding="async" alt=""></a></li>`;
+<img src="/fotos/p/${i.foto}.webp" width="264" height="330" loading="lazy" decoding="async" alt=""></a>${fav(i, false, "fav--foto")}</li>`;
 
-const diva = (i: Item) => { const [a, b] = doisTons(i.nome); return `<li class="dv" id="i-${i.id}"><a href="#${i.id}" data-item="${i.id}"><img src="/fotos/${i.foto}.webp" width="704" height="880" loading="lazy" decoding="async" alt="${alt(i)}"><div class="dv-txt"><h3>${a}${b ? ` <em>${b}</em>` : ""}</h3><p>${i.diva!.artista}</p></div></a></li>`; };
+const diva = (i: Item) => { const [a, b] = doisTons(i.nome); return `<li class="dv" id="i-${i.id}"><a href="#${i.id}" data-item="${i.id}"><img src="/fotos/${i.foto}.webp" width="704" height="880" loading="lazy" decoding="async" alt="${alt(i)}"><div class="dv-txt"><h3>${a}${b ? ` <em>${b}</em>` : ""}</h3><p>${i.diva!.artista}</p></div></a>${fav(i, false, "fav--foto")}</li>`; };
 
-const nomeLista = (i: Item) => `<li class="tipo" id="i-${i.id}"><a href="#${i.id}" data-item="${i.id}" data-foto="${i.foto}"><h3>${i.nome.replace(/^Litrão (?!Original$)/, "")}</h3><span class="tipo-pe">${i.un ? `<i>${i.un}</i>` : ""}${etiquetas(i)}</span>${precoDe(i)}</a></li>`;
+const nomeLista = (i: Item) => `<li class="tipo" id="i-${i.id}"><a href="#${i.id}" data-item="${i.id}" data-foto="${i.foto}"><h3>${i.nome.replace(/^Litrão (?!Original$)/, "")}</h3><span class="tipo-pe">${i.un ? `<i>${i.un}</i>` : ""}${etiquetas(i)}</span>${precoDe(i)}</a>${fav(i)}</li>`;
 
 function corpo(c: Categoria): string {
   const l = itensDa(c.id);
@@ -45,7 +47,7 @@ function corpo(c: Categoria): string {
   if (c.lista) return `<div class="tipos"><div class="tipos-foto" aria-hidden="true"><img src="/fotos/${l[0]!.foto}.webp" width="704" height="880" loading="lazy" decoding="async" alt=""></div><ul>${l.map(nomeLista).join("")}</ul></div>`;
   const extras = l.filter((i) => /^(extra-|maionese)/.test(i.id));
   const resto = l.filter((i) => !extras.includes(i));
-  return `<ul class="itens">${resto.map((i) => (cartazes.has(i.id) ? poster(i) : linha(i))).join("")}</ul>${extras.length ? `<div class="extras"><p class="etiqueta">Bota mais</p><ul>${extras.map((i) => `<li id="i-${i.id}"><a href="#${i.id}" data-item="${i.id}"><span>${i.nome}</span>${precoDe(i)}</a></li>`).join("")}</ul></div>` : ""}`;
+  return `<ul class="itens">${resto.map((i) => (cartazes.has(i.id) ? poster(i) : linha(i))).join("")}</ul>${extras.length ? `<div class="extras"><p class="etiqueta">Bota mais</p><ul>${extras.map((i) => `<li id="i-${i.id}"><a href="#${i.id}" data-item="${i.id}"><span>${i.nome}</span>${precoDe(i)}</a>${fav(i)}</li>`).join("")}</ul></div>` : ""}`;
 }
 
 const categoria = (c: Categoria) => `<section class="cat${c.lista ? " cat--lista" : ""}" id="${c.id}" data-cat="${c.id}" data-grupo="${c.grupo}" aria-labelledby="t-${c.id}">
@@ -55,12 +57,12 @@ const categoria = (c: Categoria) => `<section class="cat${c.lista ? " cat--lista
 </section>`;
 
 /* Destaques: cada parte do cardápio abre em stories. */
-const destaques = `<nav class="destaques" aria-label="Fotos de cada parte do cardápio"><ul class="dq-rola" id="destaques">
+const destaques = `<nav class="destaques" aria-label="Fotos de cada parte do cardápio"><p class="dq-dica" aria-hidden="true">Toca na bolinha e vê as fotos ${seta("dq-seta")}</p><ul class="dq-rola" id="destaques">
 ${categorias.map((c) => `<li><button class="dq" type="button" data-story="${c.id}" aria-label="Ver as fotos: ${c.nome}"><span class="dq-anel"><span class="dq-disco"><img src="/selos/p/${c.id}.webp" width="132" height="132" alt=""></span></span><b>${c.curto}</b></button></li>`).join("")}
 </ul></nav>`;
 
 /* Abas: acompanham a rolagem e levam a cada parte. */
-const abas = `<nav class="abas" id="abas" aria-label="Partes do cardápio"><div class="abas-rola" id="abas-rola">${categorias.map((c) => `<a href="#${c.id}" data-vai="${c.id}">${c.curto}</a>`).join("")}</div></nav>`;
+const abas = `<nav class="abas" id="abas" aria-label="Partes do cardápio"><div class="abas-rola" id="abas-rola">${categorias.map((c) => `<a href="#${c.id}" data-vai="${c.id}">${c.curto}</a>`).join("")}</div>${verFavoritos("ver-fav--abas")}</nav>`;
 
 const passo = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>`;
 const stories = `<dialog class="stories" id="stories" aria-label="Fotos do cardápio"><p class="so-leitor" id="st-aviso" aria-live="polite"></p>
@@ -69,14 +71,15 @@ const stories = `<dialog class="stories" id="stories" aria-label="Fotos do card�
 <button class="st-seta" type="button" data-passo="1" aria-label="Passar um">${passo}</button><button class="st-viz" type="button" data-vira="1" hidden></button></dialog>`;
 
 const ficha = `<dialog class="folha folha--item" id="ficha" aria-labelledby="f-nome">
-<button class="fecha" type="button" data-fecha aria-label="Fechar">${icone.fecha}</button>
+<div class="ficha-topo"><button class="fav" type="button" id="f-fav" data-fav="" aria-pressed="false">${icone.coracao}</button><button class="ficha-manda" type="button" id="f-manda" aria-label="Mandar para alguém">${icone.manda}</button><button class="fecha" type="button" data-fecha aria-label="Fechar">${icone.fecha}</button></div>
 <div class="ficha" id="ficha-corpo"></div>
+<div class="ficha-barra"><button class="ficha-ja" type="button" id="f-ja" data-abre="comanda" hidden></button><div class="ficha-q"><button type="button" data-q="-1" aria-label="Menos um">${icone.menos}</button><b id="f-q" aria-live="polite">1</b><button type="button" data-q="1" aria-label="Mais um">${icone.mais}</button></div><button class="botao ficha-poe" type="button" id="f-poe"></button></div>
 </dialog>`;
 
 const comer = categorias.filter((c) => c.grupo === "comer"), beber = categorias.filter((c) => c.grupo === "beber");
 
 export const paginaCardapio = () => `<a class="pular" href="#lanches">Ir para os itens</a>
-${defsLogo}${topo(false)}
+${defsLogo}${abertura}${topo(false)}
 <main id="conteudo" class="cardapio">
 <section class="porta" id="comer"><h1 class="so-leitor">Cardápio do Mamadi Food: comidas e bebidas com preços</h1>
 ${cartaz("p", ["Vai comer", "><em>o quê?</em>"], { risco: 0, classe: "porta-tit" })}
@@ -88,6 +91,6 @@ ${abas}
 ${comer.map(categoria).join("\n")}
 <section class="virada" id="beber" aria-hidden="true"><div class="virada-tela">${cartaz("p", ["Agora", "><em>bebe.</em>"], { risco: 1 })}</div></section>
 ${beber.map(categoria).join("\n")}
-<section class="saideira">${cartaz("p", ["Comeu?", "Bebeu?", "><em>Fala a verdade.</em>"], { risco: 2 })}<a class="botao" href="/#nota">Avaliar</a><a class="botao botao--vazado" href="${links.ifood}" target="_blank" rel="noopener">${icone.moto}Pedir no iFood</a></section>
+<section class="saideira">${cartaz("p", ["Comeu?", "Bebeu?", "><em>Fala a verdade.</em>"], { risco: 2 })}<p class="saideira-voz">Volta logo, meus Mamores.</p><a class="botao" href="/#nota">Avaliar</a><a class="botao botao--vazado" href="${links.ifood}" target="_blank" rel="noopener">${icone.moto}Pedir no iFood</a></section>
 </main>
-${rodape()}${barra("cardapio")}${menu()}${busca()}${comanda()}${stories}${ficha}`;
+${rodape()}${barra("cardapio")}${menu()}${busca()}${comanda()}${favoritos()}${stories}${ficha}`;

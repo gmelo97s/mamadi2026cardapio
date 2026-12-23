@@ -1,9 +1,11 @@
 import { avisoCozinha } from "../dados/casa.ts";
 import { itemPorId, itens } from "../dados/cardapio.ts";
+import { abertura } from "./abertura.ts";
 import { $, $$, abre, busca, calmo, cena, comeca, trecho, sai, vai } from "./comum.ts";
 import { abreFicha } from "./ficha.ts";
 
-comeca();
+const aberta = abertura();
+comeca(aberta);
 
 /* Tocar em qualquer item abre a ficha. */
 document.addEventListener("click", (e) => {
@@ -24,6 +26,10 @@ function pede(id: string): void {
 const trazStories = () => import("./stories.ts");
 document.addEventListener("click", (e) => { const b = (e.target as Element).closest<HTMLElement>("[data-story]"); if (b) void trazStories().then((m) => m.abreStory(b.dataset["story"]!, b)); });
 addEventListener("load", () => setTimeout(() => void trazStories().catch(() => {}), 700));
+
+/* "Como usar" e o convite de quem chega pela primeira vez. */
+const trazGuia = () => import("./guia.ts");
+document.addEventListener("click", (e) => { if ((e.target as Element).closest("[data-guia]")) void trazGuia().then((m) => m.guia()); });
 
 /* Abas: descem quando os destaques saem da tela e acendem o nome da parte em que a pessoa está. */
 new IntersectionObserver(([e]) => $("#abas")!.classList.toggle("vem", !e!.isIntersecting && e!.boundingClientRect.top < 0)).observe($(".destaques")!);
@@ -56,10 +62,10 @@ if (!calmo) {
   $$(".poster").forEach((p) => { const i = $("img", p)!; cena(p, "passa", (t) => { i.style.transform = `scale(1.12) translate3d(0,${((t - 0.5) * 9).toFixed(2)}%,0)`; }); });
   const [a, b] = $$(".virada .l"), r = $(".virada .risco")!;
   cena($(".virada"), "passa", (t) => {
-    const x = sai(trecho(t, 0.18, 0.5));
+    const x = sai(trecho(t, 0.12, 0.36)); // pronto quando a tela encosta em cima, que é onde o menu "Beber" chega
     a!.style.transform = `translate3d(${(1 - x) * -90}vw,0,0)`;
     b!.style.transform = `translate3d(${(1 - x) * 90}vw,0,0)`;
-    r.style.clipPath = `inset(0 ${(1 - trecho(t, 0.46, 0.6)) * 100}% 0 0)`;
+    r.style.clipPath = `inset(0 ${(1 - trecho(t, 0.31, 0.4)) * 100}% 0 0)`;
   });
 }
 
@@ -81,20 +87,23 @@ $$(".tipos").forEach((t) => {
 $(".barra-item[aria-current]")?.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); abre("menu"); });
 
 /* Quem leu o código no computador chega aqui já com o item aberto e o botão da mesa chamando. */
-const pedido = new URLSearchParams(location.search), mesa = pedido.get("mesa"), daMesa = mesa && itens.find((i) => i.ra === mesa);
+const pedido = new URLSearchParams(location.search), mesa = pedido.get("mesa"), daMesa = mesa && (itemPorId.get(mesa) ?? itens.find((i) => i.ra === mesa));
 if (daMesa) {
   history.replaceState(null, "", "/cardapio");
   abreFicha(daMesa.id);
-  if (pedido.has("visor")) void import("./ra.ts").then((m) => m.naMesa(mesa, true));
+  if (pedido.has("visor")) void import("./ra.ts").then((m) => m.naMesa(daMesa.id, true));
   else $(".ficha-mesa")?.classList.add("chama");
 }
 
 /* Endereço com # : parte do cardápio, item ou busca. */
 const id = daMesa ? "" : decodeURIComponent(location.hash.slice(1));
-if (id) {
+if (id === "como-usar") {
+  history.replaceState(null, "", "/cardapio");
+  void aberta.then(trazGuia).then((m) => m.guia());
+} else if (id) {
   if (document.getElementById(id) && !itemPorId.has(id) && id !== "busca") requestAnimationFrame(() => document.getElementById(id)!.scrollIntoView({ behavior: "instant" }));
-  else { history.replaceState(null, "", "/cardapio"); $(`#i-${CSS.escape(id)}`)?.scrollIntoView({ behavior: "instant", block: "center" }); pede(id); }
-}
+  else { history.replaceState(null, "", "/cardapio"); $(`#i-${CSS.escape(id)}`)?.scrollIntoView({ behavior: "instant", block: "center" }); void aberta.then(() => pede(id)); }
+} else if (!daMesa) void aberta.then(trazGuia).then((m) => m.convida());
 /* Alguém mandou o link de um item e o cardápio já estava aberto nesta aba. */
 addEventListener("hashchange", () => {
   const novo = decodeURIComponent(location.hash.slice(1));

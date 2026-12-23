@@ -1,21 +1,15 @@
 import { casa, links } from "../dados/casa.ts";
 import { itemPorId, itensDa } from "../dados/cardapio.ts";
 import { defsLogo, logo, mascote, selo } from "../marca/logo.ts";
-import { T } from "../marca/tracos.ts";
 import { coracao, coroa, raios, risco, volta } from "../marca/pincel.ts";
-import { barra, busca, cartaz, comanda, doisTons, icone, menu, preco, precoCurto, rodape, topo } from "./pecas.ts";
+import { abertura } from "./abertura.ts";
+import { barra, busca, cartaz, comanda, doisTons, favoritos, icone, menu, preco, precoCurto, rodape, topo } from "./pecas.ts";
 
 const item = (id: string) => {
   const i = itemPorId.get(id);
   if (!i) throw new Error(`Item não existe no cardápio: ${id}`);
   return i;
 };
-
-/* Abertura: o logo se monta, a Mamadi do desenho vira a Mamadi de verdade e o selo abre a tela. */
-const abertura = `<div class="abertura" id="abertura" aria-hidden="true">
-<div class="abre-logo" id="abre-tras">${logo("abre")}</div>
-<div class="abre-logo abre-frente" id="abre-frente"><svg viewBox="0 0 1020 1080"><g class="af-faixa"><use href="#s-faixa" x="100" y="700" width="880" height="335"/><g fill="#fbf6f0">${T.letras.map((d) => `<path class="af-letra" d="${d}"/>`).join("")}</g></g><g class="af-lanche" fill="#ff8000"><path d="${T.pao}"/><path d="${T.queijo}"/><path d="${T.carne}"/><path d="${T.base}"/></g></svg></div>
-</div>`;
 
 const hero = `<section class="hero" id="inicio" aria-label="Mamadi Food">
 <div class="hero-cena" id="hero-cena">
@@ -82,10 +76,10 @@ ${divas.map((d) => { const [a, b] = doisTons(d.nome); return `<li><a class="diva
 
 const tamanho = `<section class="ra" id="tamanho" aria-labelledby="t-ra">
 ${cartaz("h2", ["Olha o", "<em>tamanho!</em>"], { risco: 0 }).replace("<h2", '<h2 id="t-ra"')}
-<div class="ra-palco" id="ra-palco" data-modelo="burger"><div class="ra-disco" aria-hidden="true"></div><div class="ra-tela" id="ra-tela"></div></div>
+<div class="ra-palco" id="ra-palco"><div class="ra-disco" aria-hidden="true"></div><div class="ra-tela" id="ra-tela"></div></div>
 <div class="ra-escolha" id="ra-escolha" role="group" aria-label="Modelos em 3D"></div>
-<button class="botao" type="button" id="ra-ver" data-ra="burger">${icone.cubo}Ver na minha mesa</button>
-<p class="ra-nota">Aponte o celular para a mesa. Tamanho aproximado do real.</p>
+<button class="botao" type="button" id="ra-ver" data-ra="burger-original">${icone.cubo}Ver na minha mesa</button>
+<p class="ra-nota">Vale pro cardápio inteiro. Tamanho aproximado do real.</p>
 </section>`;
 
 const voz = `<section class="voz" id="voz" aria-labelledby="t-voz">
@@ -131,4 +125,4 @@ const fim = `<section class="fim" id="fim" aria-labelledby="t-fim">
 export const paginaInicio = () => `<nav aria-label="Atalho"><a class="pular" href="/cardapio">Ir direto para o cardápio</a></nav>
 ${defsLogo}${abertura}${topo(true)}
 <main id="conteudo">${hero}${comidinhas}${montagem}${palco}${tamanho}${voz}${lugar}${nota}${fim}</main>
-${rodape()}${barra("inicio")}${menu()}${busca()}${comanda()}`;
+${rodape()}${barra("inicio")}${menu()}${busca()}${comanda()}${favoritos()}`;

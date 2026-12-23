@@ -18,15 +18,18 @@ type Estado = "pronta" | "pede" | "ouvindo" | "resposta" | "aviso";
 let estado: Estado = "pronta", para: ((joga?: boolean) => void) | undefined, demora = 0, assunto = 0;
 
 const diz = (a: string, b = "", h = "sorriso") => { fala.innerHTML = cartaz("p", b ? [a, `<em>${b}</em>`] : [`<em>${a}</em>`], { risco: false, classe: "ja" }); humor(cara, h); };
+/** Como ela chama todo mundo nos vídeos. */
+const OI: [string, string] = ["Fala,", "meus Mamores."];
 const treme = (ms: number) => { try { navigator.vibrate?.(ms); } catch { /* sem motor */ } };
 
+let abriu = 0;
 /** Troca entre a Mamadi grande e a pequena; o rosto anda de um lugar para o outro. */
 function arruma(): void {
   const modo = estado === "resposta" || (toque && document.activeElement === q) ? "pequena" : "grande";
   if (d.dataset["modo"] === modo) return;
   const a = rosto.getBoundingClientRect();
   d.dataset["modo"] = modo;
-  if (calmo || !a.width) return;
+  if (calmo || !a.width || performance.now() - abriu < 520) return; // a folha ainda está subindo: o rosto já sobe no lugar certo
   const b = rosto.getBoundingClientRect();
   rosto.animate([{ transformOrigin: "0 0", transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width})` }, { transformOrigin: "0 0", transform: "none" }], { duration: 480, easing: "cubic-bezier(.16,1,.3,1)" });
   fala.animate([{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }], { duration: 380, delay: 60, fill: "backwards", easing: "cubic-bezier(.16,1,.3,1)" });
@@ -142,12 +145,18 @@ function zera(): void {
   res.innerHTML = "";
   dica.hidden = true;
   escreve(""); previa("");
-  diz("Fala,", "meu bem.");
+  diz(...OI);
   muda("pronta");
 }
 
 export function abreBusca(o: { ouvir?: boolean; escrever?: boolean } = {}): void {
-  const segue = () => { abre("busca"); if (o.escrever || (!toque && !para)) q.focus({ preventScroll: true }); arruma(); };
+  const segue = () => {
+    abriu = performance.now();
+    if (toque) d.dataset["modo"] = o.escrever ? "pequena" : "grande"; // já abre do jeito que vai ficar
+    abre("busca");
+    if (o.escrever || (!toque && !para)) q.focus({ preventScroll: true });
+    arruma();
+  };
   if (para) { para(true); solta(); }
   zera();
   // liga o microfone ainda dentro do toque, antes de qualquer animação: alguns navegadores só deixam assim

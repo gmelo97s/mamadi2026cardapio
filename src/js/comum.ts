@@ -29,13 +29,13 @@ export function abre(id: string, url?: string): HTMLDialogElement {
   return d;
 }
 
-const relogio = new WeakMap<HTMLDialogElement, number>();
-function fim(d: HTMLDialogElement) { clearTimeout(relogio.get(d)); d.classList.remove("saindo"); d.close(); }
-function some(d: HTMLDialogElement) {
+const relogio = new WeakMap<HTMLDialogElement, number>(), SAIDA = 280; // um pouco mais que as animações de saída em folhas.css
+function fim(d: HTMLDialogElement) { clearTimeout(relogio.get(d)); d.classList.remove("saindo", "voa", "pousada"); d.close(); d.dispatchEvent(new CustomEvent("sumiu")); }
+function some(d: HTMLDialogElement, seco: boolean) {
   d.dispatchEvent(new CustomEvent("fechou"));
-  if (calmo) return fim(d);
+  if (calmo || seco) return fim(d);
   d.classList.add("saindo");
-  relogio.set(d, window.setTimeout(fim, 250, d));
+  relogio.set(d, window.setTimeout(fim, SAIDA, d));
 }
 
 let depois: (() => void) | undefined;
@@ -46,9 +46,9 @@ export function fechaTudo(f?: () => void): void {
   depois = f;
   history.go(-pilha.length);
 }
-addEventListener("popstate", () => {
-  const n = nivel();
-  while (pilha.length > n) some(pilha.pop()!);
+addEventListener("popstate", (e) => {
+  const n = nivel(), seco = !!(e as PopStateEvent & { hasUAVisualTransition?: boolean }).hasUAVisualTransition; // o iPhone já animou o voltar com o dedo
+  while (pilha.length > n) some(pilha.pop()!, seco);
   if (!pilha.length) raizEl.classList.remove("travada");
   const f = depois;
   depois = undefined;
@@ -57,19 +57,23 @@ addEventListener("popstate", () => {
 /* recarregou a página com uma folha aberta: volta ao nível zero sem mudar o endereço */
 if (nivel()) history.replaceState(null, "", location.href);
 
-export const temFolha = () => pilha.length > 0;
+/** A folha que está na frente agora (a que está fechando já não conta). */
+export const folha = () => pilha.at(-1);
 
 /** Leva até um ponto da página. Perto, rola; longe, troca de cena sem atravessar o cardápio inteiro. */
+let indo = 0;
 export function vai(id: string, url = `#${id}`): void {
   const el = document.getElementById(id);
   if (!el) return;
   history.replaceState(history.state, "", url);
   const dist = el.getBoundingClientRect().top;
   const pula = () => el.scrollIntoView({ behavior: "instant", block: "start" });
-  if (calmo) return pula();
+  // tem folha saindo da frente: a página muda por baixo e a própria folha revela o lugar novo
+  if (calmo || $("dialog[open]")) return pula();
   if (Math.abs(dist) < innerHeight * 1.6 || !document.startViewTransition) { el.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+  const eu = ++indo;
   raizEl.dataset["vai"] = dist > 0 ? "desce" : "sobe";
-  document.startViewTransition(pula).finished.finally(() => delete raizEl.dataset["vai"]);
+  void document.startViewTransition(pula).finished.finally(() => { if (eu === indo) delete raizEl.dataset["vai"]; });
 }
 
 /* A busca chega logo depois da página, para o microfone e o teclado abrirem no mesmo toque. */
@@ -89,7 +93,7 @@ document.addEventListener("click", (e) => {
     return;
   }
   if (alvo.closest("[data-fecha]")) return fecha();
-  if (alvo instanceof HTMLDialogElement && alvo.open) return fecha(); // toque fora
+  if (alvo instanceof HTMLDialogElement && alvo.open && alvo.id !== "guia") return fecha(); // toque fora (no guia, tocar em qualquer lugar passa para o próximo)
   const a = alvo.closest<HTMLAnchorElement>("a[href]");
   if (!a || a.target || e.ctrlKey || e.metaKey || a.dataset["item"]) return;
   const u = new URL(a.href);
@@ -142,7 +146,15 @@ addEventListener("load", () => { mede(); acorda(); });
 new ResizeObserver(() => { mede(); acorda(); }).observe(document.body);
 
 /* ——— títulos e selos entram quando aparecem ——— */
-export const olho = new IntersectionObserver((l) => { for (const e of l) if (e.isIntersecting) { e.target.classList.add("visto"); olho.unobserve(e.target); } }, { threshold: 0.35, rootMargin: "0px 0px -6% 0px" });
+/** O selo espera a foto chegar: sem ela a entrada acontecia vazia e o prato pipocava depois. */
+const fotoPronta = (el: Element) => { const i = $<HTMLImageElement>("img", el); return !i || (i.complete && i.naturalWidth) ? undefined : Promise.race([i.decode().catch(() => {}), new Promise((ok) => setTimeout(ok, 1500))]); };
+export const olho = new IntersectionObserver((l) => {
+  for (const { isIntersecting, target } of l) if (isIntersecting) {
+    olho.unobserve(target);
+    const falta = target.matches(".cat-cab") ? fotoPronta(target) : undefined, entra = () => target.classList.add("visto");
+    if (falta) void falta.then(entra); else entra();
+  }
+}, { threshold: 0.35, rootMargin: "0px 0px -6% 0px" });
 export const observa = (r: ParentNode = document) => $$(".cartaz:not(.ja), .cat-cab, [data-entra]", r).filter((el) => !el.closest(".hero")).forEach((el) => olho.observe(el));
 
 /* ——— a Mamadi pisca e acompanha o dedo ——— */
@@ -167,12 +179,14 @@ export function olha(x: number, y: number): void {
   });
 }
 
-export function comeca(): void {
-  observa();
+/** Liga o que as duas páginas têm em comum. Os títulos só entram depois que a abertura sai da frente. */
+export function comeca(aberta: Promise<void> = Promise.resolve()): void {
+  void aberta.then(() => observa());
   daVida();
   if (!calmo) setTimeout(pisca, 1800);
   addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") olha(e.clientX, e.clientY); }, { passive: true });
   addEventListener("pointerdown", (e) => olha(e.clientX, e.clientY), { passive: true });
   $("#abre-menu")?.addEventListener("click", () => abre("menu"));
   void import("./comanda.ts").then((m) => m.liga());
+  void import("./favoritos.ts").then((m) => m.liga());
 }

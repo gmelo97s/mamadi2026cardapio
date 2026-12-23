@@ -115,8 +115,8 @@ const casaResponde: { re: RegExp; r: () => Omit<Resposta, "itens" | "combos"> }[
   { re: /\b(minha conta|a conta|comanda|quanto deu|quanto ta dando|total|fechar a conta)\b/, r: () => ({ fala: ["Tá aqui", "a sua lista."], humor: "sorriso", acao: { texto: "Ver a comanda", abre: "comanda" } }) },
   { re: /\b(avaliar|avaliacao|reclamar|reclamacao|elogiar|elogio|nao gostei|falar com (?:o |a )?(?:dono|dona|gerente))\b/, r: () => ({ fala: ["Fala", "a verdade."], humor: "sorriso", acao: { texto: "Avaliar", href: "/#nota" } }) },
   { re: /\b(wi ?fi|senha|banheiro|reserva|reservar|aniversario|estacionamento|pet|cachorro|aceita (?:cartao|pix|vale)|vale refeicao|pix|cartao)\b/, r: () => ({ fala: ["Essa é com", "a equipe."], humor: "reta", aviso: "Pergunta pra quem tá no balcão." }) },
-  { re: /\b(te amo|amo voce|casa comigo|linda|maravilhosa)\b/, r: () => ({ fala: ["Eu também,", "meu bem."], humor: "riso" }) },
-  { re: /\b(obrigad[oa]|valeu|brigad[oa]|tmj)\b/, r: () => ({ fala: ["Imagina,", "meu bem."], humor: "riso" }) },
+  { re: /\b(te amo|amo voce|casa comigo|linda|maravilhosa)\b/, r: () => ({ fala: ["Eu amo", "meus Mamores."], humor: "riso" }) },
+  { re: /\b(obrigad[oa]|valeu|brigad[oa]|tmj)\b/, r: () => ({ fala: ["Imagina,", "meus Mamores."], humor: "riso" }) },
 ];
 
 /* Nome em inglês e marca, do jeito que o microfone escreve quando a gente fala com o nosso sotaque.
@@ -225,8 +225,8 @@ const daCasa = () => "burger-classico batata-mamadi bad-romance caipirinha-viva-
 
 export function entende(texto: string, agora = new Date()): Resposta {
   const t0 = numeros(apruma(norma(texto)));
-  if (!t0) return { ...vazio, fala: ["Fala,", "meu bem."], humor: "sorriso" };
-  if (OI.test(t0)) return { ...vazio, fala: ["Oi,", "meu bem."], humor: "riso" };
+  if (!t0) return { ...vazio, fala: ["Fala,", "meus Mamores."], humor: "sorriso" };
+  if (OI.test(t0)) return { ...vazio, fala: ["Oi,", "meus Mamores."], humor: "riso" };
   if (MAE.test(t0)) return { ...vazio, fala: ["Mãe", "só tem uma."], humor: "riso" };
 
   // par: "o que vai bem com coxinha?"

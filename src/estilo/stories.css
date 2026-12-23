@@ -1,12 +1,12 @@
 /* ——— stories: cada item em tela cheia, com a cara do Mamadi ——— */
 .stories { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: none; color: var(--creme); outline: 0; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; overscroll-behavior: none; }
 .stories::backdrop { background: #050302; opacity: var(--fundo, 1); animation: some-fundo 0.3s both reverse; }
-.stories.saindo::backdrop { animation: some-fundo 0.25s both; }
+.stories.saindo::backdrop { animation: some-fundo 0.27s both; }
 @keyframes some-fundo { to { opacity: 0; } }
 .st-palco { position: absolute; left: 50%; top: 0; width: var(--l, 100vw); height: 100%; margin-left: calc(var(--l, 100vw) / -2); perspective: calc(var(--l, 100vw) * 2.4); touch-action: none; animation: st-nasce 0.42s var(--sai) both; }
 /* nasce do disco e volta para ele */
 @keyframes st-nasce { from { transform: translate3d(calc(var(--cx) - 50vw), calc(var(--cy) - 50vh), 0) scale(0.14); opacity: 0; } 35% { opacity: 1; } }
-.stories.saindo .st-palco { animation: st-some 0.25s cubic-bezier(0.4, 0, 0.8, 0.6) both; }
+.stories.saindo .st-palco { animation: st-some 0.27s cubic-bezier(0.4, 0, 0.8, 0.6) both; }
 @keyframes st-some { from { transform: translate3d(0, var(--desce, 0px), 0) scale(0.96); } to { transform: translate3d(calc(var(--cx) - 50vw), calc(var(--cy) - 50vh), 0) scale(0.1); opacity: 0; } }
 
 .st-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
@@ -15,8 +15,7 @@
 .st--fora .st-cartao { border-radius: 14px; }
 
 /* a foto entra devagar, por trás e pela frente do nome */
-.st-quadro { position: absolute; inset: 0; animation: st-troca 0.24s ease-out both; }
-@keyframes st-troca { from { opacity: 0.35; } }
+.st-quadro { position: absolute; inset: 0; }
 .st-foto { position: absolute; left: 50%; bottom: calc((var(--a) - var(--ia)) * 0.5); width: var(--il); height: var(--ia); margin-left: calc(var(--il) / -2); transform-origin: 50% 72%; will-change: transform; animation: st-zoom 9s linear both; }
 @keyframes st-zoom { from { transform: scale(1.001); } to { transform: scale(1.07); } }
 .st-foto img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
@@ -103,14 +102,20 @@
 @keyframes st-som { from { transform: scaleY(0.25); } }
 
 /* embaixo: onde lá fica o "responder", aqui fica o "quero" */
-.st-pe { position: absolute; z-index: 6; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 8px; padding: 0 14px calc(env(safe-area-inset-bottom, 0px) + 14px); transition: opacity 0.2s; }
+.st-pe { position: absolute; z-index: 6; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 2px; padding: 0 10px calc(env(safe-area-inset-bottom, 0px) + 14px) 14px; transition: opacity 0.2s; }
 .st--fora .st-pe { top: var(--a); bottom: 0; align-items: center; padding-top: 6px; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); }
 .st-quero { flex: 1; min-width: 0; min-height: 56px; padding-inline: 0.4em; border-radius: 99px; font-size: min(1.6rem, calc(var(--l) * 0.068)); white-space: nowrap; }
-.st-quero.foi { --cor: var(--creme); }
-.st-redondo { flex: none; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; color: #fff; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.45); background: rgb(11 6 4 / 0.35); transition: transform 0.3s var(--quica); }
-.st-redondo:active { transform: scale(0.9); }
-.st-redondo svg { width: 27px; }
-.st-redondo.foi { background: #2f7d3a; box-shadow: none; }
+/* desenho com o nome embaixo: ninguém precisa adivinhar para que serve */
+.st-acao { flex: none; width: 54px; height: 56px; display: grid; justify-items: center; align-content: center; gap: 4px; color: #fff; font: 600 0.75rem/1 Asap, sans-serif; transition: transform 0.3s var(--quica); }
+.st-acao:active { transform: scale(0.9); }
+.st-acao svg { width: 27px; height: 27px; }
+.st-acao.foi { color: #7ee08a; }
+.st-fav[aria-pressed="true"] svg { fill: var(--marcador); color: var(--marcador); }
+
+/* na primeira vez: onde tocar */
+.st-gestos { position: absolute; z-index: 8; inset: 0; display: grid; grid-template-columns: 32% 68%; pointer-events: none; animation: surge 0.3s 0.25s linear both; }
+.st-gestos p { display: grid; place-content: center; text-align: center; background: rgb(11 6 4 / 0.55); font: 700 min(1.375rem, 5.4vw)/1.12 Mao, cursive; color: #fff; }
+.st-gestos p + p { border-left: 2.5px dashed rgb(255 255 255 / 0.6); font-size: 1.75rem; }
 
 /* segurou: some tudo, fica só a foto */
 .stories.segura .st-topo, .stories.segura .st-pe { opacity: 0; }
@@ -141,5 +146,5 @@
 }
 @media (max-width: 1180px) { .stories .st-viz { display: none !important; } }
 @media (prefers-reduced-motion: reduce) {
-  .st-palco, .stories.saindo .st-palco, .stories::backdrop, .st-quadro, .st-foto, .st-nome .cartaz, .st-preco, .st-preco *, .st-desc, .st-gancho, .st-marcas, .st-lista, .st-som i { animation: none !important; }
+  .st-palco, .stories.saindo .st-palco, .stories::backdrop, .st-foto, .st-nome .cartaz, .st-preco, .st-preco *, .st-desc, .st-gancho, .st-marcas, .st-lista, .st-som i { animation: none !important; }
 }

@@ -16,7 +16,7 @@ export const reacao = [
   { fala: "Eita. Me conta.", humor: "triste" },
   { fala: "O que faltou?", humor: "reta" },
   { fala: "Boa! E aí?", humor: "sorriso" },
-  { fala: "Aí sim!", humor: "riso" },
+  { fala: "Aí sim, meus Mamores!", humor: "riso" },
 ] as const;
 
 export function mensagem(nota: number, texto = ""): string {

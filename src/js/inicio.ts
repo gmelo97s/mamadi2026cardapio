@@ -1,24 +1,20 @@
 import { avisoCozinha } from "../dados/casa.ts";
 import { abertura } from "./abertura.ts";
-import { $, $$, calmo, cena, comeca, quica, raizEl, sai, trecho } from "./comum.ts";
+import { $, $$, calmo, cena, comeca, fechaTudo, quica, raizEl, sai, trecho } from "./comum.ts";
 import { ligaNota } from "./nota.ts";
 
-const chegou = () => { $(".hero-tit .cartaz")?.classList.add("visto"); raizEl.classList.add("chegou"); if (!calmo) $(".hf-copos")?.classList.add("hero-copos-vivo"); };
-if (raizEl.classList.contains("abrindo")) {
-  const foto = $<HTMLImageElement>(".hf-rua")!;
-  // espera a foto dela para virar a moeda; se demorar muito, começa do mesmo jeito
-  void Promise.race([foto.decode().catch(() => {}), new Promise((r) => setTimeout(r, 1500))]).then(() => abertura(chegou));
-} else chegou();
-
-comeca();
+const aberta = abertura(true);
+void aberta.then(() => { $(".hero-tit .cartaz")?.classList.add("visto"); raizEl.classList.add("chegou"); if (!calmo) $(".hf-copos")?.classList.add("hero-copos-vivo"); });
+comeca(aberta);
+/* "Como usar" mora no cardápio: é lá que estão as coisas para mostrar. */
+document.addEventListener("click", (e) => { if ((e.target as Element).closest("[data-guia]")) fechaTudo(() => { location.href = "/cardapio#como-usar"; }); });
 ligaNota();
 
 $("#hero-agora")!.textContent = avisoCozinha().aberta ? "Comidinhas até 19h" : "São Paulo";
 
 /* A barra de baixo só aparece depois da primeira tela: ali os botões grandes já fazem esse papel. */
-const barra = $("#barra")!;
-barra.classList.add("fora");
-new IntersectionObserver(([e]) => barra.classList.toggle("fora", e!.intersectionRatio > 0.42), { threshold: [0.3, 0.42, 0.5] }).observe($("#inicio")!);
+const doca = $("#doca")!;
+new IntersectionObserver(([e]) => doca.classList.toggle("fora", e!.intersectionRatio > 0.42), { threshold: [0.3, 0.42, 0.5] }).observe($("#inicio")!);
 
 const px = (n: number) => n.toFixed(2);
 if (!calmo) {
