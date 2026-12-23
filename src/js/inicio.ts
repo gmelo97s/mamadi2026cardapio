@@ -52,10 +52,12 @@ if (!calmo) {
     if (foi > 0) A.img.style.transform = `rotate(${px(-foi * 160)}deg)`;
   });
 
-  /* Burger: as camadas se afastam no meio da tela e voltam a se juntar. */
+  /* Burger: chega aberto em camadas, com os nomes, e se fecha ainda inteiro na tela, com os botões logo embaixo. */
   const pilha = $("#pilha")!;
-  cena(pilha, "passa", (t) => {
-    const p = sai(trecho(t, 0.16, 0.44)) * (1 - sai(trecho(t, 0.66, 0.86)));
+  cena(pilha, "passa", (t, tela) => {
+    const larg = Math.min(innerWidth * 0.66, 400, tela * 0.46); // igual a --larg em inicio.css
+    const pronto = (tela - 84 + larg * 0.17) / (tela + (larg * 102) / 66); // a tampa chegando perto do topo da tela
+    const p = sai(trecho(t, pronto - 0.5, pronto - 0.24)) * (1 - sai(trecho(t, pronto - 0.12, pronto)));
     pilha.style.setProperty("--p", px(p)); pilha.style.setProperty("--nomes", px(trecho(p, 0.7, 1)));
   });
 

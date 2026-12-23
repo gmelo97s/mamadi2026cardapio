@@ -105,7 +105,7 @@ html:not(.js) .pregao { height: auto; } html:not(.js) .pregao-tela { position: s
 .monta { position: relative; padding: 15svh var(--lado) 12svh; display: grid; justify-items: center; gap: 26px; overflow: clip; background: radial-gradient(70% 38% at 50% 52%, #3b1705 0, transparent 100%); }
 .monta-tit { width: 100%; max-width: var(--largo); }
 .monta .cartaz { --teto: min(24vw, 11rem); }
-.pilha { --larg: min(66vw, 400px); --u: calc(var(--larg) / 100); --p: 0; --ab: calc(18.4 * var(--u)); position: relative; width: var(--larg); aspect-ratio: 66 / 102; }
+.pilha { --larg: min(66vw, 400px, 46svh); --u: calc(var(--larg) / 100); --p: 0; --ab: calc(18.4 * var(--u)); position: relative; width: var(--larg); aspect-ratio: 66 / 102; }
 .pilha-dentro { position: absolute; inset: 0; transform: translateX(calc(var(--p) * -17 * var(--u))) scale(calc(1 - var(--p) * 0.14)); }
 /* --l largura, --y lugar quando montado, --k quanto anda ao abrir */
 .cam { position: absolute; top: 0; left: calc((100% - var(--l)) / 2); width: var(--l); height: auto; translate: 0 var(--y); transform: translateY(calc(var(--k) * var(--p) * var(--ab))) rotate(calc(var(--p) * var(--g, 2deg))); transition: opacity 0.3s, translate 0.55s var(--quica), scale 0.55s var(--quica); }

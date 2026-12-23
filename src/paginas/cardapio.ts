@@ -89,7 +89,8 @@ ${cartaz("p", ["Vai comer", "><em>o quê?</em>"], { risco: 0, classe: "porta-tit
 ${destaques}
 ${abas}
 ${comer.map(categoria).join("\n")}
-<section class="virada" id="beber" aria-hidden="true"><div class="virada-tela">${cartaz("p", ["Agora", "><em>bebe.</em>"], { risco: 1 })}</div></section>
+<section class="virada" aria-hidden="true"><div class="virada-tela">${cartaz("p", ["Agora", "><em>bebe.</em>"], { risco: 1 })}</div></section>
+<div class="ancora" id="beber"></div>
 ${beber.map(categoria).join("\n")}
 <section class="saideira">${cartaz("p", ["Comeu?", "Bebeu?", "><em>Fala a verdade.</em>"], { risco: 2 })}<p class="saideira-voz">Volta logo, meus Mamores.</p><a class="botao" href="/#nota">Avaliar</a><a class="botao botao--vazado" href="${links.ifood}" target="_blank" rel="noopener">${icone.moto}Pedir no iFood</a></section>
 </main>

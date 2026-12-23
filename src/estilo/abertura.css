@@ -16,13 +16,13 @@
 .ab-estrelas path { animation: ab-surge 0.16s 0.3s linear backwards; }
 .ab-estrelas path:nth-child(2n) { animation-delay: 0.4s; }
 .ab-estrelas path:nth-child(3n) { animation-delay: 0.5s; }
-/* 2. o disco abre e a Mamadi sobe */
+/* 2. o disco abre, a faixa desenrola e a Mamadi sobe por trás dela, como quem aparece no balcão */
 .ab-disco { transform-origin: 50% 41.76%; will-change: transform; animation: ab-cresce 0.54s 0.08s var(--quica) backwards; }
-.ab-mascote { will-change: transform; animation: ab-sobe 0.6s 0.34s cubic-bezier(0.3, 1.36, 0.5, 1) backwards; }
+.ab-mascote { transform-origin: 50% 120%; will-change: transform; animation: ab-sobe 0.6s 0.42s cubic-bezier(0.3, 1.36, 0.5, 1) backwards; }
 .ab-mascote .m-palpebra { animation: pisca 0.2s 1.5s linear; }
-/* 3. "burger" sai escrito, a faixa desenrola e as letras caem nela */
+/* 3. "burger" sai escrito e as letras caem na faixa */
 .ab-burger path { stroke-dasharray: 1; animation: ab-escreve 0.15s calc(0.64s + var(--n) * 0.03s) linear backwards; }
-.ab-faixa { transform-origin: 53% 80.4%; will-change: transform; animation: ab-abre 0.46s 0.56s var(--sai) backwards; }
+.ab-faixa { transform-origin: 53% 80.4%; will-change: transform; animation: ab-abre 0.46s 0.2s var(--sai) backwards; }
 .ab-letras path { animation: ab-cai 0.26s calc(0.74s + var(--n) * 0.026s) var(--quica) backwards; }
 /* 4. o hambúrguer se monta, de baixo para cima */
 .ab-lanche path { animation: ab-monta 0.3s 0.9s var(--quica) backwards; }
@@ -33,7 +33,7 @@
 @keyframes ab-traca { from { stroke-dashoffset: 1; } }
 @keyframes ab-surge { from { opacity: 0; } }
 @keyframes ab-cresce { from { transform: scale(0); } }
-@keyframes ab-sobe { from { transform: translateY(74%); } }
+@keyframes ab-sobe { from { transform: translateY(74%) rotate(10deg); } }
 @keyframes ab-escreve { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } }
 @keyframes ab-abre { from { transform: scaleX(0); opacity: 0; } 10% { opacity: 1; } }
 @keyframes ab-cai { from { transform: translateY(-80px); opacity: 0; } }
@@ -53,8 +53,9 @@
   .abertura .ab-corte { animation: none !important; }
   .abertura .ab-disco { animation-delay: 0.12s !important; }
   .abertura .ab-estrelas { animation-delay: 0.24s !important; }
-  .abertura .ab-mascote { animation-delay: 0.34s !important; }
-  .abertura :is(.ab-burger, .ab-faixa) { animation-delay: 0.52s !important; }
+  .abertura .ab-faixa { animation-delay: 0.3s !important; }
+  .abertura .ab-mascote { animation-delay: 0.42s !important; }
+  .abertura .ab-burger { animation-delay: 0.54s !important; }
   .abertura .ab-letras { animation-delay: 0.66s !important; }
   .abertura .ab-lanche { animation-delay: 0.78s !important; }
   .abertura .ab-oi { animation-delay: 0.92s !important; }

@@ -142,7 +142,8 @@
 .tipo .preco { grid-column: 2; grid-row: 1 / span 2; font-size: 2.1rem; }
 
 /* ——— virada para as bebidas ——— */
-.virada { height: 150svh; position: relative; scroll-margin-top: 0; }
+.virada { height: 150svh; position: relative; }
+.ancora { scroll-margin-top: 52px; } /* quem escolhe "Beber" cai direto nas bebidas; a tela laranja é a passagem de quem vem rolando */
 .virada-tela { position: sticky; top: 0; height: 100svh; display: grid; align-content: center; padding: 0 var(--lado); background: #ea5e00; overflow: clip; clip-path: polygon(0 9vw, 100% 0, 100% calc(100% - 9vw), 0 100%); }
 .virada .cartaz { --teto: 21rem; color: var(--preto); }
 .virada .cartaz em { color: #fff3dc; }
