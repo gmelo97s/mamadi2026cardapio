@@ -225,5 +225,6 @@ html:not(.js) .doca { display: none; }
 .stories.saindo .filme { opacity: 1; }
 .filme--pe { overflow: hidden; }
 .filme--pe video { position: absolute; left: 0; top: 0; width: 100%; height: calc(100% * var(--alto)); max-width: none; } /* o recorte fica para fora, embaixo */
+.filme--pe canvas { position: absolute; inset: 0; width: 100%; height: 100%; } /* cobre o vídeo com o quadro que a comida da frente também usa */
 .filme-frente { inset: auto 0; }
 .filme-troca > img { visibility: hidden; }

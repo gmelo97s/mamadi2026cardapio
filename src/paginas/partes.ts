@@ -27,7 +27,7 @@ const diva = (i: Item) => { const [a, b] = doisTons(i.nome); return `<li class="
 
 /** O prato que abre a parte: a foto entra pequena, cresce até tomar a tela e o nome passa por trás da comida. */
 const abre = (id: string, linhas: string[]) => {
-  const i = item(id), real = id === "caipirinha-viva-o-nordeste", v = Math.min(...(i.variantes?.map((x) => x.preco) ?? [i.preco ?? 0]));
+  const i = item(id), real = !!medida(i.foto).inteira, v = Math.min(...(i.variantes?.map((x) => x.preco) ?? [i.preco ?? 0]));
   const nome = `<div class="edit-nome">${cartaz("p", linhas, { risco: false, classe: "ja" })}</div>`;
   return `<div class="edit${real ? " edit--real" : ""}" data-edit${i.video ? ` data-video="${i.foto}"` : ""}><a class="edit-tela" href="#${id}" data-item="${id}" aria-label="${i.nome}, ${i.variantes ? "a partir de " : ""}R$ ${precoCurto(v)}">
 <div class="edit-quadro" style="--n:${medida(i.foto).nome};--ls:${linhas.length}"><div class="edit-foto"><img src="${storyDe(i.foto)}" width="1080" height="1920" loading="lazy" decoding="async" alt="${alt(i)}"></div>

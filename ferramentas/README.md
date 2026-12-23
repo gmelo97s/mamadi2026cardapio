@@ -26,7 +26,14 @@ O nome é o `id` do item em `src/dados/cardapio.ts`. Pode ir só a foto ou só o
 
 Se algo não agradar, rode de novo com o ajuste: `--fim 36` (onde a câmera para), `--seg 3.9` (velocidade), `--nome 0.44` (altura do nome), `--chao 0.8` (altura do prato), `--mini 58,130,1362,1760` (corte da miniatura). O recorte, que é a parte demorada, é aproveitado.
 
-O item com vídeo passa a abrir o story da categoria. Para ele abrir também o destaque da página, troque o id em `edit(...)`, em `src/paginas/partes.ts`.
+O item com vídeo passa a abrir o story da categoria. O destaque da página, aquele de tela cheia antes da lista, mostra um item por categoria: troque o id e o nome em `abre(...)`, em `src/paginas/partes.ts`. Categoria sem destaque ganha um com mais uma linha igual.
+
+Alguns itens também aparecem em arte própria, fora desses lugares. Se a troca for num deles, refaça a arte:
+
+- `selos/cam-pao`, `cam-carne` e `cam-base`: o hambúrguer que se monta depois da capa;
+- `selos/prato-churrasco` e `selos/prato-baiao`: os pratos que rolam em Comidinhas;
+- `selos/<categoria>` e `selos/p/<categoria>`: os círculos do menu de cima e das aberturas;
+- `casa/copos` e `casa/turma`: as mãos com os copos da capa e o carrossel das mesas.
 
 ## 3D
 

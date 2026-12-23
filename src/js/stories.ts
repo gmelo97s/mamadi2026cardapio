@@ -78,8 +78,8 @@ const giroLargo = 333, giros = (i: Item) => Math.max(2, Math.round(30 / ((i.diva
 const semLitrao = (n: string) => n.replace(/^(3 )?(Litrão|litrões) (?!Original$)/, "").replace(/^3 litrões /, "");
 
 function quadro(q: Quadro): string {
-  const i = q.itens[0]!, varios = q.itens.length > 1, real = q.foto === "caipirinha-viva-o-nordeste", src = storyDe(q.foto);
-  const linhas = real ? ["Caipirinha", "<em>viva o Nordeste</em>"] : quebra(varios ? q.titulo : i.nome, q.foto);
+  const i = q.itens[0]!, varios = q.itens.length > 1, real = !!medida(q.foto).inteira, src = storyDe(q.foto);
+  const linhas = i.id === "caipirinha-viva-o-nordeste" ? ["Caipirinha", "<em>viva o Nordeste</em>"] : quebra(varios ? q.titulo : i.nome, q.foto);
   const v = Math.min(...(i.variantes?.map((x) => x.preco) ?? [i.preco ?? 0])), m = modelos[i.cat], nome = `<div class="st-nome">${cartaz("h2", linhas, { risco: false, classe: "ja" })}</div>`;
   const valor = `<button class="st-preco st-preco--${m}${precoCurto(v).length > 3 ? " st-preco--longo" : ""}" type="button" data-ficha="${i.id}" aria-label="${i.nome}: ${i.variantes ? "a partir de " : ""}R$ ${precoCurto(v)}. Ver mais">${m === "selo" ? `<svg viewBox="0 0 140 140" aria-hidden="true"><text><textPath href="#st-arco" textLength="${giroLargo}">${`${(i.diva?.artista ?? catPorId.get(i.cat)!.arco)} ★ `.repeat(giros(i))}</textPath></text></svg>` : m === "papel" ? volta() : ""}<span>${i.variantes ? "<small>a partir de</small>" : ""}${preco(v)}</span></button>`;
   const marcas = etiquetas(i, 2), texto = i.desc ?? (i.un ? `${i.un[0]!.toUpperCase()}${i.un.slice(1)}` : "");

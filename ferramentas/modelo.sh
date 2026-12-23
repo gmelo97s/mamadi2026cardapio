@@ -8,5 +8,6 @@ D="$(cd "$(dirname "$0")" && pwd)"; P="$D/.trabalho/blender/bin/python"
 "$P" "$D/3d/$1.py" "$2" | grep "^\[\|Error\|Traceback" || true
 [ -n "$RAS" ] && exit 0
 "$P" "$D/3d/usdz.py" "$2" 2>/dev/null
+sed -i "/^  { id: \"$2\",/ s/, ra: \"[^\"]*\"//" "$D/../src/dados/cardapio.ts"   # o item que usava o modelo de outro passa a usar o dele
 "$P" "$D/3d/valida.py" "$D/../public/3d/$2.usdz"
 "$P" "$D/3d/confere.py" | grep "$2\|pares"

@@ -13,7 +13,9 @@ const todos = categorias.flatMap((c) => quadrosDa(c.id));
 test("todo item do cardápio aparece uma vez nos destaques: quem tem vídeo abre, o resto na ordem do cardápio", () => {
   for (const c of categorias) {
     const l = itens.filter((i) => i.cat === c.id);
-    assert.deepEqual(quadrosDa(c.id).flatMap((q) => q.itens.map((i) => i.id)), [...l.filter((i) => i.video), ...l.filter((i) => !i.video)].map((i) => i.id), c.id);
+    const quadros = quadrosDa(c.id), ids = (x: { id: string }[]) => x.map((i) => i.id);
+    assert.deepEqual(quadros.flatMap((q) => ids(q.itens)).sort(), ids(l).sort(), c.id);
+    assert.deepEqual(quadros.map((q) => q.itens[0]!.id), ids([...l.filter((i) => i.video), ...l.filter((i) => !i.video)].filter((i, n, t) => t.findIndex((x) => x.foto === i.foto) === n)), c.id);
   }
 });
 test("item com vídeo tem os dois arquivos, leves, e a faixa do recorte que o story usa", () => {

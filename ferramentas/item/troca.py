@@ -32,7 +32,8 @@ nome, foto = re.search(r'nome: "([^"]+)"', linha)[1], re.search(r'foto: "([^"]+)
 divide = [x for x in re.findall(r'^  \{ id: "([^"]+)",.*foto: "%s"' % re.escape(foto), texto, re.M) if x != a.item]
 if divide:                                             # a foto antiga é de mais de um item: este passa a ter a dele
     diz(f'a foto {foto} continua valendo para: {", ".join(divide)}')
-    linha, foto = linha.replace(f'foto: "{foto}"', f'foto: "{a.item}"'), a.item
+    ra = '' if ' ra: ' in linha else f', ra: "{foto}"'   # o 3D continua o mesmo até este item ganhar o dele (modelo.sh tira isto)
+    linha, foto = linha.replace(f'foto: "{foto}"', f'foto: "{a.item}"{ra}'), a.item
 filme = bool(a.video)
 linha = linha.replace(', video: true', '')
 if filme: linha = linha.replace(f'foto: "{foto}"', f'foto: "{foto}", video: true')

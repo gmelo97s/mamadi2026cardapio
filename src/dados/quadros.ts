@@ -10,9 +10,10 @@ import medidas from "./quadros.json" with { type: "json" };
 export interface Quadro { foto: string; itens: Item[]; titulo: string }
 /**
  * nome: altura em que o nome termina (0 a 1), já encostado atrás do prato sem esconder letra.
+ * inteira: foto com gente, que aparece sem nada na frente; o nome vai embaixo.
  * faixa: só em item com vídeo; de que altura a que altura a comida pode passar na frente do nome (o recorte vai dentro do vídeo).
  */
-export interface Medida { nome: number; faixa?: [number, number] }
+export interface Medida { nome: number; inteira?: true; faixa?: [number, number] }
 
 /** Cada destaque tem o seu jeito de mostrar o preço: faixa do logo, selo redondo ou papel da comanda. */
 export type Modelo = "faixa" | "selo" | "papel";
@@ -24,8 +25,8 @@ const juntos: Record<string, string> = { litrao: "O litrão", "litrao-3": "Leva 
 export function quadrosDa(c: CatId): Quadro[] {
   const l: Quadro[] = [];
   for (const i of itensDa(c)) {
-    const u = l.at(-1);
-    if (u && u.foto === i.foto) { u.itens.push(i); u.titulo = juntos[i.foto] ?? u.titulo; } else l.push({ foto: i.foto, itens: [i], titulo: i.nome });
+    const u = l.find((q) => q.foto === i.foto); // mesmo que um item com foto própria fique no meio do grupo
+    if (u) { u.itens.push(i); u.titulo = juntos[i.foto] ?? u.titulo; } else l.push({ foto: i.foto, itens: [i], titulo: i.nome });
   }
   const filmado = (q: Quadro) => Number(!!q.itens[0]!.video);
   return l.sort((a, b) => filmado(b) - filmado(a));

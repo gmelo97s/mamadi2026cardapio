@@ -47,7 +47,7 @@ export const etiquetas: Etiqueta[] = [
   { id: "rum", nome: "Com rum", titulo: ["Com", "rum."], tem: fala(/\brum\b/) },
   { id: "sabores", nome: "Tem sabores", titulo: ["Escolhe", "o sabor."], tem: (i) => !!i.opcoes?.some((o) => /^sabor|^recheio/i.test(o.nome)) },
   { id: "vinho", nome: "Vinho", titulo: ["Abre um", "vinho."], tem: lista("vinho-tinto vinho-rose") },
-  { id: "litrao", nome: "1 litro", titulo: ["É litrão", "gelado."], tem: (i) => i.foto === "litrao" || i.foto === "litrao-3" },
+  { id: "litrao", nome: "1 litro", titulo: ["É litrão", "gelado."], tem: (i) => i.cat === "cervejas" && /\b1 L$/.test(i.un ?? "") },
   { id: "garrafa-600", nome: "600 ml", titulo: ["Garrafa", "de 600."], tem: (i) => i.cat === "cervejas" && /600/.test(i.nome) },
   { id: "latinha", nome: "Latinha", titulo: ["Pega uma", "latinha."], tem: lista("cerveja-lata skol-beats xeque-mate draft vibes monster red-bull") },
   { id: "sem-alcool", nome: "Sem álcool", titulo: ["Sem", "álcool."], tem: marca("sem-alcool") },

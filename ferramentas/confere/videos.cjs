@@ -25,6 +25,12 @@ const ok = (n, v, x = '') => { if (!v) ruins++; console.log(v ? 'ok  ' : 'RUIM',
     (async () => { const p = await abre({}, () => Object.defineProperty(navigator, 'connection', { value: { saveData: true, effectiveType: '4g' } })); await p.goto(U + '/cardapio#couvert-da-mamadi'); await p.waitForTimeout(1500); await p.evaluate(() => document.querySelector('#ficha [data-fecha]').click()); await p.waitForTimeout(800); await rola(p, 'couvert-da-mamadi'); await p.waitForTimeout(1000); ok('economia de dados: só a foto', p.pedidos.length === 0, p.pedidos.join(' ')); })(),
     (async () => { // video que nao baixa: a foto continua
       const p = await abre(); await p.route('**/*.mp4*', (r) => r.abort()); await p.goto(U + '/cardapio#porcoes'); await p.waitForTimeout(900); await p.evaluate(() => document.querySelector('[data-story="porcoes"]').click()); await p.waitForTimeout(1800); ok('sem o arquivo, a foto fica', await p.evaluate(() => { const i = document.querySelector('#stories .st-foto img'), v = document.querySelector('#stories video'); return i.naturalWidth > 0 && getComputedStyle(i).opacity === '1' && !(v && v.closest('.filme-on')) && !document.querySelector('#stories .filme-troca'); })); })(),
+    (async () => { // celular lento: o vídeo espera parado no quadro da foto até cobrir a foto
+      const p = await abre({}, () => { window.entradas = []; new MutationObserver((l) => { for (const m of l) { const v = m.target.matches('video') ? m.target : m.target.querySelector('video'); if (v && m.target.classList.contains('filme-on') && !/filme-on/.test(m.oldValue ?? '')) window.entradas.push(v.currentTime); } }).observe(document, { subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true }); });
+      const k = await p.context().newCDPSession(p); await k.send('Emulation.setCPUThrottlingRate', { rate: 4 }); await p.goto(U + '/cardapio#couvert-da-mamadi');
+      const espera = (n) => p.waitForFunction((q) => window.entradas.length >= q, n, { timeout: 12000 }).catch(() => {}); await espera(1); await p.evaluate(() => document.querySelector('#ficha [data-fecha]').click()); await p.waitForTimeout(1200); await rola(p, 'couvert-da-mamadi'); await espera(2);
+      const e = await p.evaluate(() => window.entradas); ok('celular lento: o vídeo entra no quadro da foto', e.length >= 2 && e.every((t) => t < 0.06), JSON.stringify(e));
+    })()
   ]);
   console.log(ruins ? ruins + ' ruins' : 'videos: tudo certo'); await b.close();
 })().catch((e) => { console.log('FALHOU', e.message.slice(0, 400)); process.exit(1); });
