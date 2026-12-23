@@ -1,10 +1,10 @@
 import { mascote } from "../marca/logo.ts";
 import { icone } from "../paginas/pecas.ts";
-import { $, $$, abre, calmo, daVida, fecha, fechaTudo, folha } from "./comum.ts";
+import { $, $$, abre, calmo, chegou, daVida, fecha, fechaTudo, folha, raizEl } from "./comum.ts";
 
 /*
  * Guia: a Mamadi mostra como o cardápio funciona. Quatro toques, um de cada vez, com a luz em cima do lugar certo.
- * Quem chega pela primeira vez recebe um convite pequeno; depois, o guia fica no menu, em "Como usar".
+ * Quem chega pela primeira vez na lista recebe um convite pequeno; depois, o guia fica no menu, em "Como usar".
  */
 
 const CHAVE = "mamadi-guia";
@@ -14,9 +14,9 @@ const marca = (n: number) => { try { localStorage.setItem(CHAVE, String(n)); } c
 /* ——— o convite: um balão saindo do botão da Mamadi ——— */
 export function convida(): void {
   const n = vezes();
-  if (n >= 3) return;
+  if (n >= 2) return;
   setTimeout(() => {
-    if (folha() || scrollY > innerHeight * 1.5) return; // a pessoa já está usando
+    if (folha()) return; // a pessoa já está usando
     marca(n + 1);
     const b = document.createElement("div");
     b.className = "convite";
@@ -27,15 +27,15 @@ export function convida(): void {
     document.addEventListener("abriu", some, true); // abriu qualquer outra coisa: não insiste
     $(".convite-sim", b)!.addEventListener("click", () => { some(); guia(); });
     $(".convite-nao", b)!.addEventListener("click", () => { marca(9); some(); });
-  }, 900);
+  }, 1200);
 }
 
 /* ——— o passo a passo ——— */
 interface Passo { alvo: () => HTMLElement | null; diz: string; explica: string; folga?: number; redondo?: boolean }
-const card = () => $(".cat .linha") ?? $(".cat .poster");
+const card = () => $("#lanches .linha");
 const passos: Passo[] = [
-  { alvo: () => $(".dq-anel"), diz: "Toca na bolinha", explica: "e vê as fotos, que nem story.", folga: 8, redondo: true },
-  { alvo: () => $("a", card()!), diz: "Toca no prato", explica: "pra escolher e adicionar. A comanda soma tudo pra você.", folga: 10 },
+  { alvo: () => $("[data-bolas=comer] .dq-anel"), diz: "Toca na bolinha", explica: "e vê as fotos, que nem story.", folga: 8, redondo: true },
+  { alvo: card, diz: "Toca no prato", explica: "pra escolher e adicionar. A comanda soma tudo pra você.", folga: 10 },
   { alvo: () => $(".fav", card()!), diz: "Toca no coração", explica: "e o item fica guardado pra ver depois.", folga: 6, redondo: true },
   { alvo: () => $(".barra-voz"), diz: "Ou só fala", explica: "o que você quer. Eu acho.", folga: 8, redondo: true },
 ];
@@ -70,11 +70,11 @@ function ilumina(): void {
 function mostra(): void {
   const p = passos[passo]!, el = p.alvo();
   if (!d || !el) return anda();
-  const fixo = !!el.closest(".doca");
+  const fixo = !!el.closest(".doca, .topo");
   $(".guia-diz", d)!.textContent = p.diz;
   $(".guia-explica", d)!.textContent = p.explica;
   // o alvo fica um terço abaixo do topo; em tela baixa sobe mais, para a fala caber embaixo dele
-  if (!fixo) { const r = el.getBoundingClientRect(), y = Math.max(74, Math.min(innerHeight * 0.3, innerHeight - r.height - $(".guia-fala", d)!.offsetHeight - 62)); scrollTo({ top: Math.max(0, passo ? r.top + scrollY - y : 0), behavior: "instant" }); }
+  if (!fixo) { const r = el.getBoundingClientRect(), y = Math.max(104, Math.min(innerHeight * 0.3, innerHeight - r.height - $(".guia-fala", d)!.offsetHeight - 62)); scrollTo({ top: Math.max(0, r.top + scrollY - y), behavior: "instant" }); }
   $("#guia-vai", d)!.textContent = passo === passos.length - 1 ? "Entendi" : "Próximo";
   $$(".guia-pontos i", d).forEach((x, k) => x.classList.toggle("agora", k === passo));
   ilumina();
@@ -86,10 +86,15 @@ export function guia(): void {
   fechaTudo(() => {
     d ??= cria();
     passo = 0;
-    scrollTo({ top: 0, behavior: "instant" });
-    abre("guia");
-    addEventListener("resize", ilumina);
-    mostra();
-    $("#guia-vai", d)!.focus({ preventScroll: true });
+    const jaTem = raizEl.dataset["parte"] === "comer";
+    $("#lanches")!.scrollIntoView({ behavior: "instant", block: "start" });
+    chegou("lanches");
+    // vindo de outra parte, espera as bolinhas do topo caírem no lugar
+    setTimeout(() => {
+      abre("guia");
+      addEventListener("resize", ilumina);
+      mostra();
+      $("#guia-vai", d)!.focus({ preventScroll: true });
+    }, jaTem || calmo ? 0 : 760);
   });
 }

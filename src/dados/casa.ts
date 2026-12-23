@@ -23,7 +23,6 @@ export const links = {
   ficha: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Bar Mamadi Food, " + casa.rua + ", São Paulo")}&query_place_id=${casa.placeId}`,
   avaliarGoogle: `https://search.google.com/local/writereview?placeid=${casa.placeId}`,
   instagram: `https://www.instagram.com/${casa.instagram}/`,
-  ifood: casa.ifood,
   whats: (texto: string) => `https://wa.me/${casa.whatsapp}?text=${encodeURIComponent(texto)}`,
 } as const;
 

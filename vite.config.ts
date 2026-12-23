@@ -1,14 +1,16 @@
 import { basename } from "node:path";
 import { defineConfig, type Plugin } from "vite";
 import { cabeca } from "./src/paginas/cabeca.ts";
-import { paginaCardapio } from "./src/paginas/cardapio.ts";
 import { paginaErro } from "./src/paginas/erro.ts";
-import { paginaInicio } from "./src/paginas/inicio.ts";
+import { paginaSite } from "./src/paginas/site.ts";
 
-/* As páginas saem prontas da publicação: o texto e o cardápio inteiro já estão no HTML, antes do JavaScript. */
+/*
+ * O site é uma rolagem só, em dois endereços: / começa na Mamadi e /cardapio (o do QR da mesa) começa em COMER.
+ * Sai pronto da publicação: o texto e o cardápio inteiro já estão no HTML, antes do JavaScript.
+ */
 const paginas: Record<string, { corpo: () => string; nome: "inicio" | "cardapio" | "erro" }> = {
-  "index.html": { corpo: paginaInicio, nome: "inicio" },
-  "cardapio.html": { corpo: paginaCardapio, nome: "cardapio" },
+  "index.html": { corpo: paginaSite, nome: "inicio" },
+  "cardapio.html": { corpo: paginaSite, nome: "cardapio" },
   "404.html": { corpo: paginaErro, nome: "erro" },
 };
 

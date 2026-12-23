@@ -14,5 +14,5 @@ test("largura da letra usa a variável, nunca número solto", () => {
 /* Dois arquivos de estilo na mesma página trocam de ordem na publicação e uma regra passa a mandar na outra. */
 test("cada página pede um arquivo de estilo só, com a base antes", () => {
   for (const p of ["inicio", "cardapio", "erro"] as const) assert.equal(cabeca(p).match(/rel="stylesheet"/g)?.length, 1, p);
-  for (const f of ["inicio", "cardapio"]) assert.match(readFileSync(`src/estilo/${f}.css`, "utf8"), /^@import "\.\/base\.css";\n@import "\.\/folhas\.css";/, f);
+  assert.match(readFileSync("src/estilo/site.css", "utf8"), /^@import "\.\/base\.css";\n@import "\.\/folhas\.css";/);
 });

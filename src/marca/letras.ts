@@ -37,7 +37,7 @@ export function larguraCartaz(html: string): number {
   for (const m of html.matchAll(/<(\/?)(\w+)([^>]*)>|([^<]+)/g)) {
     if (m[4] !== undefined) for (const c of m[4].toUpperCase()) t += ((tabela.get(c) ?? 58) - 1.2) * escala;
     else if (m[1]) escala = 1;
-    else if (/class="tem"/.test(m[3] ?? "")) { escala = 0.42; t += 17; }
+    else if (/class="miudinho"/.test(m[3] ?? "")) { escala = 0.42; t += 17; }
   }
   return t / 100;
 }

@@ -119,13 +119,13 @@ function semMicrofone(m: Motivo): void {
 }
 
 /* ——— a resposta ——— */
-const item = (i: Item) => `<li><a href="/cardapio#${i.id}" data-item="${i.id}"><img src="/fotos/p/${i.foto}.webp" width="76" height="86" loading="lazy" alt=""><span><b>${i.nome}</b><small>${i.diva ? i.diva.artista : i.desc ?? i.un ?? catPorId.get(i.cat)!.nome}</small></span>${precoDe(i)}</a></li>`;
+const item = (i: Item) => `<li><a href="#${i.id}" data-item="${i.id}"><img src="/fotos/p/${i.foto}.webp" width="76" height="86" loading="lazy" alt=""><span><b>${i.nome}</b><small>${i.diva ? i.diva.artista : i.desc ?? i.un ?? catPorId.get(i.cat)!.nome}</small></span>${precoDe(i)}</a></li>`;
 
 function mostra(r: Resposta): void {
   diz(r.fala[0], r.fala[1], r.humor);
   dica.hidden = true;
   const extra = (r.aviso ? `<li class="busca-aviso">${r.aviso}</li>` : "") + (r.acao ? `<li class="busca-acao">${r.acao.href ? `<a class="botao" href="${r.acao.href}"${r.acao.href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${r.acao.texto}</a>` : `<button class="botao" type="button" data-abre="${r.acao.abre}">${r.acao.texto}</button>`}</li>` : "");
-  const combos = r.combos.map((c) => `<li class="combo"><div class="combo-itens">${c.itens.map((i) => `<a href="/cardapio#${i.id}" data-item="${i.id}"><img src="/fotos/p/${i.foto}.webp" width="132" height="158" loading="lazy" alt=""><b>${i.nome}</b></a>`).join('<i aria-hidden="true">+</i>')}</div><p>${preco(c.total)}</p></li>`).join("");
+  const combos = r.combos.map((c) => `<li class="combo"><div class="combo-itens">${c.itens.map((i) => `<a href="#${i.id}" data-item="${i.id}"><img src="/fotos/p/${i.foto}.webp" width="132" height="158" loading="lazy" alt=""><b>${i.nome}</b></a>`).join('<i aria-hidden="true">+</i>')}</div><p>${preco(c.total)}</p></li>`).join("");
   // achou uma coisa só: já mostra o que acompanha
   const par = r.itens.length === 1 && !r.combos.length ? combina(r.itens[0]!, catPorId.get(r.itens[0]!.cat)!.grupo === "beber") : [];
   res.innerHTML = extra + combos + r.itens.map(item).join("") + (par.length ? `<li class="busca-par"><span class="etiqueta etiqueta--linha">Vai bem com</span></li>${par.map(item).join("")}` : "");

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { linkWhats, mensagem, ordem, reacao } from "../src/dados/avaliacao.ts";
 import { casa, links } from "../src/dados/casa.ts";
-import { paginaInicio } from "../src/paginas/inicio.ts";
+import { paginaSite } from "../src/paginas/site.ts";
 
 test("qualquer nota oferece os dois caminhos", () => {
   for (const n of [1, 2, 3, 4, 5]) assert.deepEqual([...ordem(n)].sort(), ["google", "whats"], `nota ${n}`);
@@ -21,7 +21,7 @@ test("o Google abre direto na janela de avaliação da ficha certa", () => {
   assert.equal(links.avaliarGoogle, `https://search.google.com/local/writereview?placeid=${casa.placeId}`);
 });
 test("a página mostra os dois botões iguais, sem prêmio em troca de nota", () => {
-  const h = paginaInicio(), s = h.slice(h.indexOf('id="nota"'), h.indexOf('id="fim"'));
+  const h = paginaSite(), s = h.slice(h.indexOf('id="nota"'), h.indexOf('id="fim"'));
   const cl = (id: string) => s.match(new RegExp(`<a class="([^"]+)" id="${id}"`))?.[1];
   assert.ok(cl("nota-google"));
   assert.equal(cl("nota-google"), cl("nota-whats"));

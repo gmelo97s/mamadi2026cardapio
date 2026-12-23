@@ -17,11 +17,5 @@ export const volta = (classe = "") =>
 export const raios = (classe = "") =>
   `<svg class="raios ${classe}" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><path d="M8 34 4 8M24 32 34 6M36 42 56 26"/></svg>`;
 
-export const coroa = (classe = "") =>
-  `<svg class="rabisco ${classe}" viewBox="0 0 100 72" aria-hidden="true" focusable="false"><path pathLength="1" d="M10 62 6 18 30 40 46 6 60 38 92 12 84 60C60 54 34 55 10 62Z"/></svg>`;
-
 export const coracao = (classe = "") =>
   `<svg class="rabisco ${classe}" viewBox="0 0 80 74" aria-hidden="true" focusable="false"><path pathLength="1" d="M40 66C16 48 4 34 8 19C12 5 32 5 38 22C44 5 66 3 72 18C76 34 58 50 38 68"/></svg>`;
-
-export const seta = (classe = "") =>
-  `<svg class="rabisco ${classe}" viewBox="0 0 90 80" aria-hidden="true" focusable="false"><path pathLength="1" d="M6 8C40 6 66 24 68 64M52 50 68 66 82 46"/></svg>`;

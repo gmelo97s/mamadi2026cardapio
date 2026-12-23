@@ -3,7 +3,9 @@
 Site e cardápio do Mamadi, em frente à Praça Roosevelt, São Paulo.
 No ar: https://mamadi2026cardapio.vercel.app
 
-Tudo sai do logo: o medalhão vira moldura, botão e prato do 3D; a fita vermelha leva os nomes; o hambúrguer abre o menu; a Mamadi do desenho escuta, pisca e reage. A letra e as cores são as do feed.
+O site é uma rolagem só: a Mamadi na porta, COMER, BEBER, a casa, a avaliação e o caminho até lá. Tudo sai do logo: o medalhão vira moeda, moldura e botão; a fita vermelha leva os nomes; a Mamadi do desenho escuta, pisca e reage. A letra e as cores são as do feed.
+
+`/` começa na Mamadi. `/cardapio`, o endereço do QR da mesa, é a mesma página começando em COMER.
 
 ## Rodar
 
@@ -23,6 +25,8 @@ Tudo que entra na branch `main` é publicado sozinho pela Vercel.
 | Foto | troque o arquivo em `public/fotos` (832 x 1040) e a miniatura em `public/fotos/p` (264 x 330), mesmo nome |
 | Vídeo curto no lugar da foto | `public/videos/nome.mp4` e `video: "nome"` no item |
 | "Vai bem com" | `src/dados/combina.ts` |
+| Etiqueta que junta itens parecidos (Promo, Com bacon, Docinho) | `src/dados/etiquetas.ts` |
+| Fotos do carrossel da casa | `public/casa/turma-*.webp` (a pessoa recortada) e `turma-*-fundo.webp`, e a frase em `src/paginas/site.ts` |
 | Endereço, WhatsApp, iFood, horário das comidinhas | `src/dados/casa.ts` |
 | Modelo 3D | `public/3d/nome.glb` (Android) e `nome.usdz` (iPhone), e `ra: "nome"` no item |
 
@@ -31,6 +35,9 @@ Itens com `confirmar: true` aparecem com o aviso "Confirma com a equipe se tá v
 ## Como funciona
 
 - `src/paginas` monta o HTML na publicação: o cardápio inteiro já vem pronto, antes do JavaScript.
+- `src/js/comum.ts` move as cenas conforme a rolagem. Cada cena tem o seu arquivo: `comer.ts` (a foto vira moeda e o burger se desmonta), `beber.ts` e `liquido.ts` (a tela enche de drink), `roda.ts` (o carrossel que se divide em quatro).
+- `src/js/doca.ts` leva os botões Comer e Beber da capa até a barra de baixo. `src/js/viagem.ts` faz a passagem quando alguém toca neles.
+- `src/js/vivo.ts` põe cada linha em movimento na hora em que ela chega, sem deixar buraco para quem rola rápido.
 - `src/js/entende.ts` entende o pedido falado ou escrito ("tô com fome e tenho 30 reais", "drink da Beyoncé") no próprio aparelho. Nada é enviado para fora por nós; a transcrição da voz é a do navegador.
 - `src/js/ra.ts` abre a câmera em tamanho real: Visualização Rápida no iPhone, Scene Viewer no Android, 3D com código para o celular no computador.
 - `src/js/comanda.ts` guarda a lista da mesa só naquele celular. Não é pedido.

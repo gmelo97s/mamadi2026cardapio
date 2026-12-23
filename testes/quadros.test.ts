@@ -3,7 +3,7 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import { test } from "node:test";
 import { categorias, itens } from "../src/dados/cardapio.ts";
 import { medida, modelos, quadrosDa } from "../src/dados/quadros.ts";
-import { paginaCardapio } from "../src/paginas/cardapio.ts";
+import { paginaSite } from "../src/paginas/site.ts";
 
 const publico = new URL("../public", import.meta.url).pathname;
 const medidas = JSON.parse(readFileSync(new URL("../src/dados/quadros.json", import.meta.url), "utf8")) as Record<string, { nome: number }>;
@@ -34,7 +34,7 @@ test("só divide o quadro quem tem a mesma foto, e o quadro dividido tem título
   }
 });
 test("a página traz um destaque por categoria, com nome, e o texto que o leitor de tela lê", () => {
-  const h = paginaCardapio();
+  const h = paginaSite();
   for (const c of categorias) { assert.ok(h.includes(`data-story="${c.id}"`), c.id); assert.ok(modelos[c.id], c.id); }
   assert.ok(/id="st-aviso"[^>]*aria-live/.test(h) || /aria-live[^>]*id="st-aviso"/.test(h));
 });

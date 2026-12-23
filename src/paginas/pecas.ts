@@ -1,10 +1,12 @@
-import { casa, links } from "../dados/casa.ts";
+import { categorias } from "../dados/cardapio.ts";
+import { links } from "../dados/casa.ts";
+import { etiquetasDe, nomeEm, type Etiqueta } from "../dados/etiquetas.ts";
 import type { Item } from "../dados/tipos.ts";
 import { larguraCartaz } from "../marca/letras.ts";
 import { hamburguer, logo, mascote, rosto } from "../marca/logo.ts";
 import { coracao, risco, volta } from "../marca/pincel.ts";
 
-/* Peças usadas nas duas páginas: topo, barra de baixo, busca por voz, comanda, favoritos, preço e título. */
+/* Peças do site inteiro: topo com as bolinhas, barra de baixo, menu, busca por voz, comanda, favoritos, etiquetas, preço e título. */
 
 export const reais = (c: number) => (c / 100).toFixed(2).replace(".", ",");
 /** R$ 25 ou R$ 29,90: sem centavos quando é redondo. */
@@ -71,7 +73,11 @@ export const icone = {
   whats: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.5-.7-2.4-1.3-3.4-3-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.5L9.5 7.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>`,
   google: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.9a5 5 0 0 1-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.7 3.3-7.9Z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.5-2.7c-1 .7-2.3 1-3.8 1-2.9 0-5.3-1.9-6.2-4.5H2.2v2.8A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7.1H2.2a11 11 0 0 0 0 9.8l3.6-2.8Z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.6l3.2-3.1A11 11 0 0 0 2.2 7.1l3.6 2.8C6.7 7.3 9.1 5.4 12 5.4Z"/></svg>`,
   insta: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>`,
-  moto: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l-1.3 12.5H5.3ZM8.5 8V6.5a3.5 3.5 0 0 1 7 0V8M8.5 12.5c1 2.8 6 2.8 7 0"/></svg>`,
+lupa: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m15.8 15.8 5 5"/></svg>`,
+  vai: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M12.5 5.5 19 12l-6.5 6.5"/></svg>`,
+  mais1: `<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.2 2.2 3.8 3.8-3.8 3.8"/></svg>`,
+  copo: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5h14l-1.7 12.6a1.6 1.6 0 0 1-1.6 1.4H8.3a1.6 1.6 0 0 1-1.6-1.4ZM5.8 12.5h12.4M12.5 7.5 14.5 2h3.5"/></svg>`,
+  estrela: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 1.8 3 6.7 7.2.8-5.4 4.9 1.5 7.2L12 17.7l-6.3 3.7 1.5-7.2L1.8 9.3 9 8.5Z"/></svg>`,
 };
 
 /** Coração que guarda o item. Mora do lado do link do item, nunca dentro dele. */
@@ -79,34 +85,46 @@ export const fav = (i: Pick<Item, "id" | "nome">, guardado = false, classe = "")
 /** Coração do menu de cima: abre os favoritos e diz quantos são. */
 export const verFavoritos = (classe = "") => `<button class="ver-fav ${classe}" type="button" data-abre="favoritos" aria-haspopup="dialog" aria-label="Seus favoritos">${icone.coracao}<b data-fav-n></b></button>`;
 
-export const topo = (inicio: boolean) => `<header class="topo" id="topo">
-<a class="topo-marca" href="/" aria-label="Mamadi Food, início"${inicio ? ' data-topo' : ""}>${logo("logo-mini", "")}<span class="etiqueta etiqueta--linha">Mamadi</span></a>
-<div class="topo-lado">${verFavoritos()}<button class="menu-botao" type="button" id="abre-menu" aria-haspopup="dialog" aria-controls="menu" aria-label="Abrir menu"><svg viewBox="430 895 222 185" aria-hidden="true">${hamburguer}</svg></button></div>
+/** Etiqueta clicável: abre a folha com todo mundo que tem a ver com o item. */
+export const etiqueta = (e: Etiqueta, i: Item) => `<button class="marca marca--${e.id}" type="button" data-etiqueta="${e.id}" aria-label="${nomeEm(e, i)}: ver todos">${nomeEm(e, i)}${icone.mais1}</button>`;
+/** As etiquetas do item, da que mais ajuda a escolher para a que menos ajuda. */
+export const etiquetas = (i: Item, ate = 1) => etiquetasDe(i).slice(0, ate).map((e) => etiqueta(e, i)).join("");
+
+/* Bolinhas: cada parte do cardápio, com cara de story. Ficam presas no topo em Comer e em Beber; a da parte em que a pessoa está acende e enche conforme ela rola. */
+const bolas = (grupo: "comer" | "beber", nome: string) => `<nav class="bolas" data-bolas="${grupo}" aria-label="${nome}"><ul>${categorias.filter((c) => c.grupo === grupo).map((c, n) => `<li style="--n:${n}"><button class="dq" type="button" data-story="${c.id}" aria-label="${c.nome}: ver as fotos"><span class="dq-anel"><span class="dq-disco"><img src="/selos/p/${c.id}.webp" width="132" height="132" alt=""></span></span><b>${c.curto}</b></button></li>`).join("")}</ul></nav>`;
+
+/** Símbolo do menu: dois traços que viram um X. */
+const tracos = `<span class="tracos" aria-hidden="true"><i></i><i></i></span>`;
+export const topo = () => `<header class="topo" id="topo">
+<button class="menu-botao" type="button" id="abre-menu" data-abre="menu" aria-haspopup="dialog" aria-controls="menu" aria-label="Abrir menu">${tracos}<span class="menu-nome">Menu</span></button>
+<div class="topo-meio"><a class="topo-marca" href="/" aria-label="Mamadi Food, início">${logo("logo-mini", "")}</a>${bolas("comer", "Comidas")}${bolas("beber", "Bebidas")}</div>
+${verFavoritos()}
 </header>`;
 
 export const menu = () => `<dialog class="folha folha--menu" id="menu" aria-label="Menu">
-<button class="fecha" type="button" data-fecha aria-label="Fechar menu">${icone.fecha}</button>
-<nav class="menu-links">
-<a href="/cardapio#comer"><span>Comer</span></a>
-<a href="/cardapio#beber"><span>Beber</span></a>
-<button type="button" data-abre="busca" data-voz><span>Falar</span></button>
-<a href="/#casa"><span>A casa</span></a>
-<a href="/#nota"><span>Avaliar</span></a>
+<div class="menu-topo"><button class="menu-botao" type="button" data-fecha aria-label="Fechar menu">${tracos}</button></div>
+<nav class="teclas">
+<a class="tecla tecla--foto" href="#comer" data-ir="comer"><span>Comer</span><img src="/selos/lanches.webp" width="665" height="629" loading="lazy" decoding="async" alt=""></a>
+<a class="tecla tecla--foto tecla--beber" href="#beber" data-ir="beber"><span>Beber</span><img src="/selos/drinks.webp" width="640" height="700" loading="lazy" decoding="async" alt=""></a>
+<button class="tecla" type="button" data-abre="busca"><span>Pesquisar</span><i>${icone.lupa}</i></button>
+<a class="tecla" href="#casa"><span>A casa</span><i>${icone.vai}</i></a>
+<a class="tecla" href="#nota"><span>Avaliar</span><i>${icone.estrela}</i></a>
 </nav>
 <div class="menu-atalhos"><button type="button" data-abre="favoritos">${icone.coracao}<span>Favoritos</span><b data-fav-n></b></button><button type="button" data-abre="comanda">${icone.lista}<span>Comanda</span><b data-comanda-n></b></button><button type="button" data-guia>${icone.ajuda}<span>Como usar</span></button></div>
-<div class="menu-pe"><a class="botao" href="${links.ifood}" target="_blank" rel="noopener">${icone.moto}Pedir no iFood</a><a class="etiqueta" href="${links.instagram}" target="_blank" rel="noopener">@${casa.instagram}</a><a class="etiqueta" href="${links.mapa}" target="_blank" rel="noopener">Como chegar</a></div>
+<div class="menu-pe"><a class="botao" href="${links.instagram}" target="_blank" rel="noopener">${icone.insta}Instagram</a><a class="botao" href="${links.mapa}" target="_blank" rel="noopener">${icone.pino}Como chegar</a></div>
 </dialog>`;
 
 /**
- * Doca: a barra de baixo (cardápio, a Mamadi que escuta, iFood) e, saindo de trás dela que nem papel de maquininha,
- * o resumo da comanda: quantos itens, quanto deu e onde ver.
+ * Doca: Comer, a Mamadi que escuta e Beber. Na primeira tela são os dois botões grandes; quando a pessoa rola, os mesmos botões
+ * se juntam, a Mamadi nasce do meio e eles viram a barra (js/doca.ts). De trás dela sai a tira de papel com o resumo da comanda.
  */
-export const barra = (pagina: "inicio" | "cardapio") => `<div class="doca${pagina === "inicio" ? " fora" : ""}" id="doca">
+export const barra = () => `<div class="doca" id="doca">
 <button class="tira" type="button" id="tira" data-abre="comanda" tabindex="-1"><span class="tira-a"><small id="tira-n"></small><b id="tira-t"></b></span><span class="tira-b">${icone.sobe}Ver comanda</span></button>
-<nav class="barra" id="barra" aria-label="Atalhos">
-<a class="barra-item" href="${pagina === "inicio" ? "/cardapio" : "#comer"}"${pagina === "cardapio" ? ' aria-current="page"' : ""}><svg viewBox="430 895 222 185" fill="currentColor" aria-hidden="true">${hamburguer}</svg><span>${pagina === "inicio" ? "Cardápio" : "Menu"}</span></a>
+<nav class="barra" id="barra" aria-label="Cardápio">
+<svg class="barra-forma" aria-hidden="true" focusable="false"><defs><linearGradient id="g-doca" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0"><stop offset="0"/><stop offset=".42"/><stop offset=".58"/><stop offset="1"/></linearGradient></defs><path id="df-barra"/><path id="df-luz" fill="url(#g-doca)"/></svg>
+<a class="barra-ir" href="#comer" data-ir="comer"><span class="barra-txt"><svg viewBox="430 895 222 185" fill="currentColor" aria-hidden="true">${hamburguer}</svg><b>Comer</b></span></a>
 <button class="barra-voz" type="button" data-abre="busca" data-voz aria-label="Falar o que você quer">${mascote("", "sorriso")}<i>${icone.mic}</i></button>
-<a class="barra-item" href="${links.ifood}" target="_blank" rel="noopener">${icone.moto}<span>iFood</span></a>
+<a class="barra-ir" href="#beber" data-ir="beber"><span class="barra-txt">${icone.copo}<b>Beber</b></span></a>
 </nav></div>`;
 
 export const busca = () => `<dialog class="folha folha--busca" id="busca" aria-label="Fala com a Mamadi" data-modo="grande" data-estado="pronta">
@@ -142,8 +160,10 @@ export const favoritos = () => `<dialog class="folha folha--fav" id="favoritos" 
 <div class="fv-pe" id="fv-pe" hidden><button class="fv-conta" type="button" data-abre="comanda"><span><small id="fv-n"></small><b id="fv-t"></b></span><span>Ver comanda</span></button></div>
 </dialog>`;
 
-export const rodape = () => `<footer class="rodape">
-<p>${casa.rua}, ${casa.bairro}. ${casa.cidade}, ${casa.cep}</p>
-<p>Fotos ilustrativas. Preços podem mudar sem aviso.</p>
-<p>Venda e consumo de bebida alcoólica só para maiores de 18 anos. Bebeu, não dirige. Ouviu?</p>
-</footer>`;
+/** Folha das etiquetas: todo mundo que tem a ver, e as outras etiquetas para continuar passeando. */
+export const grupo = () => `<dialog class="folha folha--grupo" id="grupo" aria-labelledby="gr-nome">
+<button class="fecha" type="button" data-fecha aria-label="Fechar">${icone.fecha}</button>
+<div class="gr-topo" id="gr-nome" aria-live="polite"></div>
+<div class="gr-outras" id="gr-outras"></div>
+<ul class="busca-res gr-lista" id="gr-lista"></ul>
+</dialog>`;

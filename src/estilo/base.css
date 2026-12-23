@@ -13,8 +13,6 @@
   --chapeu: #efefef;
   /* do feed */
   --creme: #f4e8d0;
-  --barro: #4f0f02;
-  --barro-claro: #7a1c06;
   --papel: #ecd6bb;
   --caneta: #26307f;
   --marcador: #df2118;
@@ -28,12 +26,12 @@
   --largo: 1240px;
   --sai: cubic-bezier(0.16, 1, 0.3, 1);
   --quica: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --topo: calc(env(safe-area-inset-top, 0px) + 64px);
+  --topo: calc(env(safe-area-inset-top, 0px) + 82px); /* o topo com as bolinhas */
   --barra: calc(env(safe-area-inset-bottom, 0px) + 98px); /* o que a barra de baixo e o botão da Mamadi ocupam; no computador ela fica no canto */
   color-scheme: dark;
 }
 .tem-comanda { --barra: calc(env(safe-area-inset-bottom, 0px) + 142px); } /* com a tira da comanda saindo de trás da barra */
-@media (min-width: 900px) { :root, .tem-comanda { --barra: 0px; } }
+@media (min-width: 900px) and (min-height: 501px) { :root, .tem-comanda { --barra: 0px; } }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--preto); scrollbar-gutter: stable; overflow-x: hidden; overflow-x: clip; -webkit-text-size-adjust: 100%; scrollbar-color: #5a3a22 var(--preto); }
@@ -57,8 +55,8 @@ a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transpar
 .cartaz .l { display: block; white-space: nowrap; }
 .cartaz .l + .l { margin-top: 0.02em; }
 .cartaz .recuo { margin-left: 0.28em; }
-.cartaz .mini { font-size: 0.42em; line-height: 1; }
 .risco { width: 62%; height: 0.2em; margin: 0.1em 0 0 0.35em; fill: var(--laranja); overflow: visible; }
+.volta { max-width: none; }
 .volta path { fill: none; stroke: var(--marcador); stroke-width: 4.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .raios { width: 34px; }
 .raios path { fill: none; stroke: var(--laranja); stroke-width: 5; stroke-linecap: round; }
@@ -77,30 +75,11 @@ a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transpar
 .botao:active { transform: scale(0.96); }
 .botao--creme { --cor: var(--creme); }
 .botao--vazado { --cor: transparent; --txt: var(--creme); box-shadow: inset 0 0 0 2px currentColor; }
-.botao--preto { --cor: var(--preto); --txt: var(--creme); }
 .botao svg { width: 1.15em; height: 1.15em; flex: none; }
 @media (hover: hover) { .botao:hover { transform: translateY(-3px) rotate(-1deg); } }
 
-/* ——— selo: o logo como moldura do produto ——— */
 .logo { width: 100%; height: auto; overflow: visible; }
-.selo { position: relative; aspect-ratio: 1020 / 1080; }
-.selo > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.selo-giro { animation: gira 42s linear infinite; transform-origin: 50.13% 41.76%; will-change: transform; }
-.s-giro { font: 700 40px Asap, sans-serif; fill: #f4f4f4; }
-.selo-foto { position: absolute; left: 50%; bottom: 25%; width: 78%; max-height: 82%; object-fit: contain; object-position: 50% 100%; transform: translateX(-50%); }
-.selo > .selo-faixa { inset: auto; left: 9.4%; top: 64.6%; width: 87%; height: auto; }
-.s-nome { font-family: Asap, sans-serif; font-weight: 800; fill: #fbf6f0; letter-spacing: -0.5px; }
 @keyframes gira { to { transform: rotate(360deg); } }
-.js .cat-selo .l-arco { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.9s var(--sai) 0.1s; }
-.js .cat-selo .l-disco { transform: scale(0.4); transform-origin: 510px 451px; transition: transform 0.8s var(--quica); }
-.js .cat-selo .selo-foto { opacity: 0; transform: translate(-50%, 16%) scale(0.72) rotate(-9deg); transition: transform 0.8s var(--quica) 0.12s, opacity 0.2s linear 0.12s; }
-.js .cat-selo .selo-faixa { transform: scaleX(0); opacity: 0; transition: transform 0.6s var(--sai) 0.22s, opacity 0.15s linear 0.22s; }
-.js .cat-selo .selo-giro { opacity: 0; transition: opacity 0.6s linear 0.3s; animation-play-state: paused; }
-.js .visto .cat-selo .l-arco { stroke-dashoffset: 0; }
-.js .visto .cat-selo .l-disco { transform: none; }
-.js .visto .cat-selo .selo-foto { opacity: 1; transform: translate(-50%, 0); }
-.js .visto .cat-selo .selo-faixa { transform: none; opacity: 1; }
-.js .visto .cat-selo .selo-giro { opacity: 1; animation-play-state: running; }
 
 /* ——— a Mamadi do logo ——— */
 .mascote { overflow: visible; }
@@ -120,18 +99,56 @@ a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transpar
 .piscando .m-palpebra { animation: pisca 0.2s linear; }
 @keyframes pisca { 0%, 100% { transform: translateY(-104%); } 45%, 60% { transform: none; } }
 
-/* ——— topo ——— */
-.topo { position: fixed; inset: 0 0 auto; z-index: 60; display: flex; align-items: center; justify-content: space-between; height: var(--topo); padding: env(safe-area-inset-top, 0px) var(--lado) 0; pointer-events: none; }
-.topo > * { pointer-events: auto; }
-.topo-marca { display: flex; align-items: center; gap: 12px; }
-.topo-marca .logo { width: 46px; }
-.topo-marca .etiqueta { letter-spacing: 0.34em; font-size: 0.8125rem; transition: opacity 0.3s, translate 0.5s var(--sai); }
-.desceu .topo-marca .etiqueta { opacity: 0; translate: -10px 0; }
-.topo-lado { display: flex; align-items: center; gap: 6px; }
-.menu-botao { position: relative; width: 54px; height: 54px; display: grid; place-items: center; margin-right: -6px; border-radius: 50%; background: rgb(11 6 4 / 0.72); }
-.menu-botao svg { width: 32px; height: 32px; fill: var(--laranja); overflow: visible; }
-.menu-botao path { transition: transform 0.45s var(--quica); transform-box: fill-box; }
-@media (hover: hover) { .menu-botao:hover .h-pao { transform: translateY(-14px) rotate(-6deg); } .menu-botao:hover .h-base { transform: translateY(10px); } }
+/* ——— topo: menu, o logo ou as bolinhas, e os favoritos ——— */
+.topo { position: fixed; inset: 0 0 auto; z-index: 60; display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px; align-items: center; height: var(--topo); padding: env(safe-area-inset-top, 0px) 5px 0; pointer-events: none; }
+.topo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--preto); box-shadow: 0 1px 0 var(--fio); transform: translateY(-103%); transition: transform 0.45s var(--sai); }
+.topo > button { pointer-events: auto; }
+:is([data-parte="comer"], [data-parte="beber"], [data-parte="casa"]) .topo::before { transform: none; }
+.topo-meio { position: relative; height: 100%; display: grid; align-items: center; min-width: 0; }
+.topo-meio > * { grid-area: 1 / 1; }
+.topo-marca { justify-self: center; width: 58px; pointer-events: auto; transition: transform 0.5s var(--quica), opacity 0.2s, visibility 0.5s; }
+:is([data-parte="comer"], [data-parte="beber"]) .topo-marca { transform: translateY(-96px) rotate(-30deg); opacity: 0; visibility: hidden; }
+/* dois traços: um símbolo só, sem lanche e sem lista. Aberto, viram um X */
+.menu-botao { position: relative; display: flex; align-items: center; gap: 9px; width: 48px; height: 48px; margin-left: 2px; border-radius: 24px; background: rgb(11 6 4 / 0.72); }
+.tracos { flex: none; position: relative; width: 48px; height: 48px; }
+.tracos i { position: absolute; left: 13px; top: 22px; width: 22px; height: 3.5px; border-radius: 2px; background: var(--laranja); transition: transform 0.45s var(--quica), width 0.35s var(--sai); }
+.tracos i:first-child { transform: translateY(-4.5px); }
+.tracos i:last-child { width: 14px; transform: translateY(4.5px); }
+.menu-nome { position: absolute; left: 48px; font: 700 0.9375rem/1 Asap, sans-serif; opacity: 0; translate: -8px 0; pointer-events: none; transition: opacity 0.25s, translate 0.45s var(--sai); }
+.topo .menu-botao { transition: width 0.5s var(--sai); }
+:is([data-parte="inicio"], html:not([data-parte])) .topo .menu-botao { width: 100px; }
+:is([data-parte="inicio"], html:not([data-parte])) .menu-nome { opacity: 1; translate: none; }
+@media (hover: hover) { .topo .menu-botao:hover .tracos i:last-child { width: 22px; } }
+
+/* bolinhas: cada parte do cardápio, com cara de story. A da parte em que a pessoa está enche o anel conforme ela rola */
+.bolas { min-width: 0; visibility: hidden; transition: visibility 0.5s; }
+[data-parte="comer"] [data-bolas="comer"], [data-parte="beber"] [data-bolas="beber"] { visibility: visible; pointer-events: auto; }
+.bolas ul { display: flex; justify-content: safe center; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+.bolas ul::-webkit-scrollbar { display: none; }
+[data-bolas="beber"] ul { padding: 0 8px; -webkit-mask: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 20px), transparent); mask: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 20px), transparent); }
+.bolas li { flex: none; width: max(25%, 53px); max-width: 78px; transform: translateY(-92px) scale(0.6); transition: transform 0.5s cubic-bezier(0.5, 0, 0.8, 0.4); transition-delay: calc(var(--n) * 22ms); }
+[data-bolas="beber"] li { width: 66px; }
+[data-parte="comer"] [data-bolas="comer"] li, [data-parte="beber"] [data-bolas="beber"] li { transform: none; transition: transform 0.62s var(--quica); transition-delay: calc(0.1s + var(--n) * 65ms); }
+.dq { display: grid; justify-items: center; gap: 5px; width: 100%; padding: 6px 0 5px; }
+.dq-anel { position: relative; width: clamp(44px, 13.4vw, 54px); aspect-ratio: 1; border-radius: 50%; padding: 4px; transition: transform 0.45s var(--quica); }
+.dq-anel::before { content: ""; position: absolute; inset: 0; border-radius: 50%; padding: 2.5px; background: conic-gradient(from 200deg, var(--faixa), var(--laranja) 38%, #ffc27a 62%, var(--laranja) 78%, var(--faixa)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.dq.visto .dq-anel::before { background: rgb(244 232 208 / 0.34); padding: 1.5px; }
+.dq.agora .dq-anel { transform: scale(1.06); }
+.dq.agora .dq-anel::before { padding: 3.5px; background: conic-gradient(var(--laranja) calc(var(--pr, 0) * 1turn), rgb(244 232 208 / 0.28) calc(var(--pr, 0) * 1turn + 2deg)); }
+[data-bolas="beber"] .dq.agora .dq-anel::before { background: conic-gradient(#ff3b2a calc(var(--pr, 0) * 1turn), rgb(244 232 208 / 0.28) calc(var(--pr, 0) * 1turn + 2deg)); }
+.dq-disco { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: var(--disco); overflow: hidden; overflow: clip; }
+.dq-disco img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.5s var(--quica); }
+.dq b { font: 600 clamp(0.625rem, 2.95vw, 0.75rem)/1 Asap, sans-serif; white-space: nowrap; color: var(--suave); transition: color 0.2s; }
+.dq.agora b { color: var(--creme); font-weight: 800; }
+.dq:active .dq-anel { transform: scale(0.9); }
+.dq:focus-visible { outline: 0; }
+.dq:focus-visible .dq-anel { outline: 3px solid var(--creme); outline-offset: 2px; } /* em volta da bolinha: no botão inteiro a faixa do topo cortava o contorno */
+.dq.carregando .dq-anel::before { animation: roda 0.9s linear infinite; }
+@keyframes roda { to { rotate: 1turn; } }
+@media (hover: hover) { .dq:hover .dq-disco img { transform: scale(1.12) rotate(-5deg); } }
+@media (min-width: 900px) and (min-height: 501px) { .topo { padding-inline: 16px; grid-template-columns: 110px minmax(0, 1fr) 110px; } .topo > .ver-fav { justify-self: end; } .bolas li, [data-bolas="beber"] li { width: 84px; } .dq b { font-size: 0.8125rem; } }
+html:not(.js) .bolas, html:not(.js) .topo > button { display: none; }
+html:not(.js) .topo { position: absolute; }
 
 /* ——— corações: guardar um item e ver os guardados ——— */
 .fav { flex: none; display: grid; place-items: center; width: 48px; height: 48px; color: var(--creme); }
@@ -140,19 +157,19 @@ a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transpar
 .fav[aria-pressed="true"] svg { fill: currentColor; }
 .fav-voa { position: fixed; z-index: 200; width: 30px; color: var(--marcador); pointer-events: none; }
 .fav-voa svg { fill: currentColor; }
-.ver-fav { position: relative; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; background: rgb(11 6 4 / 0.72); }
+.ver-fav { position: relative; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: rgb(11 6 4 / 0.72); }
 .ver-fav svg { width: 27px; height: 27px; }
-.ver-fav.tem svg { width: 35px; height: 35px; fill: var(--faixa); stroke: none; }
+.ver-fav.tem svg { width: 33px; height: 33px; fill: var(--faixa); stroke: none; }
 .ver-fav b { position: absolute; inset: 0 0 2px; display: grid; place-items: center; font: 800 0.875rem/1 Asap, sans-serif; color: #fff; }
 .ver-fav b:empty { display: none; }
 
-/* ——— entradas: o título bate na página e a pincelada corre por baixo ——— */
-.js .cartaz:not(.ja) .l { opacity: 0; transform: translate3d(0, 0.34em, 0) rotate(2.5deg) scale(1.14); transform-origin: 0 100%; }
-.js .cartaz.visto .l { opacity: 1; transform: none; transition: transform 0.62s var(--sai), opacity 0.16s linear; }
-.js .cartaz.visto .l + .l { transition-delay: 0.1s; }
-.js .cartaz.visto .l + .l + .l { transition-delay: 0.2s; }
-.js .cartaz:not(.ja) .risco { clip-path: inset(-20% 100% -20% 0); }
-.js .cartaz.visto .risco { clip-path: inset(-20% -4% -20% 0); transition: clip-path 0.7s cubic-bezier(0.6, 0, 0.2, 1) 0.34s; }
+/* ——— entradas: o título bate na página e a pincelada corre por baixo. Sai da tela, volta a bater quando a pessoa voltar (js/vivo.ts) ——— */
+.vivo .cartaz:not(.ja) .l { opacity: 0; transform: translate3d(0, 0.34em, 0) rotate(2.5deg) scale(1.14); transform-origin: 0 100%; }
+.vivo .cartaz.visto .l { opacity: 1; transform: none; transition: transform 0.62s var(--sai), opacity 0.16s linear; }
+.vivo .cartaz.visto .l + .l { transition-delay: 0.1s; }
+.vivo .cartaz.visto .l + .l + .l { transition-delay: 0.2s; }
+.vivo .cartaz:not(.ja) .risco { clip-path: inset(-20% 100% -20% 0); }
+.vivo .cartaz.visto .risco { clip-path: inset(-20% -4% -20% 0); transition: clip-path 0.7s cubic-bezier(0.6, 0, 0.2, 1) 0.34s; }
 
 /* ——— trocas de tela ——— */
 /* a troca animada entre páginas é ligada no <head> (cabeca.ts): se chegasse com este arquivo, o navegador desistia dela em links com # */
@@ -163,7 +180,7 @@ a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transpar
 ::view-transition-new(root) { animation: chega 0.27s 0.12s linear both; }
 @keyframes chega { from { opacity: 0; } }
 @keyframes apaga { to { opacity: 0; } }
-/* pulo comprido dentro do cardápio: só a página anda; barra, abas e topo ficam no lugar */
+/* pulo comprido dentro da página: só o conteúdo anda; topo e barra ficam no lugar */
 html[data-vai]::view-transition-new(root), html[data-vai]::view-transition-old(root) { animation: vem-baixo 0.46s var(--sai) both; }
 html[data-vai="desce"]::view-transition-old(root) { animation-name: vai-cima; }
 html[data-vai="sobe"]::view-transition-new(root) { animation-name: vem-cima; }
@@ -173,10 +190,10 @@ html[data-vai="sobe"]::view-transition-old(root) { animation-name: vai-baixo; }
 @keyframes vem-cima { from { transform: translateY(-100vh); } }
 @keyframes vai-baixo { to { transform: translateY(40vh); filter: brightness(0.3); } }
 html[data-vai] .doca { view-transition-name: doca; }
-html[data-vai] .abas { view-transition-name: abas; }
-::view-transition-group(doca), ::view-transition-group(abas) { z-index: 5; animation: none; }
-::view-transition-old(doca), ::view-transition-old(abas) { display: none; }
-::view-transition-new(doca), ::view-transition-new(abas) { animation: none; }
+html[data-vai] .topo { view-transition-name: topo; }
+::view-transition-group(doca), ::view-transition-group(topo) { z-index: 5; animation: none; }
+::view-transition-old(doca), ::view-transition-old(topo) { display: none; }
+::view-transition-new(doca), ::view-transition-new(topo) { animation: none; }
 
 /* endereço que não existe */
 .erro { min-height: 100svh; display: grid; align-content: center; justify-items: start; gap: 34px; padding: 40px var(--lado); max-width: 720px; margin: 0 auto; }
@@ -187,15 +204,13 @@ html[data-vai] .abas { view-transition-name: abas; }
 /* iPhone parado no iOS 15 não conhece "clip" */
 @supports not (overflow: clip) {
   html { overflow-x: hidden; }
-  .hero, .pregao-tela, .painel, .monta, .divas, .diva, .ra, .voz, .nota, .fim, .porta, .poster a, .dv a, .tipos-foto, .virada-tela, .ficha-foto, .mesa-qr { overflow: hidden; }
+  .hero, .pregao-tela, .painel, .edit-tela, .roda-tela, .cc-fundo, .nota, .fim, .linha-foto, .dv-foto, .ficha-foto, .mesa-qr { overflow: hidden; }
 }
 
 html:not(.js) .doca { display: none; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
-  .js .cartaz:not(.ja) .l { opacity: 1; transform: none; }
-  .js .cartaz:not(.ja) .risco { clip-path: none; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
 }
 
 /* ondas em volta da Mamadi quando ela escuta */

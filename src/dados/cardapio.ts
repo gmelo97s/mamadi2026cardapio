@@ -15,17 +15,17 @@ import type { CatId, Categoria, Item } from "./tipos.ts";
 const R = (reais: number) => Math.round(reais * 100);
 
 export const categorias: Categoria[] = [
-  { id: "lanches", grupo: "comer", nome: "Lanches e burgers", curto: "Lanches", arco: "Burger", frase: ["Lava a mão", "antes."] },
-  { id: "pratos", grupo: "comer", nome: "Comidinhas da Mamadi", curto: "Comidinhas", arco: "Almoço", frase: ["Come", "direito."] },
-  { id: "porcoes", grupo: "comer", nome: "Porções", curto: "Porções", arco: "Petisco", frase: ["Divide com", "seu irmão."] },
-  { id: "tabuas", grupo: "comer", nome: "Tábuas", curto: "Tábuas", arco: "Na brasa", frase: ["Chama", "todo mundo."] },
-  { id: "divas", grupo: "beber", nome: "Divas Pop", curto: "Divas Pop", arco: "Drinks", frase: ["Diva?", "Aqui tem 12."] },
-  { id: "drinks", grupo: "beber", nome: "Caipirinhas e drinks", curto: "Caipirinhas", arco: "Drinks", frase: ["Só mais", "uma."] },
-  { id: "copao", grupo: "beber", nome: "Copão", curto: "Copão", arco: "Gelado", frase: ["Vem", "de dois."] },
-  { id: "cervejas", grupo: "beber", nome: "Litrão e cervejas", curto: "Cervejas", arco: "Gelada", frase: ["Tá", "trincando."], lista: true },
-  { id: "doses", grupo: "beber", nome: "Doses e cachaças", curto: "Doses", arco: "Cachaça", frase: ["Juízo,", "hein."], lista: true },
-  { id: "prontos", grupo: "beber", nome: "Vinhos e prontos", curto: "Vinhos", arco: "Brinde", frase: ["É só", "abrir."], lista: true },
-  { id: "sem-alcool", grupo: "beber", nome: "Sem álcool e extras", curto: "Sem álcool", arco: "Suave", frase: ["Bebe", "água."], lista: true },
+  { id: "lanches", grupo: "comer", nome: "Lanches e burgers", curto: "Lanches", arco: "Burger" },
+  { id: "pratos", grupo: "comer", nome: "Comidinhas da Mamadi", curto: "Comidinhas", arco: "Almoço" },
+  { id: "porcoes", grupo: "comer", nome: "Porções", curto: "Porções", arco: "Petisco" },
+  { id: "tabuas", grupo: "comer", nome: "Tábuas", curto: "Tábuas", arco: "Na brasa" },
+  { id: "divas", grupo: "beber", nome: "Divas Pop", curto: "Divas Pop", arco: "Drinks" },
+  { id: "drinks", grupo: "beber", nome: "Caipirinhas e drinks", curto: "Caipirinhas", arco: "Drinks" },
+  { id: "copao", grupo: "beber", nome: "Copão", curto: "Copão", arco: "Gelado" },
+  { id: "cervejas", grupo: "beber", nome: "Litrão e cervejas", curto: "Cervejas", arco: "Gelada", lista: true },
+  { id: "doses", grupo: "beber", nome: "Doses e cachaças", curto: "Doses", arco: "Cachaça", lista: true },
+  { id: "prontos", grupo: "beber", nome: "Vinhos e prontos", curto: "Vinhos", titulo: ["Vinhos", "e latinhas"], arco: "Brinde", lista: true },
+  { id: "sem-alcool", grupo: "beber", nome: "Sem álcool e extras", curto: "Sem álcool", arco: "Suave", lista: true },
 ];
 
 export const itens: Item[] = [

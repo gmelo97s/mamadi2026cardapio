@@ -74,6 +74,8 @@ export const hamburguer = `<path class="h-pao" d="${T.pao}"/><path class="h-quei
 
 export const arcos = `<path class="l-arco l-arco-e" pathLength="1" d="${arco(516, 452, 499, 135.6, 214.6)}"/><path class="l-arco l-arco-d" pathLength="1" d="${arco(506, 452, 499, -35, 40)}"/>`;
 export const anel = `<circle class="l-anel" pathLength="1" cx="511.3" cy="451" r="430.5" stroke="#f19a49" stroke-width="17.5" transform="rotate(90 511.3 451)"/>`;
+/** O pedaço do anel que a faixa esconde: na abertura a faixa cai e o anel se fecha. */
+export const fecho = `<path class="ab-fecho" pathLength="1" d="${arco(511.3, 451, 430.5, 54, 126)}" stroke="#f19a49" stroke-width="17.5"/>`;
 
 /** O logo completo, igual ao original. A abertura usa as mesmas peças, uma por camada (paginas/abertura.ts). */
 export function logo(classe = "", rotulo = "Mamadi Food") {

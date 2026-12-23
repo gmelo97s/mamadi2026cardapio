@@ -2,14 +2,14 @@ import { casa } from "../dados/casa.ts";
 import { combina } from "../dados/combina.ts";
 import { ehBebida, itemPorId, modelo } from "../dados/cardapio.ts";
 import type { Item } from "../dados/tipos.ts";
-import { cartaz, icone, linhasNome, preco, precoCurto, precoDe } from "../paginas/pecas.ts";
-import { etiquetas } from "../paginas/cardapio.ts";
-import { $, $$, abre, calmo, fecha, folha, observa } from "./comum.ts";
+import { cartaz, etiquetas, icone, linhasNome, preco, precoCurto, precoDe } from "../paginas/pecas.ts";
+import { $, $$, abre, calmo, fecha, folha, telaLarga } from "./comum.ts";
 import { poe, precoLinha, quantosDe, type Linha } from "./comanda.ts";
 import { guardado } from "./favoritos.ts";
 
 /*
- * Ficha do item: foto grande, o essencial, escolhas e "adicionar".
+ * Ficha do item: cabe inteira na tela, sem rolar. A foto fica com a altura que sobra; embaixo dela vêm nome, descrição, etiquetas,
+ * sabores e, numa linha só, o que vai bem com o item. Em tela baixa tudo se aperta um pouco (encaixe).
  * No celular a foto tocada na lista cresce até virar a da ficha, e volta para o lugar dela ao fechar.
  */
 
@@ -22,22 +22,55 @@ const quantas = (nome: string) => Number(nome.match(/\d/)?.[0] ?? 1);
 const nomes: Record<string, string> = { Sabor: "o sabor", Sabores: "o sabor", Recheio: "o recheio", Cachaça: "a cachaça", Base: "a base", Escolha: "qual" };
 const escolhe = (nome: string) => `Escolhe ${nomes[nome] ?? nome.replace(/^Escolha /, "").toLowerCase()}`;
 
+let pares: Item[] = [];
 function html(i: Item): string {
   const foto = i.video && !calmo ? `<video src="/videos/${i.video}.mp4" poster="/fotos/${i.foto}.webp" autoplay muted loop playsinline></video>` : `<img src="/fotos/${i.foto}.webp" width="832" height="1040" decoding="async" alt="${i.nome}">`;
-  return `<div class="ficha-foto" style="background-image:url(/fotos/p/${i.foto}.webp)">${foto}${modelo(i) ? `<button class="ficha-mesa" type="button" data-ra="${i.id}">${icone.cubo}<span>Ver na mesa</span></button>` : ""}</div>
+  const chips = (legenda: string, id: string, dentro: string, radio = false) => `<fieldset class="ficha-op" id="${id}"><legend>${legenda}</legend><div class="ficha-chips"${radio ? ' role="radiogroup"' : ""}>${dentro}</div></fieldset>`;
+  let n = 0;
+  const vez = () => `style="--n:${n++}"`;
+  pares = combina(i, ehBebida(i));
+  return `<div class="ficha-foto${ehBebida(i) ? " ficha-foto--copo" : ""}" style="background-image:url(/fotos/p/${i.foto}.webp)">${foto}</div>
 <div class="ficha-txt">
 ${cartaz("h3", linhasNome(i.nome), { risco: false, classe: "ja" }).replace("<h3", '<h3 id="f-nome"')}
-${i.diva ? `<p class="ficha-diva">${i.diva.artista}</p><p class="ficha-gancho">${i.diva.gancho}</p>` : ""}
-${i.desc ? `<p class="ficha-desc">${i.desc}${i.topo ? ` ${i.topo}` : ""}</p>` : ""}
-${i.un ? `<p class="ficha-un">${i.un[0]!.toUpperCase()}${i.un.slice(1)}</p>` : ""}
-${i.marcas?.length ? `<p class="ficha-marcas">${etiquetas(i)}</p>` : ""}
+${i.diva ? `<p class="ficha-diva"><b>${i.diva.artista}</b> <span>${i.diva.gancho}</span></p>` : ""}
+${i.desc ? `<p class="ficha-desc">${i.desc}${i.topo ? ` ${i.topo}` : ""}</p>` : i.un ? `<p class="ficha-desc">${i.un[0]!.toUpperCase()}${i.un.slice(1)}</p>` : ""}
 ${i.confirmar ? `<p class="ficha-aviso">Confirma com a equipe se tá valendo hoje.</p>` : ""}
-${i.variantes ? `<fieldset class="ficha-op"><legend class="etiqueta">Tamanho</legend><div class="ficha-chips" role="radiogroup">${i.variantes.map((x, n) => `<button type="button" role="radio" aria-checked="${n === 0}" data-v="${n}">${x.nome} • ${precoCurto(x.preco)}</button>`).join("")}</div></fieldset>` : ""}
-${(i.opcoes ?? []).map((o, n) => `<fieldset class="ficha-op" id="f-op-${n}"><legend class="etiqueta">${escolhe(o.nome)}</legend><div class="ficha-chips">${o.itens.map((x) => `<button type="button" aria-pressed="false" data-g="${n}" data-o="${x}">${x}</button>`).join("")}</div></fieldset>`).join("")}
-<div class="ficha-par"><p class="etiqueta etiqueta--linha">Vai bem com</p><ul>${combina(i, ehBebida(i)).map((x) => `<li><a href="#${x.id}" data-item="${x.id}"><img src="/fotos/p/${x.foto}.webp" width="132" height="158" loading="lazy" alt=""><b>${x.nome}</b>${precoDe(x)}</a></li>`).join("")}</ul></div>
-<p class="ficha-nota">Foto ilustrativa.</p>
+<div class="ficha-linha"><div class="ficha-marcas">${etiquetas(i, 3)}</div>${modelo(i) ? `<button class="ficha-mesa" type="button" data-ra="${i.id}">${icone.cubo}<span>Ver na mesa</span></button>` : ""}</div>
+${i.variantes ? chips("Tamanho", "f-tam", i.variantes.map((x, k) => `<button type="button" role="radio" aria-checked="${k === 0}" data-tam="${k}" ${vez()}>${x.nome} • ${precoCurto(x.preco)}</button>`).join(""), true) : ""}
+${(i.opcoes ?? []).map((o, g) => chips(escolhe(o.nome), `f-op-${g}`, o.itens.map((x) => `<button type="button" aria-pressed="false" data-g="${g}" data-o="${x}" ${vez()}>${x}</button>`).join(""))).join("")}
+<div class="ficha-par"><div class="par-fotos" role="group" aria-label="Vai bem com">${pares.map((x, k) => `<button type="button" data-par="${k}" aria-pressed="${k === 0}" aria-label="${x.nome}"><img src="/fotos/p/${x.foto}.webp" width="264" height="330" alt=""></button>`).join("")}</div><a class="par-diz" id="par-diz" href="#"></a></div>
 </div>`;
 }
+
+/* ——— "vai bem com": três fotos pequenas e um nome por vez. Passa pelas três uma vez e para ——— */
+let par = 0, parado = 0;
+function mostraPar(k: number, animado = !calmo): void {
+  const x = pares[k], a = $<HTMLAnchorElement>("#par-diz", corpo);
+  if (!x || !a) return;
+  par = k;
+  a.href = `#${x.id}`; a.dataset["item"] = x.id;
+  a.innerHTML = `<small>Vai bem com</small><b>${x.nome}</b>${precoDe(x)}`;
+  $$("[data-par]", corpo).forEach((b, n) => b.setAttribute("aria-pressed", String(n === k)));
+  if (animado) a.animate([{ transform: "translateY(14px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 340, easing: "cubic-bezier(.16,1,.3,1)" });
+}
+function passeia(): void {
+  clearTimeout(parado);
+  if (calmo || pares.length < 2) return;
+  const anda = (vez: number) => { parado = window.setTimeout(() => { mostraPar(vez % pares.length); if (vez < pares.length) anda(vez + 1); }, 1500); };
+  anda(1);
+}
+
+/** Aperta a ficha um passo de cada vez até o texto caber com a foto ainda grande. */
+function encaixe(): void {
+  const txt = $(".ficha-txt", corpo), foto = $(".ficha-foto", corpo);
+  if (!txt || !foto) return;
+  const fim = txt.lastElementChild as HTMLElement, cabe = () => fim.offsetTop + fim.offsetHeight <= txt.clientHeight + 1; // sem contar o que ainda está animando
+  for (let n = 0; n <= 3; n++) {
+    corpo.dataset["aperto"] = String(n);
+    if (cabe() && (!estreito() || foto.offsetHeight >= corpo.clientHeight * (n < 2 ? 0.4 : 0.33))) return;
+  }
+}
+addEventListener("resize", () => { if (d.open) encaixe(); });
 
 /** Manda o link do item: abre o compartilhar do celular ou, sem ele, copia. */
 export async function manda(i: Item, b: HTMLElement): Promise<void> {
@@ -67,13 +100,13 @@ function valor(): void {
 function monta(i: Item): void {
   item = i; v = 0; q = 1; escolhas = (i.opcoes ?? []).map((o) => (o.itens.length === 1 ? [o.itens[0]!] : []));
   corpo.innerHTML = html(i);
-  corpo.scrollTop = 0;
-  $(".ficha-txt", d)!.scrollTop = 0;
+  encaixe();
+  mostraPar(0, false);
+  passeia();
   coracao.dataset["fav"] = i.id;
   coracao.setAttribute("aria-pressed", String(guardado(i.id)));
   coracao.setAttribute("aria-label", `Guardar nos favoritos: ${i.nome}`);
   valor();
-  observa(corpo);
 }
 
 /* ——— a foto voa da lista para a ficha e volta ——— */
@@ -94,10 +127,10 @@ function encaixa(ficha: Quadro, lista: Quadro): Keyframe {
 }
 let origem: HTMLImageElement | undefined, voo: Animation | undefined;
 const cabeNaTela = (el: Element) => { const r = el.getBoundingClientRect(); return el.isConnected && r.width > 0 && r.bottom > 60 && r.top < innerHeight - 40; };
-const estreito = () => innerWidth < 900;
+const estreito = () => !telaLarga();
 const parada: Keyframe = { transformOrigin: "0 0", transform: "none", clipPath: "inset(0px 0px 0px 0px round 0px)" };
 function voa(ida: boolean): void {
-  const foto = $(".ficha-foto", corpo)!, dentro = foto.firstElementChild!, moldura = origem!.closest(".poster a, .dv a") ?? origem!;
+  const foto = $(".ficha-foto", corpo)!, dentro = foto.firstElementChild!, moldura = origem!.closest(".linha-foto, .dv-foto") ?? origem!;
   const lista = encaixa(mede(dentro, foto), mede(origem!, moldura));
   origem!.style.visibility = "hidden";
   d.classList.add("voa");
@@ -130,7 +163,8 @@ d.addEventListener("fechou", () => {
   $<HTMLVideoElement>("video", corpo)?.pause();
   // volta para a foto de onde saiu, se ela continua na tela e a ficha está no começo
   if (voo) pousa();
-  if (!calmo && origem && corpo.scrollTop < 30 && estreito() && cabeNaTela(origem)) voa(false); else origem = undefined;
+  clearTimeout(parado);
+  if (!calmo && origem && estreito() && cabeNaTela(origem)) voa(false); else origem = undefined;
 });
 d.addEventListener("sumiu", () => {
   pousa(); origem = undefined;
@@ -142,7 +176,7 @@ document.addEventListener("comanda", () => { if (folha() === d) valor(); });
 d.addEventListener("click", (e) => {
   const b = (e.target as Element).closest<HTMLElement>("button");
   if (!b || !item) return;
-  if (b.dataset["v"]) { v = Number(b.dataset["v"]); $$("[data-v]", d).forEach((x) => x.setAttribute("aria-checked", String(x === b))); valor(); }
+  if (b.dataset["tam"]) { v = Number(b.dataset["tam"]); $$("[data-tam]", d).forEach((x) => x.setAttribute("aria-checked", String(x === b))); valor(); }
   if (b.dataset["g"]) {
     const g = Number(b.dataset["g"]), o = b.dataset["o"]!, max = quantas(item.opcoes![g]!.nome), l = escolhas[g]!;
     if (l.includes(o)) l.splice(l.indexOf(o), 1); else { l.push(o); if (l.length > max) l.shift(); }
@@ -154,14 +188,17 @@ d.addEventListener("click", (e) => {
     const f = falta();
     if (f >= 0) {
       const g = $(`#f-op-${f}`, d)!;
-      g.scrollIntoView({ behavior: calmo ? "instant" : "smooth", block: "center" });
-      if (!calmo) $(".ficha-chips", g)!.animate([0, -7, 7, -5, 5, 0].map((x) => ({ transform: `translateX(${x}px)` })), { duration: 420, delay: 260 });
+      g.scrollIntoView({ behavior: "instant", block: "nearest" });
+      g.classList.add("chama"); setTimeout(() => g.classList.remove("chama"), 900);
+      $("button", g)?.focus({ preventScroll: true });
+      if (!calmo) $(".ficha-chips", g)!.animate([0, -7, 7, -5, 5, 0].map((x) => ({ transform: `translateX(${x}px)` })), { duration: 420 });
       return;
     }
     const op = escolhas.flat();
     entra = { id: item.id, q, ...(item.variantes ? { v } : {}), ...(op.length ? { op } : {}) };
     fecha();
   }
+  if (b.dataset["par"]) { clearTimeout(parado); if (Number(b.dataset["par"]) === par && b.dataset["ja"]) $("#par-diz", corpo)?.click(); else mostraPar(Number(b.dataset["par"])); $$("[data-par]", corpo).forEach((x) => delete x.dataset["ja"]); b.dataset["ja"] = "1"; }
   if (b.id === "f-manda") void manda(item, b);
   if (b.dataset["ra"]) void import("./ra.ts").then((m) => m.naMesa(b.dataset["ra"]!));
 });

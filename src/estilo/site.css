@@ -1,0 +1,9 @@
+@import "./base.css";
+@import "./folhas.css";
+@import "./abertura.css";
+@import "./stories.css";
+@import "./palco.css";
+@import "./cardapio.css";
+@import "./casa.css";
+@import "./deitado.css";
+/* Um arquivo só na página: a ordem acima é a ordem que vale também na versão publicada. */

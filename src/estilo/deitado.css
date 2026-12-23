@@ -1,0 +1,80 @@
+/*
+ * Celular deitado: pouca altura e muita largura. Nome e preço de um lado, comida do outro,
+ * tudo entre o topo e a barra. Vem por último na lista de estilos porque ajusta as cenas dos outros arquivos.
+ */
+@media (max-height: 500px) and (orientation: landscape) {
+  /* o recorte da câmera fica do lado: o conteúdo foge dele dos dois lados */
+  :root { --lado: max(5vw, env(safe-area-inset-left, 0px) + 14px, env(safe-area-inset-right, 0px) + 14px); }
+  .topo { padding-inline: max(5px, env(safe-area-inset-left, 0px)) max(5px, env(safe-area-inset-right, 0px)); }
+  .pregao-tela, .roda-tela { min-height: 0; }
+
+  /* o burger em camadas */
+  .monta-tit { right: auto; top: calc(var(--topo) + 5.5svh); }
+  .monta-tit .cartaz { --cabe: 44vw; --teto: 16svh; }
+  .monta-pe { right: auto; top: calc(100svh - var(--barra) - 66px); }
+  .pilha { --larg: min(50svh, 30vw); left: calc(72% - var(--larg) / 2); top: calc(50svh - var(--larg) * 0.76); }
+  .monta::before { background: radial-gradient(38% 62% at 70% 50svh, #47200a 0, transparent 100%); }
+  .pilha-nomes i { width: max-content; max-width: 24vw; font-size: 1.5rem; line-height: 0.92; }
+
+  /* o prato que abre cada parte */
+  .edit-quadro { --ia: 170vh; }
+  .edit-foto { left: auto; right: 5vw; margin: 0; top: calc((100vh - var(--ia)) * 0.72); -webkit-mask-image: linear-gradient(90deg, transparent, #000 20%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 20%, #000 86%, transparent); }
+  .edit-nome { right: auto; top: calc(var(--topo) + 4svh) !important; transform: none; }
+  .edit-nome .cartaz { --cabe: 46vw; --teto: 15svh !important; }
+  .edit-pe { right: auto; top: calc(100svh - var(--barra) - 66px); }
+  /* a foto dela com os copos: menor, para caber do rosto às mãos */
+  .edit--real .edit-quadro { --ia: 132vh; }
+  .edit--real .edit-foto { right: 9vw; top: 1vh; }
+
+  /* Comidinhas */
+  .painel--foto img { width: 62vw; left: auto; right: 0; transform: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 26%); mask-image: linear-gradient(90deg, transparent, #000 26%); }
+  .painel--foto .painel-tit { top: calc(var(--topo) + 6svh); transform: none; }
+  .painel--foto .cartaz { --cabe: 46vw; --teto: 19svh; margin-top: 0; }
+  .painel--barro .cartaz { --cabe: 40vw; --teto: 16svh; }
+  .prato { left: 60%; }
+  .carimbo { width: 156px; top: calc(100svh - var(--barra) - 176px); font-size: 1.15rem; }
+  .carimbo b { font-size: 2.2rem; }
+  .carimbo .risco { width: 90px; }
+
+  /* Beber: o copo de um lado da palavra, o nome e o preço do outro */
+  .mergulho--1 { --g: 52svh; --x: 7vw; --y: calc(100svh - var(--barra) - 4px - var(--g)); }
+  .mergulho--1 .mergulho-txt { left: 74vw; top: 38svh; }
+  .dvs { grid-template-columns: repeat(4, 1fr); padding-inline: calc(var(--lado) - 14px); }
+  .dv-txt b { font-size: min(4.3vw, 2.4rem); }
+
+  /* a casa: a roda desce para ninguém ficar com a cabeça atrás do topo */
+  .cc { --ca: calc(100svh - var(--topo) - var(--barra) - 34px); --cl: calc(var(--ca) * 0.84); top: calc(var(--topo) + 26px); }
+  .roda-insta { left: var(--lado); margin-left: 0; top: calc(100svh - var(--barra) - 64px); }
+
+  /* avaliação: ela de um lado, as estrelas do outro */
+  .nota { grid-template-columns: 0.8fr 1fr; }
+  .nota-foto { height: 100svh; padding-top: var(--topo); }
+  .nota-foto img { width: 100%; height: 100%; }
+  .nota-corpo { margin: 0; padding: calc(var(--topo) + 4svh) var(--lado) calc(var(--barra) + 8px) 0; align-self: center; }
+  .nota .cartaz { --cabe: 50vw; --teto: 21svh; }
+  .nota-estrelas { margin-top: 20px; max-width: 340px; }
+  .fim .cartaz { --teto: 24svh; }
+  .fim-logo { width: min(50vw, 66svh); }
+
+  .gr-topo { padding-block: 16px 8px; }
+  .gr-topo .cartaz { --teto: 13svh !important; }
+
+  /* menu: Comer e Beber em pé, o resto ao lado */
+  .folha--menu { padding: 12px var(--lado) calc(env(safe-area-inset-bottom, 0px) + 12px) calc(var(--lado) + 60px); }
+  .folha--menu[open] { gap: 13px; }
+  .menu-topo { position: absolute; left: calc(var(--lado) - 16px); top: 12px; margin: 0; }
+  .teclas { max-height: none; grid-template-columns: 1.1fr 1.1fr 0.9fr 0.9fr; grid-template-rows: 1fr 1fr; gap: 15px 12px; }
+  .tecla--foto { grid-row: 1 / 3; }
+  .tecla:nth-child(3) { grid-column: 3 / -1; }
+  .menu-atalhos { margin-top: 4px; }
+
+  /* ficha: a foto de um lado, tudo o que se escolhe do outro */
+  .folha--item { height: 100dvh; max-height: none; border-radius: 0; }
+  .ficha { display: grid; grid-template-columns: 0.8fr 1fr; grid-template-rows: minmax(0, 1fr); overflow: visible; }
+  .ficha-foto { height: calc(100% + 90px); background-image: none !important; }
+  .ficha-foto::after { inset: 0; background: linear-gradient(90deg, transparent 62%, var(--preto) 99%); }
+  .ficha-txt { align-content: start; gap: 10px; height: 100%; margin: 0; padding: 14px var(--lado) 4px 14px; }
+  .ficha-txt .cartaz { --cabe: calc(54vw - var(--lado) - 176px) !important; --teto: 2.9rem !important; }
+  .ficha-topo { right: calc(var(--lado) - 8px); }
+  .ficha-barra { margin-left: 44.4%; padding: 8px var(--lado) calc(env(safe-area-inset-bottom, 0px) + 10px) 14px; background: none; }
+}

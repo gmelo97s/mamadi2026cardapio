@@ -17,6 +17,6 @@
   "shortcuts": [
     { "name": "Comer", "url": "/cardapio#comer" },
     { "name": "Beber", "url": "/cardapio#beber" },
-    { "name": "Falar com a Mamadi", "url": "/cardapio#busca" }
+    { "name": "Pesquisar", "url": "/cardapio#busca" }
   ]
 }

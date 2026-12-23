@@ -1,7 +1,7 @@
 import { catPorId, itemPorId, itens, menorPreco, modelo } from "../dados/cardapio.ts";
 import type { Item } from "../dados/tipos.ts";
 import { cartaz, icone, linhasNome, precisaEscolher, precoCurto } from "../paginas/pecas.ts";
-import { $, $$, abre, calmo } from "./comum.ts";
+import { $, abre } from "./comum.ts";
 import { poe } from "./comanda.ts";
 import type { Visor } from "./visor.ts";
 
@@ -97,27 +97,3 @@ async function naTela(i: Item): Promise<void> {
   $(".mesa-espera")?.remove();
 }
 const soToque = () => matchMedia("(pointer: coarse)").matches && !matchMedia("(any-pointer: fine)").matches;
-
-/** Palco da página inicial: uma prova do cardápio para girar e mandar para a mesa. */
-const vitrine = ["burger-original", "caipirinha-limao", "coxinha", "tabua-mista", "bad-romance", "litrao-original", "batata-louca", "a-braba"].map((id) => itemPorId.get(id)!);
-
-export async function palco(): Promise<void> {
-  const area = $("#ra-palco")!, escolha = $("#ra-escolha")!, ver = $("#ra-ver")!;
-  const { visor } = await import("./visor.ts");
-  const v = await visor($("#ra-tela")!);
-  escolha.innerHTML = vitrine.map((i, n) => `<button type="button" aria-pressed="${n === 0}" data-modelo="${i.id}"><img src="/fotos/p/${i.foto}.webp" width="44" height="44" alt="">${i.nome}</button>`).join("");
-  const troca = async (id: string) => {
-    ver.dataset["ra"] = id;
-    $$("button", escolha).forEach((b) => {
-      const este = b.dataset["modelo"] === id;
-      b.setAttribute("aria-pressed", String(este));
-      if (este) escolha.scrollBy({ left: b.getBoundingClientRect().left - (innerWidth - b.offsetWidth) / 2, behavior: calmo ? "auto" : "smooth" });
-    });
-    area.classList.add("carregando");
-    await v.mostra(modelo(itemPorId.get(id)!)!).finally(() => area.classList.remove("carregando"));
-  };
-  escolha.addEventListener("click", (e) => { const b = (e.target as Element).closest<HTMLElement>("[data-modelo]"); if (b) void troca(b.dataset["modelo"]!).catch(() => {}); });
-  ver.addEventListener("click", () => void naMesa(ver.dataset["ra"]!));
-  await troca(vitrine[0]!.id);
-  area.classList.add("pronto");
-}

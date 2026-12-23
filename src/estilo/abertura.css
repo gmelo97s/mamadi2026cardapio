@@ -1,7 +1,7 @@
 /* ——— abertura: o logo se forma toda vez que alguém abre o link ——— */
 .abertura { position: fixed; inset: 0; z-index: 120; display: none; touch-action: none; cursor: pointer; }
 .abrindo .abertura { display: block; }
-.abrindo, .abrindo body { overflow: hidden; }
+html.abrindo { overflow: hidden; } /* só no html: no body, as telas presas da rolagem se soltam */
 .abrindo :is(.topo, .doca) { opacity: 0; }
 .ab-veu { position: absolute; inset: 0; background: var(--preto); }
 .ab-logo { position: absolute; left: 50%; top: 45%; width: min(80vw, 56svh, 540px); aspect-ratio: 1020 / 1080; translate: -50% -50%; will-change: transform; animation: ab-bate 0.36s 1.42s ease-out; }
@@ -41,8 +41,12 @@
 @keyframes ab-caneta { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -5% -20% 0); } }
 @keyframes ab-bate { 34% { transform: scale(1.045); } }
 
+/* a faixa caiu: o anel se fecha por trás dela e vira moeda inteira */
+.ab-fecho { stroke-dasharray: 1; stroke-dashoffset: 1; visibility: hidden; }
+.soltou .ab-fecho { stroke-dashoffset: 0; visibility: visible; transition: stroke-dashoffset 0.26s 0.06s var(--sai); }
+
 /* o logo voa para o lugar dele no topo: o resto do topo já pode aparecer */
-.abrindo.pousando :is(.topo, .doca) { opacity: 1; transition: opacity 0.3s; }
+.abrindo.pousando .topo { opacity: 1; transition: opacity 0.3s; }
 .pousando .topo-marca .logo { visibility: hidden; }
 
 /* quem pediu menos movimento vê o logo se formar aparecendo, sem nada se mexer */

@@ -9,13 +9,13 @@ export interface Categoria {
   grupo: "comer" | "beber";
   /** nome por extenso, usado em títulos e para leitores de tela */
   nome: string;
-  /** nome curto: vai na faixa vermelha do selo e na régua de categorias */
+  /** nome curto: título da parte e menu de bolinhas */
   curto: string;
-  /** palavra que corre no arco do selo (no logo original é "Burger") */
+  /** título da lista em duas cores, quando o nome curto não conta tudo o que está nela */
+  titulo?: [string, string];
+  /** palavra que corre no arco do preço, nos stories (no logo original é "Burger") */
   arco: string;
-  /** a frase da Mamadi: [linha creme, linha laranja] */
-  frase: [string, string];
-  /** blocos com foto única e lista tipográfica (cervejas, doses...) */
+  /** partes de escolha rápida, com linha mais baixa (cervejas, doses...) */
   lista?: boolean;
 }
 

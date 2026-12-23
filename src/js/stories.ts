@@ -5,9 +5,8 @@ import type { Categoria, Item } from "../dados/tipos.ts";
 import { hamburguer } from "../marca/logo.ts";
 import { volta } from "../marca/pincel.ts";
 import { larguraCartaz } from "../marca/letras.ts";
-import { cartaz, icone, precisaEscolher, preco, precoCurto, precoDe } from "../paginas/pecas.ts";
-import { etiquetas } from "../paginas/cardapio.ts";
-import { $, $$, abre, calmo, fecha, fechaTudo, trava, vai } from "./comum.ts";
+import { cartaz, etiquetas, icone, precisaEscolher, preco, precoCurto, precoDe } from "../paginas/pecas.ts";
+import { $, $$, abre, calmo, chegou, deitado, fecha, telaLarga, trava } from "./comum.ts";
 import { poe, quantosDe } from "./comanda.ts";
 import { guardado } from "./favoritos.ts";
 import { abreFicha, manda } from "./ficha.ts";
@@ -34,13 +33,13 @@ function viu(id: string): void { vistos.add(id); pintaVistos(); try { localStora
 /* ——— medidas do quadro na tela ——— */
 let L = 390, A = 693, foraPe = false;
 function mede(): void {
-  const vw = innerWidth, vh = d.clientHeight || innerHeight, pc = vw >= 900;
+  const vw = innerWidth, vh = d.clientHeight || innerHeight, pc = telaLarga();
   A = pc ? Math.min(vh * 0.94, 900) : vh;
   L = pc ? (A * 9) / 16 : vw;
   // telas compridas: o quadro fica em 9:16 e os botões descem para a faixa preta de baixo
   foraPe = !pc && vh - (vw * 16) / 9 >= 78;
   if (foraPe) A = (vw * 16) / 9;
-  if (!pc && vw / vh > 0.72) { L = (vh * 9) / 16; }
+  if (!pc && vw / vh > 0.72) L = deitado() ? Math.min(vw, vh * 1.2) : (vh * 9) / 16;
   const s = d.style;
   s.setProperty("--l", `${L}px`); s.setProperty("--a", `${A}px`);
   const il = Math.max(L, (A * 9) / 16), ia = (il * 16) / 9;
@@ -81,7 +80,7 @@ function quadro(q: Quadro): string {
   const linhas = real ? ["Caipirinha", "<em>viva o Nordeste</em>"] : quebra(varios ? q.titulo : i.nome, q.foto);
   const v = Math.min(...(i.variantes?.map((x) => x.preco) ?? [i.preco ?? 0])), m = modelos[i.cat], nome = `<div class="st-nome">${cartaz("h2", linhas, { risco: false, classe: "ja" })}</div>`;
   const valor = `<button class="st-preco st-preco--${m}${precoCurto(v).length > 3 ? " st-preco--longo" : ""}" type="button" data-ficha="${i.id}" aria-label="${i.nome}: ${i.variantes ? "a partir de " : ""}R$ ${precoCurto(v)}. Ver mais">${m === "selo" ? `<svg viewBox="0 0 140 140" aria-hidden="true"><text><textPath href="#st-arco" textLength="${giroLargo}">${`${(i.diva?.artista ?? catPorId.get(i.cat)!.arco)} ★ `.repeat(giros(i))}</textPath></text></svg>` : m === "papel" ? volta() : ""}<span>${i.variantes ? "<small>a partir de</small>" : ""}${preco(v)}</span></button>`;
-  const marcas = etiquetas(i), texto = i.desc ?? (i.un ? `${i.un[0]!.toUpperCase()}${i.un.slice(1)}` : "");
+  const marcas = etiquetas(i, 2), texto = i.desc ?? (i.un ? `${i.un[0]!.toUpperCase()}${i.un.slice(1)}` : "");
   const embaixo = varios
     ? `<ul class="st-lista">${q.itens.map((x) => `<li><button type="button" data-ficha="${x.id}"><span>${semLitrao(x.nome)}</span>${precoDe(x)}</button></li>`).join("")}</ul>`
     : `${real ? nome : ""}<div class="st-lado">${marcas ? `<p class="st-marcas">${marcas}</p>` : ""}${i.diva ? `<p class="st-gancho">${i.diva.gancho}</p>` : ""}${i.desc || !texto ? "" : `<p class="st-desc">${texto}</p>`}</div>${valor}${i.desc ? `<p class="st-desc">${texto}</p>` : ""}`;
@@ -250,9 +249,11 @@ palco.addEventListener("pointercancel", larga);
 /* ——— botões ——— */
 function detalhe(id: string): void { para("ficha"); abreFicha(id); }
 $("#ficha")!.addEventListener("fechou", () => { if (d.open) segue("ficha"); });
-/* a comanda abre por cima dos stories: eles esperam */
-$("#comanda")!.addEventListener("abriu", () => { if (d.open) para("comanda"); });
-$("#comanda")!.addEventListener("fechou", () => { if (d.open) segue("comanda"); });
+/* a comanda e as etiquetas abrem por cima dos stories: eles esperam */
+for (const id of ["comanda", "grupo"]) {
+  $(`#${id}`)!.addEventListener("abriu", () => { if (d.open) para(id); });
+  $(`#${id}`)!.addEventListener("fechou", () => { if (d.open) segue(id); });
+}
 document.addEventListener("comanda", () => { const b = d.open && $("[data-quero]", atual), q = d.open && lista()[n]; if (b && q) b.textContent = querer(q.itens[0]!); });
 /** O hambúrguer do logo sobe que nem as reações. */
 function festa(b: HTMLElement): void {
@@ -281,7 +282,7 @@ d.addEventListener("click", (e) => {
     b.textContent = querer(i);
     festa(b);
   }
-  if ("lista" in x) { const id = categorias[c]!.id; fechaTudo(() => vai(id)); }
+  if ("lista" in x) fecha(); // a página já está nesta parte, por baixo
   if (x["manda"]) { para("manda"); void manda(lista()[n]!.itens[0]!, b).finally(() => segue("manda")); }
   if (x["ra"]) { para("mesa"); void import("./ra.ts").then((m) => m.naMesa(x["ra"]!)).finally(() => setTimeout(segue, 1200, "mesa")); }
   if (x["passo"]) anda(Number(x["passo"]) as 1 | -1);
@@ -302,6 +303,15 @@ function arredores(): void {
     b.hidden = !k;
     if (k) b.innerHTML = `<img src="/stories/${quadros.get(k.id)![0]!.foto}.webp" width="1080" height="1920" loading="lazy" alt=""><span><img src="/selos/p/${k.id}.webp" width="132" height="132" alt="">${k.curto}</span>`;
   }
+}
+
+/** Leva a página, por baixo do story, para a parte que a pessoa está vendo: ao fechar, ela já está lá. */
+function acompanha(): void {
+  const el = document.getElementById(categorias[c]!.id);
+  if (!el) return;
+  el.scrollIntoView({ behavior: "instant", block: "start" });
+  history.replaceState(history.state, "", `#${el.id}`);
+  chegou(el.id);
 }
 
 /** Abre o destaque a partir do disco tocado. */
@@ -326,6 +336,7 @@ export async function abreStory(id: string, disco?: HTMLElement): Promise<void> 
   arredores();
   ensina();
   void toca();
+  setTimeout(() => { if (d.open && !d.classList.contains("saindo")) acompanha(); }, calmo ? 0 : 420); // depois que o story cobriu a tela
 }
 
 /* ——— na primeira vez, os gestos aparecem escritos em cima da foto ——— */
@@ -351,9 +362,10 @@ function ensina(): void {
 }
 d.addEventListener("fechou", () => {
   vez++; barra?.cancel(); g = undefined;
-  // encolhe de volta para o disco do destaque em que a pessoa parou, se ele estiver na tela
-  const b = discos.get(categorias[c]!.id), rola = $("#destaques")!;
-  if (b) { const r = b.getBoundingClientRect(); rola.scrollBy({ left: r.left + r.width / 2 - innerWidth / 2, behavior: "instant" }); }
+  // encolhe de volta para a bolinha da parte em que a pessoa parou; o topo já trocou para ela
+  acompanha();
+  const b = discos.get(categorias[c]!.id), rola = b?.closest("ul");
+  if (b && rola) { const r = b.getBoundingClientRect(), k = rola.getBoundingClientRect(); rola.scrollBy({ left: r.left + r.width / 2 - k.left - k.width / 2, behavior: "instant" }); }
   const r = $(".dq-disco", b ?? d)?.getBoundingClientRect();
   if (r && r.bottom > 0 && r.top < innerHeight) { d.style.setProperty("--cx", `${r.left + r.width / 2}px`); d.style.setProperty("--cy", `${r.top + r.height / 2}px`); }
 });

@@ -47,7 +47,7 @@ function desenha(): void {
   const tem = lista.length > 0;
   $("#fv-lista")!.innerHTML = lista.map((id) => {
     const i = itemPorId.get(id)!;
-    return `<li><a href="/cardapio#${id}" data-item="${id}"><img src="/fotos/p/${i.foto}.webp" width="264" height="330" loading="lazy" alt=""><span><b>${i.nome}</b>${precoDe(i)}</span></a>${fav(i, true)}<button class="fv-mais" type="button" data-poe="${id}" aria-label="${precisaEscolher(i) ? "Escolher" : "Adicionar na comanda"}: ${i.nome}">${icone.mais}</button></li>`;
+    return `<li><a href="#${id}" data-item="${id}"><img src="/fotos/p/${i.foto}.webp" width="264" height="330" loading="lazy" alt=""><span><b>${i.nome}</b>${precoDe(i)}</span></a>${fav(i, true)}<button class="fv-mais" type="button" data-poe="${id}" aria-label="${precisaEscolher(i) ? "Escolher" : "Adicionar na comanda"}: ${i.nome}">${icone.mais}</button></li>`;
   }).join("");
   $("#fv-lista")!.hidden = !tem;
   $("#fv-vazia")!.hidden = tem;

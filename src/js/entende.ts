@@ -1,6 +1,6 @@
 import { combina } from "../dados/combina.ts";
 import { casa, avisoCozinha, agoraSP, links } from "../dados/casa.ts";
-import { categorias, catPorId, ehBebida, itemPorId, itens, menorPreco } from "../dados/cardapio.ts";
+import { catPorId, ehBebida, itemPorId, itens, menorPreco } from "../dados/cardapio.ts";
 import type { CatId, Item, Marca } from "../dados/tipos.ts";
 import { norma, som } from "./norma.ts";
 
@@ -84,8 +84,8 @@ const ideias: Ideia[] = [
   { re: /\b(drinks?|drinques?|coquete(?:l|is)|bons drinks)\b/, cats: ["divas", "drinks"], fala: ["Drink", "é comigo."] },
   { re: /\b(doses?|shots?|dosinha|pinga|cachaca|cachacinha|branquinha|esquenta)\b/, cats: ["doses"], fala: ["Juízo,", "hein."] },
   { re: /\b(vinhos?|wine)\b/, ids: "vinho-tinto vinho-rose", fala: ["É só", "abrir."] },
-  { re: /\b(petiscos?|petiscar|porcao|porcoes|beliscar|belisco|tira gosto|tiragosto|aperitivos?|entrad(?:a|inha))\b/, cats: ["porcoes"], fala: ["Divide com", "seu irmão."] },
-  { re: /\b(almoco|almocar|prato feito|pf|marmita|comida caseira|comida de mae|comidinhas?|caseir[oa]|executivo|arroz|feijao|pratos?)\b/, cats: ["pratos"], fala: ["Come", "direito."] },
+  { re: /\b(petiscos?|petiscar|porcao|porcoes|beliscar|belisco|tira gosto|tiragosto|aperitivos?|entrad(?:a|inha))\b/, cats: ["porcoes"], fala: ["Pra mesa", "toda."] },
+  { re: /\b(almoco|almocar|prato feito|pf|marmita|comida caseira|comida de mae|comidinhas?|caseir[oa]|executivo|arroz|feijao|pratos?)\b/, cats: ["pratos"], fala: ["Comida", "caseira."] },
   { re: /\b(lanches?|sanduiches?|sandubas?|burgers?|burguers?|hamburguer(?:es)?|hamburger|x (?:burger|burguer|bacon|salada|tudo)|xis)\b/, cats: ["lanches"], fala: ["Lava a mão", "antes."] },
   { re: /\b(tabuas?|na brasa|churrasquinho)\b/, cats: ["tabuas"], fala: ["Chama", "todo mundo."] },
   { re: /\b(muita fome|morrendo de fome|morta de fome|morto de fome|faminto|faminta|fome|larica|rango|matar a fome|encher a barriga)\b/, ids: "churrasco-da-mamadi burger-classico prato-executivo burger-bacon burger-original batata-mamadi batata-louca baiao-de-dois lanche-pernil lanche-carne-louca lanche-calabresa lanche-vegano prato-vegano", grupo: "comer", fala: ["Senta que", "eu sirvo."] },
@@ -397,4 +397,3 @@ export function clareza(texto: string): number {
 export function escolhe(versoes: string[]): string {
   return versoes.map((v, k) => ({ v, n: clareza(v) - k * 0.03 - (apruma(norma(v)) === norma(v) ? 0 : 0.05) })).sort((a, b) => b.n - a.n)[0]?.v ?? "";
 }
-export const nomesCategorias = categorias.map((c) => c.curto);

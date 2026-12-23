@@ -30,7 +30,7 @@
 /* na foto com a Mamadi o rosto fica livre: o nome desce para junto do preço */
 .st-quadro--real .st-nome { position: static; height: auto; width: 100%; justify-content: flex-start; }
 .st-quadro--real .cartaz { --teto: min(15vw, 4.6rem) !important; }
-@media (max-height: 620px) and (max-width: 899px) { .st-quadro::after { height: 60%; background: linear-gradient(180deg, transparent, rgb(11 6 4 / 0.62) 44%, rgb(11 6 4 / 0.93) 72%, var(--preto)); } }
+@media (max-height: 620px) and (max-width: 899px), (max-height: 500px) { .st-quadro::after { height: 60%; background: linear-gradient(180deg, transparent, rgb(11 6 4 / 0.62) 44%, rgb(11 6 4 / 0.93) 72%, var(--preto)); } }
 .st-quadro--real::after { height: 60%; }
 .st-quadro--longa::after { height: 56%; background: linear-gradient(180deg, transparent, rgb(11 6 4 / 0.72) 30%, rgb(11 6 4 / 0.95) 62%, var(--preto)); }
 
@@ -126,7 +126,7 @@
 
 /* no computador: o quadro no meio, os destaques vizinhos dos lados */
 .st-viz, .st-seta { display: none; }
-@media (min-width: 900px) {
+@media (min-width: 900px) and (min-height: 501px) {
   .st-palco { top: 50%; height: var(--a); margin-top: calc(var(--a) / -2); }
   .st-cartao { border-radius: 14px; }
   .st-face::after { border-radius: 14px; }

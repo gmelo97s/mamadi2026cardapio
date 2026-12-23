@@ -1,0 +1,185 @@
+/*
+ * As duas telas que apresentam o cardápio: COMER (da Mamadi na porta ao burger aberto) e BEBER (o mergulho no drink).
+ * Aqui fica o lugar de cada coisa; o movimento está em js/comer.ts e js/beber.ts. Sem animação, as peças ficam uma embaixo da outra.
+ */
+.ato { position: relative; }
+.ato-tela { position: sticky; top: 0; height: 100vh; overflow: hidden; overflow: clip; }
+.ancora { position: absolute; left: 0; width: 1px; height: 1px; }
+.ato--comer { --min: 540px; --fw: max(100vw, 49.5svh); --fh: calc(var(--fw) * 1.5575); --ft: -4.4svh; --fx: 0px; --raio: min(31.5vw, 20.5svh); --cy: 46svh; --aneis: calc(var(--raio) * 2.892); height: calc(100vh + 208svh); background: var(--preto); }
+.ato--comer .ato-tela { min-height: var(--min); }
+#comer { top: 100svh; }
+.abrindo :is(.hero-base, .hero-tit) { opacity: 0; } /* chegam depois da Mamadi */
+
+/* ——— o fundo: sol girando e o letreiro ——— */
+.campo, .letreiro { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+.campo { background: var(--laranja); }
+.campo i { position: absolute; left: 50%; top: var(--cy); width: 240vmax; height: 240vmax; margin: -120vmax; background: repeating-conic-gradient(#fb7303 0 7.5deg, #f26600 7.5deg 15deg); animation: gira 70s linear infinite paused; }
+.letreiro { display: grid; align-content: center; gap: 0; rotate: -7deg; inset: -12% -20%; font: italic 900 calc((100svh + 13vw) / 6.02)/0.86 Cartaz, Impact, sans-serif; font-stretch: var(--estreita); text-transform: uppercase; letter-spacing: -0.012em; white-space: pre; color: #0b0604; }
+.letreiro p { will-change: transform; }
+.letreiro p:nth-child(even) { color: #ffe3bf; }
+.letreiro span { display: inline-block; animation: corre 15s linear infinite paused; }
+.letreiro p:nth-child(even) span { animation-direction: reverse; }
+@keyframes corre { from { transform: translateX(-2.858em); } to { transform: translateX(-5.716em); } }
+.anda :is(.campo i, .letreiro span) { animation-play-state: running; }
+
+/* ——— a moeda ——— */
+.moeda, .moeda-gira { position: absolute; inset: 0; }
+.moeda { z-index: 2; }
+.moeda-gira { will-change: transform; }
+.medalha { position: absolute; left: calc(50% - var(--aneis) / 2); top: calc(var(--cy) - var(--aneis) / 2); width: var(--aneis); height: var(--aneis); max-width: none; will-change: transform; }
+.moeda-borda { position: absolute; left: calc(50% - var(--aneis) / 2); top: calc(var(--cy) - var(--aneis) / 2); width: var(--aneis); height: var(--aneis); border-radius: 50%; background: #8f3a06; visibility: hidden; }
+.moeda-verso { position: absolute; left: calc(50% - var(--raio)); top: calc(var(--cy) - var(--raio)); width: calc(var(--raio) * 2); height: calc(var(--raio) * 2); visibility: hidden; will-change: transform, opacity; }
+.moeda-verso svg { width: 100%; height: 100%; }
+.moeda-onda { position: absolute; z-index: 1; left: calc(50% - var(--aneis) / 2); top: calc(var(--cy) - var(--aneis) / 2); width: var(--aneis); height: var(--aneis); border-radius: 50%; border: 12px solid #fff0da; opacity: 0; pointer-events: none; }
+.gergelim { position: absolute; z-index: 3; width: 9px; height: 15px; margin: -7px -4px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; background: #ffe9c4; box-shadow: inset -2px -2px 0 #e0b06c; pointer-events: none; }
+
+/* ——— primeira tela ——— */
+.hero { position: absolute; inset: 0; overflow: hidden; overflow: clip; background: var(--preto); will-change: clip-path; }
+.hero-cena { position: absolute; inset: 0; will-change: transform; }
+.hero-fundo { position: absolute; inset: -4%; background: linear-gradient(200deg, rgb(74 24 6 / 0.35), rgb(74 18 4 / 0.72)), url("data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAADQBwCdASowADwAPqVGnUm1pCyhNVgMArAUiUAY5OaJRhGhDucuiHde9AuW0DayV9QHnO2T2uekjsJb3kNBNf/JKs6HZ5JxAAD+9NHTgo/8n5Bupll98eqPnclgb9Z/AAYsE8h0bXpe8KNKPdNwlQJiPBCxspVTqYmsjIk74B0TbdtUHa4ayTEGOohCSJ51Y17rOV/peHWgLd7kFnV8d/r/FIOmXq0WuYkMXmBrKNn2jp6N37iyxWGIb3gMtPJsMwGoYCvl77ZIQ1uO9YAAAA==") 50% 30% / cover; filter: brightness(0.55) saturate(1.1); }
+.hero-foto { position: absolute; left: 50%; top: var(--ft); width: var(--fw); height: var(--fh); margin-left: calc(var(--fw) / -2 + var(--fx)); }
+.hf-rua, .hf-copos { position: absolute; left: 0; width: 100%; max-width: none; height: auto; }
+.hf-rua { top: 0; }
+.hf-copos { top: 44%; transform-origin: 50% 40%; will-change: transform; }
+/* os dois copos separados, para voarem um para cada lado */
+/* na foto os dois limões se encostam: o corte segue a borda de cada um */
+.copo-e { clip-path: polygon(-10% -10%, 50% -10%, 50.5% 20.7%, 51.25% 22.7%, 51.62% 24.2%, 51.76% 25.4%, 51.88% 26.7%, 52.04% 28.1%, 52.13% 29.7%, 52.2% 32.5%, 52.2% 110%, -10% 110%); transform-origin: 24% 55%; visibility: hidden; }
+.copo-d { clip-path: polygon(52.05% -10%, 52.05% 19.6%, 51.86% 22.7%, 51.75% 24.2%, 51.9% 25.4%, 52.02% 26.7%, 52.18% 28.1%, 52.27% 29.7%, 52.4% 32.5%, 52.4% 110%, 110% 110%, 110% -10%); transform-origin: 76% 55%; visibility: hidden; }
+.hero-foto--fora { z-index: 4; pointer-events: none; }
+.hero-sombra { position: absolute; inset: 60% -20% -40%; background: linear-gradient(180deg, transparent 0, rgb(11 6 4 / 0.5) 14%, rgb(11 6 4 / 0.92) 34%, var(--preto) 52%); }
+/* quando os copos saem voando, os da foto somem na sombra do uniforme dela: fica um par só */
+.hero-noite { opacity: 0; will-change: opacity; }
+.hero-tit { position: absolute; left: 0; right: 0; top: 81.8%; padding-left: calc((var(--fw) - 100vw) / 2 + var(--lado)); transform-origin: 42% 40%; }
+.hero-tit .cartaz { --teto: min(33vw, 20.6svh - 64px); } /* o que sobra entre os copos e os botões */
+.hero-tit .risco { width: 46%; margin-left: 0.5em; }
+/* a tela da cena tem a altura do celular sem a barra do navegador; o pé da primeira dobra se guia pela altura com ela */
+.hero-base { position: absolute; z-index: 5; left: 0; right: 0; top: max(100svh, var(--min)); padding: 0 var(--lado) calc(env(safe-area-inset-bottom, 0px) + 18px); transform: translateY(-100%); }
+.hero-portas { height: var(--porta, 68px); } /* o lugar dos botões Comer e Beber: quem aparece aqui é a própria barra (js/doca.ts) */
+.hero-portas noscript, .hero-portas .botao { display: none; }
+html:not(.js) .hero-portas noscript { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+html:not(.js) .hero-portas .botao { display: inline-flex; min-height: 60px; }
+.botao--faixa { --cor: var(--faixa); --txt: var(--creme); }
+.hero-pe { display: flex; align-items: center; justify-content: center; gap: 0.6em; margin-top: 18px; font-size: 0.6875rem; white-space: nowrap; }
+.hero-pe svg { width: 16px; height: 16px; color: var(--laranja); }
+.hero-pe i { color: var(--laranja); font-style: normal; }
+/* celular com a barra do navegador aberta, e tablet em pé: o título vira uma linha só, de ponta a ponta, e a foto fica com a altura */
+@media (max-width: 899px) and (min-aspect-ratio: 100/212) and (orientation: portrait), (max-width: 899px) and (orientation: landscape) and (min-height: 501px) {
+  .ato--comer { --letra: min((100vw - 2 * var(--lado)) / 4.5, 13svh); --pe: 104px; --vao: calc(100svh - var(--pe) - var(--letra) * 1.62); --fw: max(min(100vw, 66svh), (var(--vao) + 6px) / 1.29); --ft: calc(var(--vao) - var(--fw) * 1.29); --min: 430px; }
+  .hero-tit { top: 83.4%; padding-left: calc((var(--fw) - 100vw) / 2 + var(--lado)); }
+  .hero-tit .cartaz { font-size: var(--letra); white-space: nowrap; }
+  .hero-tit .l { display: inline-block; }
+  .hero-tit .l + .l { margin: 0 0 0 0.04em; }
+  .hero-tit .risco { width: 42%; margin-left: 52%; }
+  .ato--comer { --porta: 60px; }
+  .hero-pe { margin-top: 13px; }
+}
+@media (min-width: 600px) and (max-width: 899px) { .hero .hf-rua { mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent); } .hero-sombra { inset: 60% -120% -40%; } }
+@media (max-height: 620px) { .hero-pe { display: none; } .ato--comer { --pe: 84px; } }
+@media (max-width: 899px) and (min-aspect-ratio: 61/100) and (orientation: portrait), (max-width: 899px) and (orientation: landscape) and (min-height: 501px) { .ato--comer { --fw: 58svh; } .hero .hf-rua { mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent); } }
+@media (max-height: 500px) and (orientation: landscape) {
+  .ato--comer { --fw: 58svh; --ft: -4svh; --fx: 24vw; --min: 320px; }
+  .hero .hf-rua { mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent); }
+  .hero-sombra { inset: 60% -300% -40%; }
+  .hero-tit { left: calc(50% - var(--fx) - 50vw + var(--lado)); right: auto; top: calc(19svh - var(--ft)); padding: 0; }
+  .hero-tit .cartaz { --teto: 27svh; }
+  .hero-base { right: auto; width: 52vw; }
+}
+.chegou .hf-copos--dentro { animation: oferece 5.5s ease-in-out infinite; }
+@keyframes oferece { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.022) translateY(0.5%); } }
+
+@media (min-width: 900px) and (min-height: 501px) {
+  .ato--comer { --fw: min(50vw, 74svh); --ft: -4svh; --fx: 19vw; --min: 620px; }
+  .hero .hf-rua { mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent); }
+  .hero-sombra { inset: 60% -320% -40%; }
+  .hero-tit { left: calc(50% - var(--fx) - 50vw + var(--lado)); right: auto; top: calc(25svh - var(--ft)); padding: 0; }
+  .hero-tit .cartaz { --teto: min(16.4vw, 29svh, 35svh - 62px); }
+  .hero-base { right: auto; width: min(44vw, 560px); top: max(95svh, 590px); }
+  .hero-pe { justify-content: flex-start; }
+}
+
+
+@media (min-width: 900px) and (min-height: 501px) { .ato--comer { --raio: min(19vw, 25svh); --cy: 50svh; } }
+@media (max-height: 500px) and (orientation: landscape) { .ato--comer { --raio: 27svh; --cy: 52svh; } }
+
+/* ——— o burger em camadas ——— */
+.monta { position: absolute; z-index: 3; inset: 0; visibility: hidden; pointer-events: none; }
+.monta :is(a, .botao) { pointer-events: auto; }
+.monta::before { content: ""; position: absolute; inset: 0; background: radial-gradient(62% 34% at 50% 52svh, #47200a 0, transparent 100%); opacity: var(--luz, 0); }
+.monta-tit { position: absolute; left: var(--lado); right: var(--lado); top: calc(var(--topo) + 1.2svh + 4.6vw + 5px); z-index: 1; }
+.monta-tit .cartaz { --teto: min(25vw, 11.6svh); }
+.pilha { --larg: min(64vw, 400px, 46svh); --u: calc(var(--larg) / 100); position: absolute; left: calc(50% - var(--larg) / 2); top: calc(53svh - var(--larg) * 0.76); width: var(--larg); aspect-ratio: 66 / 102; will-change: transform; }
+.pilha-dentro { --p: 0; --ab: calc(16 * var(--u)); position: absolute; inset: 0; transform: translateX(calc(var(--p) * -15 * var(--u))) scale(calc(1 - var(--p) * 0.12)); }
+/* --l largura, --y lugar quando montado, --k quanto anda ao abrir */
+.cam { position: absolute; top: 0; left: calc((100% - var(--l)) / 2); width: var(--l); max-width: none; height: auto; translate: 0 var(--y); transform: translateY(calc(var(--k) * var(--p) * var(--ab))) rotate(calc(var(--p) * var(--g, 2deg))); }
+.cam-pao { --l: calc(96 * var(--u)); --y: calc(17 * var(--u)); --k: -2; z-index: 6; }
+.cam-carne { --l: calc(98 * var(--u)); --y: calc(58 * var(--u)); --k: 0; --g: -2deg; z-index: 3; }
+.cam-base { --l: calc(95 * var(--u)); --y: calc(82 * var(--u)); --k: 2; z-index: 1; }
+.pilha-nomes { position: absolute; z-index: 7; inset: 0; opacity: var(--nomes, 0); }
+.pilha-nomes i { position: absolute; left: 88%; top: 0; width: calc(50 * var(--u)); padding-left: 30px; translate: 0 calc(var(--c) + var(--k) * var(--ab) - 50%); font: 700 1.3rem/0.98 Mao, cursive; color: var(--papel); rotate: -2deg; }
+.pilha-nomes i::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 23px; height: 9px; border-bottom: 2.5px solid var(--laranja); border-radius: 0 0 0 60%; rotate: -8deg; }
+.monta-pe { position: absolute; left: var(--lado); right: var(--lado); top: calc(100svh - var(--barra) - 80px); display: flex; align-items: center; justify-content: center; gap: 22px; }
+.monta-pe .botao, .edit-pe .botao { white-space: nowrap; }
+@media (max-width: 379px) { .monta-pe, .edit-pe { gap: 18px !important; } .monta-pe .botao, .edit-pe .botao { padding-inline: 20px; } }
+.edit-preco { position: relative; display: inline-block; padding: 8px 12px 9px; color: var(--creme); font: italic 900 1rem/1 Cartaz, Impact, sans-serif; font-stretch: var(--estreita); white-space: nowrap; }
+.edit-preco b { display: block; font-size: 3.1rem; font-weight: 900; line-height: 0.9; }
+.edit-preco b i { margin-right: 0.12em; font-size: 0.46em; font-style: inherit; vertical-align: 0.62em; }
+.edit-preco small { position: absolute; left: 6px; bottom: calc(100% + 7px); font: 600 0.8125rem/1 Asap, sans-serif; text-transform: none; }
+.edit-preco .volta { position: absolute; inset: -5px -9px; width: calc(100% + 18px); height: calc(100% + 10px); overflow: visible; }
+@media (max-width: 359px) { .edit-preco b { font-size: 2.6rem; } .monta-pe .botao, .edit-pe .botao { padding-inline: 16px; } }
+@media (min-width: 900px) and (min-height: 501px) {
+  .monta-tit { left: max(var(--lado), calc((100vw - var(--largo)) / 2)); right: auto; top: 25svh; }
+  .monta-tit .cartaz { --cabe: 40vw; --teto: 22svh; }
+  .pilha { --larg: min(30vw, 48svh); left: calc(68% - var(--larg) / 2); top: calc(52svh - var(--larg) * 0.76); }
+  .monta::before { background: radial-gradient(38% 52% at 66% 52svh, #47200a 0, transparent 100%); }
+  .pilha-nomes i { font-size: 1.7rem; }
+  .monta-pe { left: max(var(--lado), calc((100vw - var(--largo)) / 2)); right: auto; top: 72svh; justify-content: flex-start; gap: 34px; }
+  .edit-preco b { font-size: 4.4rem; }
+}
+
+/* ——— BEBER ——— */
+.ato--beber { height: calc(100vh + 166svh); background: var(--preto); }
+.ato--beber .ato-tela { overflow: visible; clip-path: inset(-24svh 0 0); }
+#beber { top: 4svh; }
+.liquido { position: absolute; left: 0; top: -20svh; width: 100%; height: calc(100% + 20svh); max-width: none; pointer-events: none; }
+.sem-placa .liquido { top: 0; height: 100%; background: linear-gradient(180deg, #e8190f, #6d0503 60%, var(--preto)); clip-path: inset(max(0px, var(--n, 40svh)) 0 0); }
+.boia { display: none; position: absolute; left: 0; right: 0; top: 24svh; text-align: center; font: italic 900 min(38vw, 40svh)/0.9 Cartaz, Impact, sans-serif; font-stretch: var(--estreita); text-transform: uppercase; color: var(--creme); rotate: -4deg; }
+.sem-placa .boia { display: block; }
+.mergulho { position: absolute; inset: 0; pointer-events: none; visibility: hidden; }
+.mergulho img, .mergulho-txt { pointer-events: auto; }
+.mergulho img { position: absolute; max-width: none; will-change: transform; filter: drop-shadow(0 18px 22px rgb(40 0 0 / 0.4)); }
+.mergulho-txt { position: absolute; z-index: 2; display: grid; justify-items: start; gap: 2px; opacity: 0; }
+.mergulho-txt > b { font: italic 900 min(8.6vw, 2.3rem)/0.9 Cartaz, Impact, sans-serif; font-stretch: var(--estreita); text-transform: uppercase; color: #fff3df; }
+.mergulho-txt .edit-preco { padding: 0; }
+/* --g altura do copo: manda no lugar do nome e do preço */
+.mergulho--1 { --g: min(41svh, 70vw); --x: 5vw; --y: 46svh; }
+.mergulho--1 img { width: auto; height: var(--g); left: var(--x); top: var(--y); }
+.mergulho--1 .mergulho-txt { left: calc(var(--x) + var(--g) * 0.75); top: calc(var(--y) + var(--g) * 0.5); }
+.mergulho--1 .mergulho-txt > b { max-width: 5.4em; }
+.mergulho--2 { --g: min(50svh, 96vw); --x: 61vw; --y: calc(100svh - var(--barra) - 4px - var(--g)); }
+.mergulho--2 img { width: auto; height: var(--g); left: calc(var(--x) - var(--g) * 0.4); top: var(--y); }
+.mergulho-tit { position: absolute; left: var(--lado); right: var(--lado); top: calc(var(--topo) + 2svh + 7px); }
+.mergulho-tit .cartaz { --teto: min(30vw, 17svh); }
+.mergulho-tit .cartaz em { color: #ff5a45; }
+.mergulho--2 .mergulho-txt { left: var(--lado); top: calc(var(--y) + var(--g) * 0.6); }
+.mergulho--2 .edit-preco b { font-size: 3.4rem; }
+@media (min-width: 900px) and (min-height: 501px) {
+  /* tudo termina acima da barra, que no computador fica no canto de baixo, à direita */
+  .mergulho--1 { --g: 53svh; --x: 48vw; --y: 31svh; }
+  .mergulho-txt > b { font-size: 3rem; }
+  .mergulho-txt .edit-preco b { font-size: 4.4rem; }
+  .mergulho--2 { --g: 70svh; --x: 68vw; --y: 14.5svh; }
+  .mergulho--2 .mergulho-txt { left: calc(var(--x) + var(--g) * 0.1); top: calc(var(--y) + var(--g) * 0.54); }
+  .mergulho-tit { left: max(var(--lado), calc((100vw - var(--largo)) / 2)); top: 30svh; right: auto; }
+  .mergulho-tit .cartaz { --cabe: 44vw; --teto: 26svh; }
+}
+
+/* ——— passagem: a tela que cobre a página quando alguém toca em Comer ou em Beber ——— */
+.passagem { position: fixed; inset: 0; z-index: 400; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; overflow: hidden; }
+.pg-cor { position: absolute; inset: 0; background: var(--laranja); clip-path: circle(0); }
+.pg-nome { position: absolute; left: 50%; translate: -50% -50%; font: italic 900 100px/1 Cartaz, Impact, sans-serif; font-stretch: var(--estreita); text-transform: uppercase; white-space: nowrap; color: var(--preto); will-change: transform; }
+.pg-fundo { fill: #8d0905; }
+.pg-frente { fill: #dd1a10; }
+
+/* sem rolagem animada (pedido do aparelho, ou sem JavaScript): cada peça parada no seu lugar, uma embaixo da outra */
+@media (prefers-reduced-motion: reduce) { .ato--comer, .ato--beber { height: auto; } .ato-tela { position: relative; height: auto; min-height: 0 !important; } .ato--comer .ato-tela { padding-top: max(100svh, var(--min)); } .moeda { height: max(100svh, var(--min)); bottom: auto; } :is(.campo, .letreiro, .medalha, .moeda-verso, .hero-foto--fora, .liquido) { display: none; } .monta { position: relative; height: max(100svh, 620px); visibility: visible; } #comer { top: max(100svh, var(--min)); } .ato--beber .ato-tela { min-height: 100svh !important; background: linear-gradient(180deg, #e8190f, #6d0503 60%, var(--preto)); } .mergulho--2 { visibility: visible; } .mergulho-txt { opacity: 1; } .boia { display: none; } }
+html:not(.js) :is(.ato--comer, .ato--beber) { height: auto; } html:not(.js) .ato-tela { position: relative; height: auto; min-height: 0; } html:not(.js) .ato--comer .ato-tela { padding-top: max(100svh, var(--min)); } html:not(.js) .moeda { height: max(100svh, var(--min)); bottom: auto; } html:not(.js) :is(.campo, .letreiro, .medalha, .moeda-verso, .hero-foto--fora, .liquido) { display: none; } html:not(.js) .monta { position: relative; height: max(100svh, 620px); visibility: visible; } html:not(.js) .ato--beber .ato-tela { min-height: 100svh; background: linear-gradient(180deg, #e8190f, #6d0503 60%, var(--preto)); } html:not(.js) .mergulho--2 { visibility: visible; } html:not(.js) .mergulho-txt { opacity: 1; }

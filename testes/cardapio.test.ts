@@ -4,8 +4,7 @@ import { test } from "node:test";
 import { categorias, catPorId, ehBebida, itemPorId, itens, menorPreco, modelo } from "../src/dados/cardapio.ts";
 import { avisoCozinha } from "../src/dados/casa.ts";
 import { combina } from "../src/dados/combina.ts";
-import { paginaCardapio } from "../src/paginas/cardapio.ts";
-import { paginaInicio } from "../src/paginas/inicio.ts";
+import { paginaSite } from "../src/paginas/site.ts";
 import { precoCurto } from "../src/paginas/pecas.ts";
 
 const publico = new URL("../public", import.meta.url).pathname;
@@ -41,14 +40,13 @@ test("vai bem com: comida pede bebida, bebida pede comida, nunca o próprio item
   }
 });
 test("o HTML do cardápio já sai com todos os itens e categorias", () => {
-  const h = paginaCardapio();
+  const h = paginaSite();
   for (const c of categorias) assert.ok(h.includes(`id="${c.id}"`), c.id);
   for (const i of itens) assert.ok(h.includes(`data-item="${i.id}"`), i.id);
 });
 test("todo arquivo citado nas páginas existe", () => {
   const faltam = new Set<string>();
-  for (const h of [paginaInicio(), paginaCardapio()])
-    for (const [, u] of h.matchAll(/(\/(?:fotos|selos|casa|videos|3d|icones)\/[\w./-]+)/g)) if (!existsSync(publico + u)) faltam.add(u!);
+  for (const [, u] of paginaSite().matchAll(/(\/(?:fotos|selos|casa|stories|videos|3d|icones)\/[\w./-]+)/g)) if (!existsSync(publico + u)) faltam.add(u!);
   for (const i of itens) for (const u of [`/fotos/${i.foto}.webp`, `/fotos/p/${i.foto}.webp`, `/3d/${modelo(i)}.glb`, `/3d/${modelo(i)}.usdz`]) if (!existsSync(publico + u)) faltam.add(u);
   assert.deepEqual([...faltam], []);
 });

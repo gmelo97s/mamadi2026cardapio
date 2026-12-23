@@ -1,7 +1,7 @@
 import { itemPorId } from "../dados/cardapio.ts";
 import type { Item } from "../dados/tipos.ts";
 import { icone, reais } from "../paginas/pecas.ts";
-import { $, $$, abre, calmo, fechaTudo, folha } from "./comum.ts";
+import { $, $$, abre, calmo, fechaTudo, folha, vai } from "./comum.ts";
 
 /*
  * Comanda: a lista que a mesa monta no celular. Fica só neste aparelho; não é pedido.
@@ -51,8 +51,8 @@ function bilhete(l: Linha): void {
     papel.setAttribute("role", "status");
     papel.addEventListener("click", () => { some(); abre("comanda"); });
   }
-  // sem a tira de baixo na tela (stories, primeira dobra da casa), o próprio bilhete mostra o total
-  const frente = folha(), semTira = frente ? frente.id !== "favoritos" : !!$("#doca.fora");
+  // sem a tira de baixo na tela (stories, primeira tela), o próprio bilhete mostra o total
+  const frente = folha(), semTira = frente ? frente.id !== "favoritos" : !!$("#doca.no-hero");
   papel.innerHTML = `<button type="button" class="bn"><img src="/fotos/p/${i.foto}.webp" width="264" height="330" alt=""><b class="bn-tit">Tá na comanda!</b><span class="bn-nome">${l.q} × ${i.nome}${det ? ` <small>${det}</small>` : ""}</span><em>${reais(precoLinha(i, l.v) * l.q)}</em>${semTira ? `<span class="bn-total"><span>Total: ${c.valor}</span><span>Ver comanda</span></span>` : ""}</button>`;
   papel.classList.remove("some");
   (frente ?? document.body).append(papel); // fora da folha da frente o toque nele não funcionaria
@@ -155,8 +155,5 @@ export function liga(): void {
   addEventListener("storage", (e) => { if (e.key === CHAVE) { linhas = le(e.newValue); desenha(); } });
 }
 
-/** Fecha tudo e leva para os itens. */
-export function escolher(): void {
-  if ($("#lanches")) fechaTudo(() => { if (scrollY < innerHeight * 0.6) $("#lanches")!.scrollIntoView({ behavior: calmo ? "instant" : "smooth" }); });
-  else location.href = "/cardapio";
-}
+/** Fecha tudo e leva para os itens; quem já está no meio do cardápio fica onde está. */
+export function escolher(): void { fechaTudo(() => { const p = document.documentElement.dataset["parte"]; if (p !== "comer" && p !== "beber") vai("lanches"); }); }
